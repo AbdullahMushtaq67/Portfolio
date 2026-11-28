@@ -46,6 +46,24 @@ if(!career.includes("id:'tuwaiq'")||!career.includes("id:'crawler'")||!career.in
 for(const asset of ['tuwaiq-shield.png','najd-recon.png','saqrintel.webp','phishguard.jpg','cybercrawler.webp']){
  if(!preview.includes(asset)){console.error('Project image not wired: '+asset);process.exit(1)}
 }
+// Project screenshots must correspond to their actual projects, and both evidence collections must open full-size.
+const exactProjectMedia=[
+ ["plant:{image:'/proj-autopaper.jpg'","Plant Disease Prediction / LeafScan UI"],
+ ["network:{image:'/proj-phishing.jpg'","Cisco Packet Tracer topology"],
+ ["projectMedia.autopaper={image:'/proj-leafai.jpg'}","Question Paper Formation Software"],
+ ["projectMedia.urgov={image:'/proj-network.jpg'}","urGovernment login"],
+ ["orbitwatch:{image:'/projects/orbitwatch.webp'","OrbitWatch workspace"]
+];
+for(const [needle,desc] of exactProjectMedia){
+ if(!preview.includes(needle)){console.error('Incorrect project screenshot mapping for '+desc);process.exit(1)}
+}
+for(const token of ['rp-cert-gallery-card','rp-cert-gallery-thumb','rp-document-open','rp-project-photo','rp-project-modal','setProjectPreviewId','setPreviewModal(true)']){
+ if(!preview.includes(token)){console.error('Image gallery or full-size image viewer missing: '+token);process.exit(1)}
+}
+const styling=readFileSync(join(root,'src/app/components/premium.css'),'utf8');
+for(const token of ['.rp-project-photo','.rp-cert-gallery-thumb','.rp-about-card-wide{box-sizing:border-box;width:100%;max-width:none','object-fit:contain']){
+ if(!styling.includes(token)){console.error('Responsive image fit or About sizing missing: '+token);process.exit(1)}
+}
 if(!preview.includes('base.education.map')||!preview.includes('/logo-iu.png')||!preview.includes('/logo-ict.jpg')){console.error('Three education cards with matched issuer logos are required');process.exit(1)}
 if(!preview.includes('rp-dark')||!preview.includes('data/royalCredentials')||!preview.includes('brand-amm.png')){
  console.error('Premium theme / credentials / brand integration missing');process.exit(1);
