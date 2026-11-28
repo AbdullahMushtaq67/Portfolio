@@ -131,20 +131,19 @@ export default function PremiumPortfolio(){
  const [selectedCredId,setSelectedCredId]=useState('');
  const [previewModal,setPreviewModal]=useState(false);
  const [imageZoom,setImageZoom]=useState(1);
- const [projectPreviewId,setProjectPreviewId]=useState<string|null>(null);
  const [highlightOpen,setHighlightOpen]=useState<string|null>(null);
  const [expandedProject,setExpandedProject]=useState<string|null>(null);
  useEffect(()=>{
-  if(!previewModal&&!highlightOpen&&!projectPreviewId)return;
-  const close=(event:KeyboardEvent)=>{if(event.key==='Escape'){setPreviewModal(false);setHighlightOpen(null);setProjectPreviewId(null)}};
+  if(!previewModal&&!highlightOpen)return;
+  const close=(event:KeyboardEvent)=>{if(event.key==='Escape'){setPreviewModal(false);setHighlightOpen(null)}};
   window.addEventListener('keydown',close);
   return ()=>window.removeEventListener('keydown',close);
- },[previewModal,highlightOpen,projectPreviewId]);
+ },[previewModal,highlightOpen]);
  useEffect(()=>{try{const saved=window.localStorage.getItem('abdullah-portfolio-theme');if(saved==='dark'||saved==='light')setTheme(saved)}catch{}},[]);
  useEffect(()=>{try{window.localStorage.setItem('abdullah-portfolio-theme',theme)}catch{}},[theme]);
  useEffect(()=>{document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.documentElement.lang=lang},[lang]);
  useEffect(()=>{if(!previewModal&&!highlightOpen)return;function close(e:KeyboardEvent){if(e.key==='Escape'){setPreviewModal(false);setHighlightOpen(null)}}window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[previewModal,highlightOpen]);
- useEffect(()=>setImageZoom(1),[previewModal,projectPreviewId,selectedCredId]);
+ useEffect(()=>setImageZoom(1),[previewModal,selectedCredId]);
  const t=premiumText[lang],base=translations[lang];
  const orgs=useMemo(()=>Object.keys(certifications).sort((a,b)=>a.localeCompare(b)),[]);
  const fields=useMemo(()=>Array.from(new Set(allCredentials.flatMap(c=>c.fields))).sort(),[]);
@@ -290,10 +289,7 @@ export default function PremiumPortfolio(){
       const media=projectMedia[p.id];const expanded=expandedProject===p.id;
       return <article className={'rp-project-row '+(media?.image?'rp-with-image':'')} key={p.id}>
         <span className="rp-row-number">{String(i+1).padStart(2,'0')}</span>
-        {media?.image&&<button className="rp-project-photo" type="button" aria-label={(lang==='ar'?'عرض الصورة':lang==='de'?'Bild ansehen':'View Image')+' — '+p.title} onClick={()=>setProjectPreviewId(p.id)}>
-         <img className="rp-project-image" src={media.image} alt={p.id==='crawler'?'CyberCrawler exhibition photo with three contributors':p.id==='saqr'?'SAQRIntel FastAPI server running in a terminal':p.title+' original project screenshot'} loading="lazy"/>
-         <span className="rp-project-photo-zoom"><ExternalLink size={14}/>{(lang==='ar'?'عرض الصورة':lang==='de'?'Bild ansehen':'View Image')}</span>
-        </button>}
+        {media?.image&&<div className="rp-project-photo"><img className="rp-project-image" src={media.image} alt={p.id==='crawler'?'CyberCrawler exhibition photo with three contributors':p.id==='saqr'?'SAQRIntel FastAPI server running in a terminal':p.title+' original project screenshot'} loading="lazy" style={{objectFit:'cover',objectPosition:'center'}}/></div>}
         <div className="rp-project-content"><small>{translateLabel(p.category,lang,categoryLabels)} · {translateLabel(p.status,lang,statusLabels)}</small><h3>{p.title}</h3><p>{localized?.summary||p.summary}</p><div className="rp-tech-tags">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
           {expanded&&<div className="rp-project-details"><strong>{t.projectProblem}</strong><p>{localized?.problem||p.problem}</p><strong>{t.projectApproach}</strong><p>{localized?.approach||p.approach}</p><strong>{t.projectOutcome}</strong><p>{localized?.outcome||p.outcome}</p></div>}</div>
         <div className="rp-project-actions">{safeExternal(media?.url)&&<a href={media!.url} target="_blank" rel="noopener noreferrer" aria-label={p.title+' GitHub'} title={t.github}><Github size={17}/></a>}<button type="button" aria-label={t.caseStudy+' — '+p.title} onClick={()=>setExpandedProject(expanded?null:p.id)}><ArrowUpRight size={17}/></button></div>
@@ -323,18 +319,6 @@ export default function PremiumPortfolio(){
        <img src={selected.image} alt={selected.title}/>
        <p>{selected.description}</p>
      </div>
-   </div>;
-  })()}
-  {projectPreviewId&&everyProject.find(p=>p.id===projectPreviewId)&&projectMedia[projectPreviewId]?.image&&(()=>{
-   const item=everyProject.find(p=>p.id===projectPreviewId)!;
-   const media=projectMedia[projectPreviewId]!;
-   return <div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setProjectPreviewId(null)}}>
-    <div className="rp-modal rp-project-modal" role="dialog" aria-modal="true" aria-label={item.title}>
-     <button type="button" className="rp-modal-close" onClick={()=>setProjectPreviewId(null)} aria-label={t.close}><X size={23}/></button>
-     <h2>{item.title}</h2>
-     <div className="rp-modal-links" style={{flexWrap:'wrap'}}><button type="button" className="rp-button rp-outline" aria-label="Zoom out" onClick={()=>setImageZoom(z=>Math.max(1,z-.5))}>−</button><button type="button" className="rp-button rp-outline" onClick={()=>setImageZoom(1)}>{Math.round(imageZoom*100)}%</button><button type="button" className="rp-button rp-outline" aria-label="Zoom in" onClick={()=>setImageZoom(z=>Math.min(4,z+.5))}>+</button></div><div style={{overflow:'auto',maxHeight:'70vh',background:'#fff',marginTop:12}}><img src={media.image} alt={item.title+' screenshot'} style={{display:'block',width:(imageZoom*100)+'%',maxWidth:'none',height:'auto',objectFit:'contain'}}/></div>
-     <div className="rp-modal-links"><a href={media.image} target="_blank" rel="noopener noreferrer">{(lang==='ar'?'عرض الصورة':lang==='de'?'Bild ansehen':'View Image')}<ExternalLink size={14}/></a>{safeExternal(media.url)&&<a href={media.url} target="_blank" rel="noopener noreferrer">{t.github}<Github size={14}/></a>}</div>
-    </div>
    </div>;
   })()}
   {previewModal&&spotlight&&<div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setPreviewModal(false)}}><div className="rp-modal" role="dialog" aria-modal="true" aria-label={spotlight.name}><button className="rp-modal-close" onClick={()=>setPreviewModal(false)} aria-label={t.close}><X size={23}/></button><h2>{spotlight.name}</h2>{spotlight.document?<iframe src={spotlight.document} title={spotlight.name} />:spotlight.image?<>{/* original image, no generated detail */}<div className="rp-modal-links" style={{flexWrap:'wrap'}}><button type="button" className="rp-button rp-outline" aria-label="Zoom out" onClick={()=>setImageZoom(z=>Math.max(1,z-.5))}>−</button><button type="button" className="rp-button rp-outline" onClick={()=>setImageZoom(1)}>{Math.round(imageZoom*100)}%</button><button type="button" className="rp-button rp-outline" aria-label="Zoom in" onClick={()=>setImageZoom(z=>Math.min(4,z+.5))}>+</button></div><div style={{overflow:'auto',maxHeight:'70vh',background:'#fff',marginTop:12}}><img src={spotlight.image} alt={spotlight.name} style={{display:'block',width:(imageZoom*100)+'%',maxWidth:'none',height:'auto',objectFit:'contain'}}/></div></>:null}<div className="rp-modal-links" style={{flexWrap:'wrap'}}><button className="rp-button rp-outline" onClick={()=>setSelectedCredId(allCredentials[(allCredentials.indexOf(spotlight)-1+allCredentials.length)%allCredentials.length].id)} aria-label="Previous certificate"><ChevronLeft size={16}/></button><button className="rp-button rp-outline" onClick={()=>setSelectedCredId(allCredentials[(allCredentials.indexOf(spotlight)+1)%allCredentials.length].id)} aria-label="Next certificate"><ChevronRight size={16}/></button>{sourceFor(spotlight)&&<a href={spotlight.document||spotlight.image} download>Download<Download size={14}/></a>}{spotlight.image&&<a href={spotlight.image} target="_blank" rel="noopener noreferrer">{t.viewDocument}<ExternalLink size={14}/></a>}{spotlight.document&&<a href={spotlight.document} target="_blank" rel="noopener noreferrer">{t.viewDocument}<ExternalLink size={14}/></a>}{safeExternal(spotlight.verify)&&<a href={spotlight.verify} target="_blank" rel="noopener noreferrer">{t.verify}<ExternalLink size={14}/></a>}</div></div></div>}
