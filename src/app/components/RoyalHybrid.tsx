@@ -88,7 +88,7 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  <section><h2>{cv.credentials}</h2><p>Microsoft Certified: Security Operations Analyst Associate (SC-200) · ISO/IEC 27001:2022 Lead Auditor · ISO/IEC 27701:2025 Lead Auditor · ISC2 CC · Stanford Code in Place</p></section>
  <section><h2>{cv.education}</h2><p>BS Computer Science — Iqra University (2023–2027, expected)</p><p>Diploma of Associate Engineering, Computer Information Technology (2022)</p></section>
  <section><h2>{cv.skills}</h2><p>Security Operations · SIEM · Governance, Risk & Compliance · ISO 27001 · IT Infrastructure · Networking · Python · Cloud Observability</p></section>
- <footer>Portfolio and current credentials: {profile.portfolio}</footer></div>
+ <footer>Portfolio and current credentials: {profile.portfolio} <img src="/royal/portfolio-qr.png" alt="Portfolio QR" style={{width:46,height:46,display:'inline-block',verticalAlign:'middle',marginInlineStart:12}} /></footer></div>
 
  <div className="rh-print-card-sheet" dir={resolved==='ar'||resolved==='ur'?'rtl':'ltr'}>
   <section className="rh-exportcard rh-exportfront"><div className="rh-exportheading">AMM / PROFESSIONAL PROFILE</div>

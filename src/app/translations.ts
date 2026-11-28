@@ -118,7 +118,7 @@ const en: Translation = {
   aboutLinkedIn: 'LinkedIn',
   aboutLinkedInVal: 'in/abdullah-mohammad-mushtaq',
   aboutCerts: 'Certifications',
-  aboutCertsVal: '46+',
+  aboutCertsVal: 'See credential library',
   aboutExp: 'Experience',
   aboutExpVal: '4+ Years',
   aboutLangs: 'Languages',
@@ -130,7 +130,7 @@ const en: Translation = {
       degree: 'Bachelor of Computer Science',
       institution: 'Iqra University',
       period: '2023 – 2027',
-      detail: 'Grade: B · Specialization in Cybersecurity, GRC, IT Infrastructure and Networking. Active in software development, data structures, algorithms and AI projects applying theoretical knowledge to real-world problems.',
+      detail: 'Currently studying computer science and developing practical projects in cybersecurity, cloud infrastructure, networking and software systems.',
     },
     {
       degree: 'Diploma of Associate Engineering in Computer Information Technology',
@@ -159,87 +159,12 @@ const en: Translation = {
   certHeading: 'Certifications',
 
   projHeading: 'Projects',
-  projects: [
-    {
-      title: 'LeafAI – Plant Disease Detection & Treatment Recommender',
-      date: 'Feb 2026',
-      association: 'Iqra University',
-      stack: ['Python', 'TensorFlow/Keras', 'MobileNetV2', 'OpenCV', 'Streamlit', 'NumPy'],
-      description: 'Deep learning system to identify diseases in plant leaves using MobileNetV2 transfer learning on 16,000+ PlantVillage images. Outputs disease predictions with confidence scores via a Streamlit web app, enabling early detection for farmers and agritech professionals.',
-    },
-    {
-      title: 'ClimaCast – Weather Forecasting PWA & Android App',
-      date: 'Jan 2026',
-      association: 'Iqra University',
-      stack: ['React', 'TypeScript', 'Tailwind CSS', 'Capacitor', 'PWA', 'Weather API'],
-      description: 'Responsive weather forecasting app built as a Progressive Web App and packaged into a native Android APK. Delivers real-time updates, hourly/daily forecasts, location detection, offline caching via service workers and favorite city management.',
-    },
-    {
-      title: 'Smart Encryption Web App',
-      date: 'Sep 2025',
-      association: 'Iqra University',
-      stack: ['Python', 'Flask', 'JavaScript', 'AES/Fernet', 'Caesar Cipher'],
-      description: 'Web application for encryption and decryption featuring AES (Fernet) symmetric encryption, Caesar Cipher encoding and drag-and-drop file processing. Demonstrates applied cryptography in a practical, user-friendly interface.',
-    },
-    {
-      title: 'Simulated Phishing & Keylogging Attack Demo',
-      date: 'Aug 2025',
-      stack: ['Threat Emulation', 'Security Awareness', 'MFA Advocacy', 'Risk Mitigation'],
-      description: 'Cybersecurity awareness project simulating a phishing attack and keylogging demonstration to highlight human-error vulnerabilities. Produced training content on identifying fake login portals, URL verification and building a security-first culture.',
-    },
-    {
-      title: 'Enterprise-Level Multi-Protocol Network Design',
-      date: 'Apr 2025',
-      association: 'Iqra University',
-      stack: ['Cisco Packet Tracer', 'OSPF', 'EIGRP', 'RIP', 'VLANs', 'DHCP'],
-      description: 'Large-scale enterprise network topology integrating RIP, OSPF (Multi-Area) and EIGRP routing protocols. Features hierarchical LAN/WAN design, wireless access, Mail/DHCP servers, redundant paths for fault tolerance and proper subnetting.',
-    },
-    {
-      title: 'Auto Paper Formation Software',
-      date: 'Feb 2025',
-      stack: ['Automation', 'PDF/DOCX Export', 'LMS Integration', 'Access Control'],
-      description: 'Educational software automating question paper creation with dynamic question banks, randomized generation, multi-format export (PDF, DOCX), user roles and access control, and LMS/SIS integration. Reduced paperwork by 85% and improved efficiency by 95%.',
-    },
-  ],
+  // Updated case studies are maintained in data/royalCareer.ts.
+  projects: [],
 
   expHeading: 'Experience',
-  experiences: [
-    {
-      role: 'IT & Marketing Manager',
-      company: 'Al Mahira Workshop W.L.L',
-      period: 'Jan 2025 – Present',
-      location: 'Tubli, Bahrain · Hybrid',
-      description: 'Overseeing IT systems to ensure seamless operations and implementing technology solutions for business needs. Leading digital marketing strategies including social media management and brand development. Coordinating between technical and marketing teams to align objectives with technology-driven growth.',
-    },
-    {
-      role: 'IT Support & Administrative Assistant',
-      company: 'Uni Technical Services',
-      period: 'Jan 2024 – Dec 2024',
-      location: 'Dubai, UAE · Remote',
-      description: 'Delivered comprehensive IT support by troubleshooting technical issues and assisting users with hardware and software problems. Managed administrative tasks including scheduling, record-keeping and communications to enhance operational efficiency.',
-    },
-    {
-      role: 'Ambassador',
-      company: 'Volunteer Force Pakistan (clcglobally)',
-      period: 'Jul 2024 – Oct 2024',
-      location: 'Islamabad, Pakistan · Internship',
-      description: 'Assisted in event planning and coordination for national-level initiatives. Supported project operations through communication and logistics tasks. Received Certificate of Appreciation for contributions at the Creative Leadership Conference.',
-    },
-    {
-      role: 'Information Technology Consultant',
-      company: 'Naqvi Associates',
-      period: 'Jul 2022 – Dec 2023',
-      location: 'Islamabad, Pakistan · On-site',
-      description: 'Provided expert technical consulting to enhance IT systems and workflows for clients. Implemented digital solutions including system upgrades and troubleshooting processes. Collaborated on digital marketing initiatives to support online platforms and drive business growth.',
-    },
-    {
-      role: 'Information Technology Assistant',
-      company: 'Naqvi Associates',
-      period: 'Nov 2021 – Apr 2022',
-      location: 'Islamabad, Pakistan · Internship',
-      description: 'Assisted in daily IT operations ensuring smooth system monitoring and basic troubleshooting. Provided technical guidance for end-users with hardware and software setups. Maintained IT documentation and coordinated small technical tasks within the team.',
-    },
-  ],
+  // Updated employment is maintained in data/royalCareer.ts.
+  experiences: [],
 
   skillsHeading: 'Skills',
   skills: {
@@ -286,8 +211,8 @@ const en: Translation = {
     },
     {
       issuer: 'Stanford University — Code in Place 2026',
-      type: 'Acceptance — Top 0.1% Worldwide',
-      desc: 'Selected for Stanford Code in Place 2026 from over 100,000 global applicants, placing in the top 0.1% worldwide. Offered by Leland Stanford Junior University, this prestigious program brings together exceptional learners from across the globe to study foundational programming under Stanford faculty. Recognition reflects outstanding academic potential, motivation, and commitment to innovation, creation, and impact.',
+      type: 'Code in Place 2026 — Acceptance',
+      desc: 'Accepted into Stanford Code in Place 2026, an online introductory programming education program. Participation is represented as a learning opportunity rather than a formal Stanford degree.',
     },
   ],
   clickToView: 'Click to view',
@@ -326,7 +251,7 @@ const ar: Translation = {
   aboutLinkedIn: 'لينكد إن',
   aboutLinkedInVal: 'in/abdullah-mohammad-mushtaq',
   aboutCerts: 'الشهادات',
-  aboutCertsVal: '46+',
+  aboutCertsVal: 'راجع مكتبة المؤهلات',
   aboutExp: 'الخبرة',
   aboutExpVal: 'أكثر من 4 سنوات',
   aboutLangs: 'اللغات',
@@ -338,7 +263,7 @@ const ar: Translation = {
       degree: 'بكالوريوس علوم الحاسوب',
       institution: 'جامعة إقرا',
       period: '2023 – 2027',
-      detail: 'الدرجة: ب · تخصص في الأمن السيبراني وإدارة المخاطر والبنية التحتية لتقنية المعلومات والشبكات. نشط في تطوير البرمجيات وهياكل البيانات والخوارزميات ومشاريع الذكاء الاصطناعي التي تطبق المعرفة النظرية على مشكلات واقعية.',
+      detail: 'يدرس علوم الحاسوب ويعمل على مشاريع عملية في الأمن السيبراني والحوسبة السحابية والشبكات وتطوير البرمجيات.',
     },
     {
       degree: 'دبلوم مهندس مشارك في تقنية معلومات الحاسوب',
@@ -367,87 +292,12 @@ const ar: Translation = {
   certHeading: 'الشهادات والمؤهلات',
 
   projHeading: 'المشاريع',
-  projects: [
-    {
-      title: 'LeafAI – اكتشاف أمراض النباتات والتوصية بالعلاج',
-      date: 'فبراير 2026',
-      association: 'جامعة إقرا',
-      stack: ['Python', 'TensorFlow/Keras', 'MobileNetV2', 'OpenCV', 'Streamlit', 'NumPy'],
-      description: 'نظام تعلم عميق للتعرف على أمراض أوراق النباتات باستخدام نقل التعلم عبر MobileNetV2 على أكثر من 16,000 صورة من PlantVillage. يُخرج تنبؤات بالأمراض مع درجات الثقة عبر تطبيق Streamlit على الويب، مما يتيح الاكتشاف المبكر للمزارعين ومحترفي التقنية الزراعية.',
-    },
-    {
-      title: 'ClimaCast – تطبيق توقعات الطقس (PWA وأندرويد)',
-      date: 'يناير 2026',
-      association: 'جامعة إقرا',
-      stack: ['React', 'TypeScript', 'Tailwind CSS', 'Capacitor', 'PWA', 'Weather API'],
-      description: 'تطبيق توقعات طقس متجاوب مبني كـ Progressive Web App ومعبأ في APK أصلي لأندرويد. يقدم تحديثات فورية وتوقعات ساعية ويومية واكتشاف الموقع الجغرافي وتخزين مؤقت بلا اتصال عبر Service Workers وإدارة المدن المفضلة.',
-    },
-    {
-      title: 'تطبيق ويب للتشفير الذكي',
-      date: 'سبتمبر 2025',
-      association: 'جامعة إقرا',
-      stack: ['Python', 'Flask', 'JavaScript', 'AES/Fernet', 'Caesar Cipher'],
-      description: 'تطبيق ويب للتشفير وفك التشفير يتضمن تشفير AES (Fernet) المتماثل وترميز شيفرة قيصر ومعالجة الملفات بالسحب والإفلات. يُبرز تطبيق التشفير العملي في واجهة مستخدم عملية وسهلة الاستخدام.',
-    },
-    {
-      title: 'عرض توضيحي لهجمات التصيد الاحتيالي وتسجيل لوحة المفاتيح',
-      date: 'أغسطس 2025',
-      stack: ['Threat Emulation', 'Security Awareness', 'MFA Advocacy', 'Risk Mitigation'],
-      description: 'مشروع للتوعية بالأمن السيبراني يحاكي هجوم تصيد احتيالي وعرضًا توضيحيًا لتسجيل ضغطات لوحة المفاتيح لإبراز نقاط ضعف الخطأ البشري. أنتج محتوى تدريبيًا حول التعرف على بوابات تسجيل الدخول المزيفة والتحقق من عناوين URL وبناء ثقافة أمن المعلومات.',
-    },
-    {
-      title: 'تصميم شبكة مؤسسية متعددة البروتوكولات',
-      date: 'أبريل 2025',
-      association: 'جامعة إقرا',
-      stack: ['Cisco Packet Tracer', 'OSPF', 'EIGRP', 'RIP', 'VLANs', 'DHCP'],
-      description: 'طوبولوجيا شبكة مؤسسية واسعة النطاق تدمج بروتوكولات التوجيه RIP وOSPF متعدد المناطق وEIGRP. تتضمن تصميم LAN/WAN هرميًا ووصولًا لاسلكيًا وخوادم بريد وDHCP ومسارات زائدة لتحمل الأخطاء وتقسيم شبكات فرعية صحيح.',
-    },
-    {
-      title: 'برنامج التكوين الآلي لأوراق الأسئلة',
-      date: 'فبراير 2025',
-      stack: ['Automation', 'PDF/DOCX Export', 'LMS Integration', 'Access Control'],
-      description: 'برنامج تعليمي يؤتمت إنشاء أوراق الأسئلة مع بنوك أسئلة ديناميكية وتوليد عشوائي وتصدير متعدد الصيغ (PDF وDOCX) وأدوار المستخدمين والتحكم في الوصول وتكامل LMS/SIS. خفّض العمل الورقي بنسبة 85% وحسّن الكفاءة بنسبة 95%.',
-    },
-  ],
+  // Updated case studies are maintained in data/royalCareer.ts.
+  projects: [],
 
   expHeading: 'الخبرة العملية',
-  experiences: [
-    {
-      role: 'مدير تقنية المعلومات والتسويق',
-      company: 'Al Mahira Workshop W.L.L',
-      period: 'يناير 2025 – حتى الآن',
-      location: 'توبلي، البحرين · هجين',
-      description: 'الإشراف على أنظمة تقنية المعلومات لضمان سلاسة العمليات وتطبيق حلول تقنية لاحتياجات الأعمال. قيادة استراتيجيات التسويق الرقمي بما يشمل إدارة وسائل التواصل الاجتماعي وتطوير الهوية التجارية. التنسيق بين الفرق التقنية والتسويقية لمواءمة الأهداف مع النمو المدفوع بالتكنولوجيا.',
-    },
-    {
-      role: 'مساعد دعم تقنية المعلومات والإدارة',
-      company: 'Uni Technical Services',
-      period: 'يناير 2024 – ديسمبر 2024',
-      location: 'دبي، الإمارات العربية المتحدة · عن بُعد',
-      description: 'تقديم دعم شامل لتقنية المعلومات من خلال استكشاف المشكلات التقنية وإصلاحها ومساعدة المستخدمين في مشكلات الأجهزة والبرامج. إدارة المهام الإدارية بما يشمل الجدولة وحفظ السجلات والاتصالات لتعزيز الكفاءة التشغيلية.',
-    },
-    {
-      role: 'سفير',
-      company: 'Volunteer Force Pakistan (clcglobally)',
-      period: 'يوليو 2024 – أكتوبر 2024',
-      location: 'إسلام آباد، باكستان · تدريب',
-      description: 'المساعدة في تخطيط الفعاليات والتنسيق للمبادرات على المستوى الوطني. دعم عمليات المشاريع من خلال مهام التواصل والخدمات اللوجستية. حصل على شهادة تقدير للمساهمات في مؤتمر القيادة الإبداعية.',
-    },
-    {
-      role: 'مستشار تقنية معلومات',
-      company: 'Naqvi Associates',
-      period: 'يوليو 2022 – ديسمبر 2023',
-      location: 'إسلام آباد، باكستان · حضوري',
-      description: 'تقديم استشارات تقنية متخصصة لتحسين أنظمة تقنية المعلومات وسير العمل للعملاء. تطبيق حلول رقمية تشمل ترقيات الأنظمة وعمليات استكشاف الأخطاء وإصلاحها. التعاون في مبادرات التسويق الرقمي لدعم المنصات الإلكترونية وتعزيز نمو الأعمال.',
-    },
-    {
-      role: 'مساعد تقنية معلومات',
-      company: 'Naqvi Associates',
-      period: 'نوفمبر 2021 – أبريل 2022',
-      location: 'إسلام آباد، باكستان · تدريب',
-      description: 'المساعدة في عمليات تقنية المعلومات اليومية لضمان سلاسة مراقبة الأنظمة واستكشاف الأخطاء الأساسية وإصلاحها. تقديم التوجيه التقني للمستخدمين النهائيين في إعداد الأجهزة والبرامج. الحفاظ على توثيق تقنية المعلومات وتنسيق المهام التقنية الصغيرة داخل الفريق.',
-    },
-  ],
+  // Updated employment is maintained in data/royalCareer.ts.
+  experiences: [],
 
   skillsHeading: 'المهارات',
   skills: {
@@ -502,8 +352,8 @@ const ar: Translation = {
     },
     {
       issuer: 'Stanford University — Code in Place 2026',
-      type: 'قبول — ضمن أفضل 0.1% عالميًا',
-      desc: 'جرى اختياره في برنامج Stanford Code in Place 2026 من بين أكثر من 100,000 متقدم حول العالم، محتلًا مكانة ضمن أفضل 0.1% عالميًا. يجمع هذا البرنامج المرموق الذي تقدمه جامعة ليلاند ستانفورد متعلمين استثنائيين من مختلف أنحاء العالم لدراسة أساسيات البرمجة تحت إشراف أعضاء هيئة التدريس بجامعة ستانفورد. يعكس الاختيار الإمكانات الأكاديمية البارزة والتحفيز والالتزام بالابتكار والإبداع وإحداث الأثر.',
+      type: 'قبول في برنامج Code in Place 2026',
+      desc: 'تم قبوله في برنامج Stanford Code in Place 2026 لتعلّم أساسيات البرمجة عبر الإنترنت. ولا يُعد هذا البرنامج شهادة جامعية رسمية.',
     },
   ],
   clickToView: 'اضغط للعرض',
@@ -542,7 +392,7 @@ const de: Translation = {
   aboutLinkedIn: 'LinkedIn',
   aboutLinkedInVal: 'in/abdullah-mohammad-mushtaq',
   aboutCerts: 'Zertifikate',
-  aboutCertsVal: '46+',
+  aboutCertsVal: 'Nachweise ansehen',
   aboutExp: 'Erfahrung',
   aboutExpVal: '4+ Jahre',
   aboutLangs: 'Sprachen',
@@ -554,7 +404,7 @@ const de: Translation = {
       degree: 'Bachelor of Computer Science (Informatik)',
       institution: 'Iqra University',
       period: '2023 – 2027',
-      detail: 'Note: B · Spezialisierung in Cybersicherheit, GRC, IT-Infrastruktur und Netzwerke. Aktiv in Softwareentwicklung, Datenstrukturen, Algorithmen und KI-Projekten, die theoretisches Wissen auf reale Probleme anwenden.',
+      detail: 'Informatikstudium mit praktischen Projekten in Cybersicherheit, Cloud-Infrastruktur, Netzwerken und Softwareentwicklung.',
     },
     {
       degree: 'Diplom Ingenieur für Computer-Informationstechnologie',
@@ -583,87 +433,12 @@ const de: Translation = {
   certHeading: 'Zertifizierungen',
 
   projHeading: 'Projekte',
-  projects: [
-    {
-      title: 'LeafAI – Pflanzenkrankheitserkennung und Behandlungsempfehlung',
-      date: 'Feb. 2026',
-      association: 'Iqra University',
-      stack: ['Python', 'TensorFlow/Keras', 'MobileNetV2', 'OpenCV', 'Streamlit', 'NumPy'],
-      description: 'Deep-Learning-System zur Identifizierung von Pflanzenkrankheiten mithilfe von MobileNetV2-Transfer-Learning auf über 16.000 PlantVillage-Bildern. Gibt Krankheitsvorhersagen mit Konfidenzwerten über eine Streamlit-Web-App aus und ermöglicht die Früherkennung für Landwirte und Agrartech-Fachleute.',
-    },
-    {
-      title: 'ClimaCast – Wettervorhersage-PWA und Android-App',
-      date: 'Jan. 2026',
-      association: 'Iqra University',
-      stack: ['React', 'TypeScript', 'Tailwind CSS', 'Capacitor', 'PWA', 'Weather API'],
-      description: 'Responsive Wettervorhersage-App, als Progressive Web App entwickelt und als native Android-APK verpackt. Liefert Echtzeit-Updates, stündliche und tägliche Vorhersagen, Standorterkennung, Offline-Caching über Service Worker und Verwaltung von Lieblingsstädten.',
-    },
-    {
-      title: 'Intelligente Verschlüsselungs-Web-App',
-      date: 'Sept. 2025',
-      association: 'Iqra University',
-      stack: ['Python', 'Flask', 'JavaScript', 'AES/Fernet', 'Caesar Cipher'],
-      description: 'Webanwendung zur Ver- und Entschlüsselung mit AES-Fernet-Symmetrie-Verschlüsselung, Caesar-Chiffre-Kodierung und Drag-and-Drop-Dateiverarbeitung. Demonstriert angewandte Kryptographie in einer praktischen, benutzerfreundlichen Oberfläche.',
-    },
-    {
-      title: 'Simulierter Phishing- und Keylogging-Angriff (Demo)',
-      date: 'Aug. 2025',
-      stack: ['Threat Emulation', 'Security Awareness', 'MFA Advocacy', 'Risk Mitigation'],
-      description: 'Cybersicherheits-Sensibilisierungsprojekt, das einen Phishing-Angriff und eine Keylogging-Demonstration simuliert, um Schwachstellen durch menschliche Fehler hervorzuheben. Erstellte Schulungsmaterial zur Erkennung gefälschter Anmeldeportale, URL-Verifizierung und zum Aufbau einer sicherheitsorientierten Unternehmenskultur.',
-    },
-    {
-      title: 'Mehrstufiges Unternehmensnetzwerk-Design',
-      date: 'Apr. 2025',
-      association: 'Iqra University',
-      stack: ['Cisco Packet Tracer', 'OSPF', 'EIGRP', 'RIP', 'VLANs', 'DHCP'],
-      description: 'Großangelegte Unternehmensnetzwerk-Topologie mit Integration von RIP, OSPF (Multi-Area) und EIGRP-Routing-Protokollen. Enthält hierarchisches LAN/WAN-Design, WLAN-Zugang, Mail/DHCP-Server, redundante Pfade zur Fehlertoleranz und ordnungsgemäße Subnetzbildung.',
-    },
-    {
-      title: 'Automatische Prüfungsformulierungssoftware',
-      date: 'Feb. 2025',
-      stack: ['Automation', 'PDF/DOCX Export', 'LMS Integration', 'Access Control'],
-      description: 'Bildungssoftware zur Automatisierung der Prüfungserstellung mit dynamischen Fragedatenbanken, randomisierter Generierung, Mehrformat-Export (PDF und DOCX), Benutzerrollen und Zugriffskontrolle sowie LMS/SIS-Integration. Reduzierte den Papierkram um 85 % und verbesserte die Effizienz um 95 %.',
-    },
-  ],
+  // Updated case studies are maintained in data/royalCareer.ts.
+  projects: [],
 
   expHeading: 'Berufserfahrung',
-  experiences: [
-    {
-      role: 'IT- und Marketingmanager',
-      company: 'Al Mahira Workshop W.L.L',
-      period: 'Jan. 2025 – heute',
-      location: 'Tubli, Bahrain · Hybrid',
-      description: 'Überwachung der IT-Systeme zur Sicherstellung eines reibungslosen Betriebs und Implementierung von Technologielösungen für Geschäftsanforderungen. Leitung digitaler Marketingstrategien einschließlich Social-Media-Management und Markenentwicklung. Koordinierung zwischen technischen und Marketingteams zur Ausrichtung der Ziele auf technologiegetriebenes Wachstum.',
-    },
-    {
-      role: 'IT-Support- und Verwaltungsassistent',
-      company: 'Uni Technical Services',
-      period: 'Jan. 2024 – Dez. 2024',
-      location: 'Dubai, VAE · Remote',
-      description: 'Umfassende IT-Unterstützung durch Behebung technischer Probleme und Begleitung von Nutzern bei Hardware- und Softwareproblemen. Verwaltung administrativer Aufgaben einschließlich Terminplanung, Aktenführung und Kommunikation zur Steigerung der Betriebseffizienz.',
-    },
-    {
-      role: 'Botschafter',
-      company: 'Volunteer Force Pakistan (clcglobally)',
-      period: 'Juli 2024 – Okt. 2024',
-      location: 'Islamabad, Pakistan · Praktikum',
-      description: 'Unterstützung bei der Veranstaltungsplanung und -koordination für nationale Initiativen. Unterstützung des Projektbetriebs durch Kommunikations- und Logistikaufgaben. Erhielt die Anerkennungsurkunde für Beiträge zur Creative Leadership Conference.',
-    },
-    {
-      role: 'IT-Berater',
-      company: 'Naqvi Associates',
-      period: 'Juli 2022 – Dez. 2023',
-      location: 'Islamabad, Pakistan · Vor Ort',
-      description: 'Fachkundige technische Beratung zur Verbesserung von IT-Systemen und Arbeitsabläufen für Kunden. Implementierung digitaler Lösungen einschließlich System-Upgrades und Fehlerbehebungsprozessen. Zusammenarbeit an digitalen Marketinginitiativen zur Unterstützung von Online-Plattformen und zur Förderung des Geschäftswachstums.',
-    },
-    {
-      role: 'IT-Assistent',
-      company: 'Naqvi Associates',
-      period: 'Nov. 2021 – Apr. 2022',
-      location: 'Islamabad, Pakistan · Praktikum',
-      description: 'Unterstützung beim täglichen IT-Betrieb zur Sicherstellung einer reibungslosen Systemüberwachung und grundlegenden Fehlerbehebung. Technische Beratung für Endnutzer bei Hardware- und Software-Einrichtungen. Pflege der IT-Dokumentation und Koordination kleinerer technischer Aufgaben im Team.',
-    },
-  ],
+  // Updated employment is maintained in data/royalCareer.ts.
+  experiences: [],
 
   skillsHeading: 'Fähigkeiten',
   skills: {
@@ -718,8 +493,8 @@ const de: Translation = {
     },
     {
       issuer: 'Stanford University — Code in Place 2026',
-      type: 'Aufnahme — Top 0,1 % weltweit',
-      desc: 'Ausgewählt für Stanford Code in Place 2026 aus über 100.000 Bewerbern weltweit und damit unter den besten 0,1 % weltweit. Dieses renommierte Programm der Leland Stanford Junior University bringt außergewöhnliche Lernende aus aller Welt zusammen, um unter der Leitung von Stanford-Dozenten grundlegende Programmierung zu studieren. Die Auswahl spiegelt herausragendes akademisches Potenzial, Motivation und Engagement für Innovation, Kreativität und Wirkung wider.',
+      type: 'Aufnahme — Code in Place 2026',
+      desc: 'Aufnahme in Stanford Code in Place 2026, ein Online-Lernprogramm für Programmiergrundlagen. Es handelt sich nicht um einen Universitätsabschluss.',
     },
   ],
   clickToView: 'Zum Ansehen klicken',

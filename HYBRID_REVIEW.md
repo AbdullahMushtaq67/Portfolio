@@ -11,7 +11,7 @@ This branch preserves the original React/Vite site, the AMM header logo, origina
 - Vercel serverless contact form for abdullah.mushtaq6876@gmail.com.
 
 ## Configuration
-Set RESEND_API_KEY and CONTACT_FROM_EMAIL in Vercel (verified sender domain required); live delivery cannot be tested without these. QR images use an external QR rendering endpoint and should eventually be bundled locally. Resume PDF actions use the browser's Print/Save as PDF, not static PDF downloads. English project and role text remains untranslated in the AR/DE view and must be professionally localized before advertising full translation support.
+Set RESEND_API_KEY and CONTACT_FROM_EMAIL in Vercel (verified sender domain required); live delivery cannot be tested without these. The three scannable QR images are bundled as local PNG assets under public/royal/. Resume PDF actions use the browser's Print/Save as PDF, not static PDF downloads. English project and role text remains untranslated in the AR/DE view and must be professionally localized before advertising full translation support.
 
 ## Owner edits
 src/app/data/royalCareer.ts: email, name, links, jobs, projects, articles.
