@@ -73,7 +73,43 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  useEffect(()=>{if(location.hash==='#resume')document.getElementById('resume')?.scrollIntoView({block:'start'})},[]);
  const resolved=docLang===' '?'en':docLang;
  const print=(template:'classic'|'executive')=>{if(docLang===' ')return;setStyle(template);document.body.classList.add('rh-printing');const done=()=>{document.body.classList.remove('rh-printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)};
- const printCard=()=>{if(docLang===' ')return;document.body.classList.add('rh-card-printing');const done=()=>{document.body.classList.remove('rh-card-printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)};
+ const printCard=()=>{
+ if(docLang===' ')return;
+ const source=document.querySelector<HTMLElement>('.rh-print-card-sheet');
+ if(!source)return;
+ const cardSides=Array.from(source.querySelectorAll<HTMLElement>('.rh-exportcard'));
+ if(cardSides.length!==2)return;
+ const pages=cardSides.map(side=>'<div class="print-page">'+side.outerHTML+'</div>').join('');
+ // Build a separate document: hidden page sections from the portfolio can no longer
+ // take up space in print preview. Only these two card sides are in the print tree.
+ const frame=document.createElement('iframe');
+ frame.title='Professional card print';
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:fixed;left:-9999px;top:0;width:800px;height:1120px;border:0;opacity:0;pointer-events:none';
+ let disposed=false;
+ let timer:number|undefined;
+ const cleanup=()=>{
+  if(disposed)return;
+  disposed=true;
+  if(timer!==undefined)window.clearTimeout(timer);
+  frame.contentWindow?.removeEventListener('afterprint',cleanup);
+  frame.remove();
+ };
+ frame.addEventListener('load',async()=>{
+  const win=frame.contentWindow,doc=frame.contentDocument;
+  if(!win||!doc){cleanup();return;}
+  try{
+   await Promise.all(Array.from(doc.images,img=>img.decode().catch(()=>{})));
+   await doc.fonts.ready;
+   win.addEventListener('afterprint',cleanup,{once:true});
+   timer=window.setTimeout(cleanup,120000);
+   win.focus();
+   win.print();
+  }catch{cleanup();}
+ },{once:true});
+ frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><title>Professional sharing card</title><style>'+"@page{size:A4 portrait;margin:0}\n*{box-sizing:border-box}\nhtml,body{width:210mm;margin:0;padding:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#153c2b}\n.print-page{width:210mm;height:296mm;margin:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;page-break-after:always;break-after:page}\n.print-page:last-child{page-break-after:auto;break-after:auto}\n.rh-exportcard{position:relative;width:176mm;height:103mm;flex:none;overflow:hidden;border:1.1mm solid #bca474;border-radius:5mm;padding:11mm 12mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}\n.rh-exportfront{background:linear-gradient(125deg,#092f26,#154c38 75%,#0c3129);color:#fff;display:flex;flex-direction:column}\n.rh-exportheading{display:flex;align-items:baseline;gap:5mm;color:#e3c785}\n.rh-exportmark{font:700 23pt/1.2 Arial,sans-serif;letter-spacing:.12em;color:#e3c785}\n.rh-exportheading span:last-child{font:600 9pt/1.4 Arial,sans-serif;letter-spacing:.15em}\n.rh-exportidentity{flex:1;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}\n.rh-exportidentity>div{flex:1;min-width:0}\n.rh-exportidentity h1{font:600 24pt/1.13 Georgia,'Times New Roman',serif;margin:0 0 4mm;overflow-wrap:anywhere}\n.rh-exportidentity p{font:11pt/1.45 Arial,sans-serif;color:#e8ece7;margin:0}\n.rh-exportidentity img{width:47mm;height:61mm;object-fit:cover;object-position:center 22%;border:1.5mm solid #e0c68b;border-radius:4mm;flex:none;background:#254638}\n.rh-exportback{background:#faf8f2;color:#123d30;display:flex;flex-direction:column}\n.rh-exportback h2{font:600 19pt/1.2 Georgia,'Times New Roman',serif;margin:0;text-align:center}\n.rh-exportqrs{flex:1;display:flex;justify-content:space-around;align-items:center;gap:5mm;margin-top:7mm}\n.rh-exportqrs>div{width:40mm;max-width:33%;display:flex;align-items:center;flex-direction:column;gap:2mm}\n.rh-exportqrs img{width:37mm;max-width:100%;height:37mm;object-fit:contain;background:#fff;border:.3mm solid #d7ddd3;padding:1.5mm}\n.rh-exportqrs span{font:700 10pt/1.2 Arial,sans-serif;text-align:center}\n.rh-exportback footer{text-align:center;font:10pt Arial,sans-serif;color:#486c57}\n@media screen{body{background:#edf0ed}.print-page{background:#fff;margin:10mm auto;box-shadow:0 3mm 12mm #0002}}"+'</style></head><body>'+pages+'</body></html>';
+ document.body.appendChild(frame);
+};
  const cvtitle=docLang==='ar'||docLang==='ur'?(docLang==='ar'?profile.nameArabic:'عبداللہ محمد مشتاق'):profile.name;
  const cv=cvLabels[resolved];
  return <section id="resume" className="rh-section rh-resume" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell"><div className="rh-kicker">RECRUITER RESOURCES</div><h2>{tr(lang,'resume')}</h2><p className="rh-lead">Two selectable-text, single-column CV layouts. Choose a document language; use the browser’s Save as PDF option. All translations require editorial review before professional use.</p>

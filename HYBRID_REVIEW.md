@@ -29,3 +29,9 @@ Check facts and dates against employment and education documents. Confirm SecuTe
 - Contact is now Name + Email + Message. It attempts the Vercel Resend endpoint first; when the Resend sender is not configured (HTTP 503 or missing endpoint), the browser sends an AJAX request to FormSubmit.co using the public contact email. The visitor stays on-page.
 - **Mandatory one-time FormSubmit activation:** submit the contact form yourself after preview deployment and click FormSubmit's activation link delivered to abdullah.mushtaq6876@gmail.com. Until the address is confirmed, delivery is pending. FormSubmit is a third-party processor; review its privacy terms before using it. Do not claim live email delivery until a second test message arrives.
 - If Vercel Resend is later configured, the same-origin /api/contact endpoint takes precedence. Do not insert API keys into source code; use Vercel encrypted environment variables.
+
+## Print card: fixed blank-page regression
+The card print action now creates a temporary isolated iframe containing exactly two print pages. It waits for portrait/QR images and fonts before invoking the browser printer. It no longer prints the full React document with invisible sections taking up layout. A4 paper, background graphics enabled, and browser headers/footers off are recommended for the closest appearance. The standalone card pages are front and back; there are no intentionally blank pages.
+
+## Gmail spam deliverability
+For FormSubmit.co, finish the one-time email confirmation, then submit a test form. In Gmail, if the legitimate notification lands in Spam, select Not spam. A narrowly scoped filter on the verified sending address may help; avoid broadly trusting every sender or disabling spam protection. For stronger sender identity, configure a verified custom domain on Resend with SPF/DKIM/DMARC. Inbox delivery cannot be guaranteed or tested from the source repository alone.
