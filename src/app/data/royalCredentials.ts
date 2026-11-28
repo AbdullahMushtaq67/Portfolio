@@ -66,31 +66,31 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"Oracle AI Vector Search Certified Professional Certification","year":"2025","source":"LinkedIn"},
     {"name":"Oracle Cloud Infrastructure 2025 Certified Generative AI Professional","year":"2025","source":"LinkedIn"},
     {"name":"Oracle Data Platform Certified Foundations Associate","year":"2025","source":"LinkedIn"},
-    {"name":"Oracle Certified Foundations Associate","year":"2025","source":"LinkedIn"},
-    {"name":"Oracle Cloud Infrastructure 2025 Certified Foundations Associate","year":"2025","source":"LinkedIn"}
+    {"name":"Oracle Certified Foundations Associate","year":"2025","image":"/certs/batch-2026/oracle-foundations.webp","source":"LinkedIn"},
+    {"name":"Oracle Cloud Infrastructure 2025 Certified Foundations Associate","year":"2025","image":"/certs/batch-2026/oracle-oci-foundations.webp","source":"LinkedIn"}
   ],
   "Dubai Future Foundation": [
     {"name":"1 Million Prompters","year":"2025","source":"LinkedIn"}
   ],
   "ICMPD": [
-    {"name":"Soft Skills Training","year":"2025","source":"LinkedIn"}
+    {"name":"Soft Skills Training","year":"2025","image":"/certs/batch-2026/soft-skills.webp","source":"LinkedIn"}
   ],
   "Cisco": [
     {"name":"Cisco Networking Academy — Ethical Hacker","year":"2025","image":"/certs/cisco/ethical-hacker.jpg","source":"LinkedIn"},
     {"name":"Introduction to Cyber security","year":"2025","image":"/certs/cisco/intro-to-cybersecurity.jpg","source":"LinkedIn"}
   ],
   "OPSWAT": [
-    {"name":"OPSWAT — Critical Infrastructure Protection","year":"2025","source":"LinkedIn"}
+    {"name":"OPSWAT — Critical Infrastructure Protection","year":"2025","image":"/certs/batch-2026/opswat-cip.webp","source":"LinkedIn"}
   ],
   "HP LIFE": [
     {"name":"Agile Project Management Certifications","year":"2024","image":"/certs/hp-life/agile-project-management.jpg","source":"LinkedIn"},
     {"name":"Cyber security awareness","year":"2025","image":"/certs/hp-life/cybersecurity-awareness.jpg","source":"LinkedIn"}
   ],
   "University of Minnesota": [
-    {"name":"Human Resource Management","year":"2024","source":"LinkedIn"}
+    {"name":"Human Resource Management: HR for People Managers","year":"2024","image":"/certs/batch-2026/hr-people-managers.webp","source":"LinkedIn"}
   ],
   "Unilever": [
-    {"name":"Unilever Supply Chain Data Analyst","year":"2024","source":"LinkedIn"}
+    {"name":"Unilever Supply Chain Data Analyst","year":"2024","image":"/certs/batch-2026/unilever-supply-chain.webp","source":"LinkedIn"}
   ],
   "ADP": [
     {"name":"ADP Payroll Specialist","year":"2024","verify":"https://coursera.org/verify/professional-cert/9AE6CICGP7NM","image":"/certs/other/adp-payroll-specialist.jpg","source":"LinkedIn"}

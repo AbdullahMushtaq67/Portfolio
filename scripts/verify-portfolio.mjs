@@ -11,18 +11,24 @@ const required=[
  'src/app/PremiumPortfolio.tsx','src/app/components/premium.css','src/app/data/premiumI18n.ts'
 ];
 const credentials=readFileSync(join(root,'src/app/data/royalCredentials.ts'),'utf8');
-for(const match of credentials.matchAll(/\b(?:image|document)\s*:\s*['"]\/([^'"]+)['"]/g))required.push('public/'+match[1]);
+for(const match of credentials.matchAll(/["']?(?:image|document)["']?\s*:\s*['"]\/([^'"]+)['"]/g))required.push('public/'+match[1]);
 const careerSource=readFileSync(join(root,'src/app/data/royalCareer.ts'),'utf8');
 for(const m of careerSource.matchAll(/"image":\s*"\/(ach-[^"]+)"/g))required.push('public/'+m[1]);
+for(const projectAsset of ['tuwaiq-shield.png','najd-recon.png','saqrintel.webp','phishguard.jpg','cybercrawler.webp','orbitwatch.webp'])required.push('public/projects/'+projectAsset);
 const missing=[...new Set(required)].filter(p=>!existsSync(join(root,p))||statSync(join(root,p)).size===0);
 if(missing.length){console.error('Missing referenced public assets:',missing);process.exit(1)}
-for(const projectAsset of [
- 'public/projects/tuwaiq-shield.png',
- 'public/projects/najd-recon.png',
- 'public/projects/saqrintel.webp',
- 'public/projects/phishguard.jpg',
- 'public/projects/cybercrawler.webp'
-])required.push(projectAsset);
+
+// Prevent uploading the same certificate twice when new images arrive.
+const existingCredentialKeys=new Set();
+const credentialObjects=[...credentials.matchAll(/\{"name":"([^"]+)"([^}]*)\}/g)];
+for(const match of credentialObjects){
+ const title=match[1].toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
+ const year=match[2].match(/"year":"([^"]+)"/)?.[1]||'';
+ const key=title+'|'+year;
+ if(existingCredentialKeys.has(key)){console.error('Duplicate certification with same title and year:',match[1],year);process.exit(1)}
+ existingCredentialKeys.add(key);
+}
+if(credentialObjects.length!==57){console.error('Expected 57 existing records (53 credentials + 4 events), found',credentialObjects.length);process.exit(1)}
 const fromLinkedIn=(credentials.match(/"source":"LinkedIn"/g)||[]).length;
 const fromExisting=(credentials.match(/"source":"Existing portfolio"/g)||[]).length;
 const eventCount=(credentials.match(/"source":"Event \/ recognition"/g)||[]).length;
@@ -59,4 +65,4 @@ if(print.includes('rh-disclosure')||print.includes('Two selectable-text, single-
 if(!print.includes('const pages=cardSides.map')||!print.includes('iframe')||!print.includes('brand-amm.png')){
  console.error('Two-page card printer / logo integration missing');process.exit(1);
 }
-console.log('Portfolio assets, source PDFs, brand, localization, light/dark and card-print integrations verified.');
+console.log('Portfolio assets, source PDFs, 53 non-event credentials plus 4 events, deduplication, brand, localization, themes and CV/card-print templates verified.');
