@@ -295,3 +295,17 @@
 @media(max-width:1050px){.rp-highlights-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rp-about-card-wide{gap:24px;padding:28px}}
 @media(max-width:690px){.rp-about-card-wide{grid-template-columns:1fr;padding:24px;gap:20px}.rp-about-card-wide .rp-about-portrait{margin:0 auto 5px}.rp-about-description>p{font-size:18px}.rp-education-cards{grid-template-columns:1fr}.rp-highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-highlights-section{padding:58px 0}}
 @media(max-width:390px){.rp-highlights-grid{grid-template-columns:1fr}.rp-highlight-card img{height:170px}.rp-about-description .rp-about-facts{gap:24px}}
+
+
+/* Three institution-specific education cards, always using authentic issuer identities. */
+.rp-education-cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.rp-education-cards article{padding:23px 23px 25px;min-height:245px;gap:9px}
+.rp-education-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:9px}
+.rp-education-logo{display:flex;align-items:center;justify-content:center;width:88px;height:75px;overflow:hidden;background:#fff;border:1px solid #e4e9e1;border-radius:10px;padding:7px;flex:0 0 auto}
+.rp-education-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.rp-education-text-logo{font-size:21px!important;letter-spacing:-.055em;color:#15684c!important;font-weight:800;line-height:1}
+.rp-education-index{margin-left:auto}
+.rp-education-cards article>strong{font-size:15px;max-width:100%;line-height:1.4}
+.rp-education-cards article>span:not(.rp-education-index){font-size:12px;line-height:1.55}
+@media(max-width:810px){.rp-education-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rp-education-cards{grid-template-columns:1fr}.rp-education-cards article{min-height:0}.rp-education-logo{width:77px;height:66px}}

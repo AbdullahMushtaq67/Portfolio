@@ -191,8 +191,15 @@ export default function PremiumPortfolio(){
     <div className="rp-container">
       <SectionIntro eyebrow={t.educationEyebrow} title={t.educationTitle} description={t.educationDesc}/>
       <div className="rp-education rp-education-cards">
-        {base.education.slice(0,2).map((entry,i)=><article key={entry.degree}>
-          <span className="rp-education-index">{String(i+1).padStart(2,'0')}</span>
+        {base.education.map((entry,i)=><article key={entry.degree}>
+          <div className="rp-education-card-header">
+            <span className="rp-education-logo">
+              {i===0?<img src="/logo-iu.png" alt="Iqra University logo" loading="lazy"/>:
+               i===1?<img src="/logo-ict.jpg" alt="Iqra College of Technology and Skills logo" loading="lazy"/>:
+               <span className="rp-education-text-logo" aria-label="Alison">Alison</span>}
+            </span>
+            <span className="rp-education-index">{String(i+1).padStart(2,'0')}</span>
+          </div>
           <strong>{entry.degree}</strong>
           <span>{entry.institution}</span>
           <small>{entry.period}</small>
