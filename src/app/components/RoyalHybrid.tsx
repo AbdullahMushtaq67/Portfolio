@@ -69,14 +69,16 @@ const qrSrc=(dest:string)=>dest===profile.linkedIn?'/royal/linkedin-qr.png':dest
 const destinations=[{key:'LinkedIn',url:profile.linkedIn},{key:'Portfolio',url:profile.portfolio},{key:'CV hub',url:profile.portfolio+'#resume'}];
 export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  const [docLang,setDocLang]=useState<DownloadLanguage|' '>(lang==='ar'?' ':lang);const [style,setStyle]=useState<'classic'|'executive'>('classic');const [flipped,setFlipped]=useState(false);
+ useEffect(()=>setDocLang(lang==='ar'?' ':lang),[lang]);
  useEffect(()=>{if(location.hash==='#resume')document.getElementById('resume')?.scrollIntoView({block:'start'})},[]);
  const resolved=docLang===' '?'en':docLang;
  const print=(template:'classic'|'executive')=>{if(docLang===' ')return;setStyle(template);document.body.classList.add('rh-printing');const done=()=>{document.body.classList.remove('rh-printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)};
+ const printCard=()=>{if(docLang===' ')return;document.body.classList.add('rh-card-printing');const done=()=>{document.body.classList.remove('rh-card-printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)};
  const cvtitle=docLang==='ar'||docLang==='ur'?(docLang==='ar'?profile.nameArabic:'عبداللہ محمد مشتاق'):profile.name;
  const cv=cvLabels[resolved];
  return <section id="resume" className="rh-section rh-resume" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell"><div className="rh-kicker">RECRUITER RESOURCES</div><h2>{tr(lang,'resume')}</h2><p className="rh-lead">Two selectable-text, single-column CV layouts. Choose a document language; use the browser’s Save as PDF option. All translations require editorial review before professional use.</p>
  <div className="rh-resumegrid"><div className="rh-resumepanel"><label htmlFor="rh-doclang">{tr(lang,'language')}</label><select id="rh-doclang" value={docLang} onChange={e=>setDocLang(e.target.value as DownloadLanguage)}><option value=" ">{tr(lang,'select')}</option>{languages.map(([code,title])=><option key={code} value={code}>{title}</option>)}</select><div className="rh-cvoptions"><button disabled={docLang===' '} onClick={()=>print('classic')}><FileText size={21}/><span><strong>{tr(lang,'classic')}</strong><small>{tr(lang,'print')}</small></span><Download size={18}/></button><button disabled={docLang===' '} onClick={()=>print('executive')}><FileText size={21}/><span><strong>{tr(lang,'executive')}</strong><small>{tr(lang,'print')}</small></span><Download size={18}/></button></div><p className="rh-disclosure">These are print-to-PDF templates, not pre-generated downloadable files. Both use real text; no ATS system can be guaranteed 100% compatible.</p></div>
- <div className="rh-cardcolumn"><h3>{tr(lang,'card')}</h3><button type="button" aria-label={tr(lang,'flip')} className={'rh-cardflip'+(flipped?' is-flipped':'')} onClick={()=>setFlipped(x=>!x)}><span className="rh-cardinner"><span className="rh-cardface rh-cardface-front"><img className="rh-cardportrait" src="/profile.jpg" alt=""/><span className="rh-cardbrand">AMM<span> / PROFESSIONAL PROFILE</span></span><strong>{lang==='ar'?profile.nameArabic:profile.name}</strong><small>{lang==='ar'?profile.roleArabic:profile.role}</small><em>View contact links and QR codes ↻</em></span><span className="rh-cardface rh-cardface-back"><strong>CONNECT / EXPLORE</strong><span className="rh-qrrow">{destinations.map(d=><span key={d.key}><img src={qrSrc(d.url)} alt={'QR to '+d.key} loading="lazy"/><small>{d.key}</small></span>)}</span><small>{profile.email}</small></span></span></button><div className="rh-cardlinks">{destinations.map(d=><a href={d.url} key={d.key} target={d.key==='CV hub'?'_self':'_blank'} rel="noopener noreferrer">{d.key} <ArrowUpRight size={15}/></a>)}</div></div></div>
+ <div className="rh-cardcolumn"><h3>{tr(lang,'card')}</h3><button type="button" aria-label={tr(lang,'flip')} className={'rh-cardflip'+(flipped?' is-flipped':'')} onClick={()=>setFlipped(x=>!x)}><span className="rh-cardinner"><span className="rh-cardface rh-cardface-front"><img className="rh-cardportrait" src="/profile.jpg" alt=""/><span className="rh-cardbrand">AMM<span> / PROFESSIONAL PROFILE</span></span><strong>{lang==='ar'?profile.nameArabic:profile.name}</strong><small>{lang==='ar'?profile.roleArabic:profile.role}</small><em>View contact links and QR codes ↻</em></span><span className="rh-cardface rh-cardface-back"><strong>CONNECT / EXPLORE</strong><span className="rh-qrrow">{destinations.map(d=><span key={d.key}><img src={qrSrc(d.url)} alt={'QR to '+d.key} loading="lazy"/><small>{d.key}</small></span>)}</span><small>{profile.email}</small></span></span></button><div className="rh-cardlinks">{destinations.map(d=><a href={d.url} key={d.key} target={d.key==='CV hub'?'_self':'_blank'} rel="noopener noreferrer">{d.key} <ArrowUpRight size={15}/></a>)}</div><button type="button" className="rh-cardprint" disabled={docLang===' '} onClick={printCard}><FileDown size={16}/> {tr(lang,'print')} — {tr(lang,'card')}</button></div></div>
  </div>
  <div className={'rh-print-sheet rh-print-'+style} dir={resolved==='ar'||resolved==='ur'?'rtl':'ltr'}>
  <header><h1>{cvtitle}</h1><p>{profile.role}</p><p>{profile.email} · {profile.linkedIn} · {profile.portfolio}</p></header>
@@ -87,6 +89,16 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  <section><h2>{cv.education}</h2><p>BS Computer Science — Iqra University (2023–2027, expected)</p><p>Diploma of Associate Engineering, Computer Information Technology (2022)</p></section>
  <section><h2>{cv.skills}</h2><p>Security Operations · SIEM · Governance, Risk & Compliance · ISO 27001 · IT Infrastructure · Networking · Python · Cloud Observability</p></section>
  <footer>Portfolio and current credentials: {profile.portfolio}</footer></div>
+
+ <div className="rh-print-card-sheet" dir={resolved==='ar'||resolved==='ur'?'rtl':'ltr'}>
+  <section className="rh-exportcard rh-exportfront"><div className="rh-exportheading">AMM / PROFESSIONAL PROFILE</div>
+   <div className="rh-exportidentity"><div><h1>{cvtitle}</h1><p>{resolved==='ar'?profile.roleArabic:profile.role}</p></div><img src="/profile.jpg" alt="" /></div>
+  </section>
+  <section className="rh-exportcard rh-exportback"><h2>Connect & explore</h2>
+    <div className="rh-exportqrs">{destinations.map(d=><div key={d.key}><img src={qrSrc(d.url)} alt={'QR code: '+d.key}/><span>{d.key}</span></div>)}</div>
+    <footer>{profile.email}</footer>
+  </section>
+ </div>
  </section>
 }
 export function RoyalContact({lang}:{lang:UiLanguage}){

@@ -155,3 +155,26 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}
  .rh-print-executive h1{color:#124a38}
  .rh-print-executive h2{color:#124a38;border-color:#b5c6be}
 }
+/* Front/back professional card: print or save as a real PDF with scannable bundled QR images. */
+.rh-cardprint{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#174d3a;color:#fff;border:1px solid #174d3a;border-radius:9px;padding:10px 15px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.rh-cardprint:disabled{opacity:.5;cursor:not-allowed}
+.rh-print-card-sheet{display:none}
+@media print{
+ body.rh-card-printing *{visibility:hidden!important}
+ body.rh-card-printing .rh-print-card-sheet,body.rh-card-printing .rh-print-card-sheet *{visibility:visible!important}
+ body.rh-card-printing .rh-print-card-sheet{display:block!important;position:absolute;inset:0;z-index:110000;width:100%;background:#fff;color:#122e25}
+ .rh-exportcard{width:170mm;height:99mm;margin:12mm auto;border-radius:6mm;border:1.2mm solid #baa171;padding:12mm;break-inside:avoid!important;position:relative;overflow:hidden;font:12pt/1.35 Arial,sans-serif}
+ .rh-exportfront{background:#0b3b2e!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rh-exportheading{letter-spacing:.12em;font-size:10pt;color:#e6c789}
+ .rh-exportidentity{display:flex;align-items:flex-end;justify-content:space-between;gap:12mm;height:80%}
+ .rh-exportidentity h1{font:600 24pt/1.1 Georgia,serif;max-width:100mm;margin:0 0 6mm}
+ .rh-exportidentity p{font-size:12pt;max-width:110mm}
+ .rh-exportidentity img{width:41mm;height:49mm;object-fit:cover;border:1mm solid #d8bf83;border-radius:4mm}
+ .rh-exportback{background:#fffdfa!important;color:#153c2b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rh-exportback h2{font:600 17pt Georgia,serif;text-align:center;margin:0 0 8mm}
+ .rh-exportqrs{display:flex;gap:8mm;justify-content:space-evenly;align-items:center}
+ .rh-exportqrs>div{display:flex;flex:1;flex-direction:column;align-items:center;gap:2mm}
+ .rh-exportqrs img{width:35mm;height:35mm;object-fit:contain}
+ .rh-exportqrs span{font:bold 10pt Arial,sans-serif}
+ .rh-exportback footer{text-align:center;font-size:11pt;margin-top:6mm}
+}
