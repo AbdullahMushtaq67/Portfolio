@@ -58,6 +58,7 @@ const print=readFileSync(join(root,'src/app/components/RoyalHybrid.tsx'),'utf8')
 if(!print.includes('rh-exec-layout')||!print.includes('rh-print-classic')||!print.includes('rh-print-executive')||!print.includes("querySelector<HTMLElement>('.rh-print-'+template)")){
  console.error('Classic and Executive print templates must remain distinct and selectable');process.exit(1);
 }
+if(!print.includes('const content=cvSource.outerHTML')){console.error('CV printer must preserve Executive document classes');process.exit(1)}
 if(print.includes('/profile.jpg')||preview.includes('/profile.jpg')){console.error('Obsolete portrait reference found');process.exit(1)}
 if(preview.includes('rp-about-portrait')){console.error('About contains duplicate photo');process.exit(1)}
 

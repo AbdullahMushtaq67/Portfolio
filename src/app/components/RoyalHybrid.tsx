@@ -83,7 +83,7 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  frame.setAttribute('aria-hidden','true');
  frame.style.cssText='position:fixed;left:-9999px;top:0;width:820px;height:1100px;border:0;opacity:0;pointer-events:none';
  const direction=resolved==='ar'||resolved==='ur'?'rtl':'ltr';
- const content='<div class="rh-print-sheet rh-print-'+template+'">'+cvSource.innerHTML+'</div>';
+ const content=cvSource.outerHTML; // Preserve Executive's separate classes and document layout in the isolated print frame.
  let disposed=false;let timer:number|undefined;
  const cleanup=()=>{
   if(disposed)return;disposed=true;
