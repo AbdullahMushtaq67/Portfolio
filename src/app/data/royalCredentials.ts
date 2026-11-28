@@ -104,7 +104,7 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"HRCI – Human Resource Associate","year":"2024","image":"/certs/other/hrci-human-resource-associate.png","source":"Existing portfolio"}
   ],
   "NEBOSH": [
-    {"name":"International General Certificate in Occupational Health and Safety","source":"Existing portfolio"}
+    {"name":"International General Certificate in Occupational Health and Safety","image":"/certs/other/nebosh-igc.svg","source":"Existing portfolio"}
   ],
   "LEORON": [
     {"name":"ACGRC – Advanced Certificate in Governance, Risk and Compliance","source":"Existing portfolio"}
