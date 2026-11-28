@@ -178,3 +178,42 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}
  .rh-exportqrs span{font:bold 10pt Arial,sans-serif}
  .rh-exportback footer{text-align:center;font-size:11pt;margin-top:6mm}
 }
+
+
+/* About portrait — larger, editorial, and consistent with the royal-green identity. */
+.rh-about-card{isolation:isolate;box-shadow:0 18px 44px rgba(4,24,18,.22)}
+.rh-about-photo-stage{
+  position:relative;min-height:290px;display:flex;justify-content:center;align-items:center;
+  overflow:hidden;padding:26px 20px 18px;
+  background:radial-gradient(ellipse at 50% 4%,rgba(207,181,114,.23),transparent 53%),
+             linear-gradient(140deg,#0b3028 6%,#1c503f 75%,#0a3329 100%);
+}
+.rh-about-photo-stage::before{
+  content:"";position:absolute;inset:18px;border:1px solid rgba(215,188,123,.28);
+  border-radius:14px;pointer-events:none;
+}
+.rh-about-photo-stage::after{
+  content:"";position:absolute;bottom:20px;left:17%;right:17%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(218,188,117,.7),transparent);pointer-events:none;
+}
+.rh-about-photo-frame{
+  position:relative;width:clamp(154px,72%,230px);aspect-ratio:4/4.5;max-height:252px;
+  overflow:hidden;border-radius:16px 16px 10px 10px;
+  border:2px solid rgba(226,201,140,.76);
+  box-shadow:0 15px 36px rgba(1,21,16,.42),0 0 0 6px rgba(248,235,194,.06);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.rh-about-card:hover .rh-about-photo-frame{
+  transform:translateY(-3px);
+  box-shadow:0 20px 42px rgba(1,21,16,.5),0 0 0 6px rgba(248,235,194,.10);
+}
+.rh-about-portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center 23%}
+.rh-about-card-details{padding:24px 24px 28px}
+@media(max-width:767px){
+  .rh-about-photo-stage{min-height:290px}
+  .rh-about-photo-frame{width:min(66%,230px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .rh-about-photo-frame{transition:none}
+  .rh-about-card:hover .rh-about-photo-frame{transform:none}
+}

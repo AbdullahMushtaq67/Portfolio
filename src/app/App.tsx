@@ -938,18 +938,22 @@ export default function App() {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="rounded-xl p-6 sm:p-8 text-center w-full"
+              className="rounded-2xl overflow-hidden w-full rh-about-card"
               style={{ background: C.card, border: `1px solid ${C.border}` }}
             >
-              {/* Profile Picture */}
-              <div className="flex justify-center mb-5">
-                <img
-                  src="/profile.jpg"
-                  alt="Abdullah Mohammad Mushtaq"
-                  style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center 15%', border: `2px solid ${C.border}` }}
-                />
+              {/* Larger original portrait in a refined, responsive editorial frame. */}
+              <div className="rh-about-photo-stage">
+                <div className="rh-about-photo-frame">
+                  <img
+                    src="/profile.jpg"
+                    alt="Abdullah Mohammad Mushtaq — professional portrait"
+                    className="rh-about-portrait"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
-              <div className="space-y-3 text-sm" style={{ color: C.muted }}>
+              <div className="rh-about-card-details space-y-3 text-sm" style={{ color: C.muted }}>
                 {[
                   { label: t.aboutLocation, value: t.aboutLocationVal },
                   { label: t.aboutEmail, value: 'abdullah.mushtaq6876@gmail.com', link: 'mailto:abdullah.mushtaq6876@gmail.com' },
@@ -1143,7 +1147,7 @@ export default function App() {
       <RoyalResumeHub lang={lang} />
       <Divider />
       {/* ── Contact ── */}
-      <section id="contact" className="py-20 sm:py-28 px-4 sm:px-6 relative" style={{ background: C.bg2, zIndex: 1, overflow: 'hidden' }}>
+      <section id="contact" className="py-20 sm:py-28 px-4 sm:px-6 relative" style={{ background: '#082f27', zIndex: 1, overflow: 'hidden' }}>
         {/* Video background */}
         <video
           autoPlay
@@ -1156,14 +1160,16 @@ export default function App() {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: 0.42,
+            opacity: 0.32,
+            filter: 'grayscale(100%) contrast(1.12) brightness(0.74)',
+            mixBlendMode: 'luminosity',
             zIndex: 0,
           }}
         >
           <source src="https://res.cloudinary.com/da76ww9ps/video/upload/v1780397998/security-video-BYriqXQY_nfmcn0.webm" type="video/webm" />
         </video>
-        {/* Dark overlay to maintain readability */}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(11,17,32,0.6) 0%, rgba(11,17,32,0.45) 100%)', zIndex: 1 }} />
+        {/* Emerald tonal overlay replaces the old navy/blue cast while preserving motion and readability. */}
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(4,37,28,0.80) 0%, rgba(5,42,32,0.73) 46%, rgba(3,31,24,0.88) 100%)', zIndex: 1 }} />
 
         <div className="max-w-2xl mx-auto text-center" style={{ position: 'relative', zIndex: 2 }}>
           <SectionHeading>{t.contactHeading}</SectionHeading>
