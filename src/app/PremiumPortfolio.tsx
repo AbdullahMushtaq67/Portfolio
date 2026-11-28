@@ -1,0 +1,188 @@
+import {useEffect,useMemo,useState} from 'react';
+import {ArrowDown,ArrowRight,ArrowUpRight,Check,ChevronDown,ChevronLeft,ChevronRight,Download,ExternalLink,FileText,Github,Globe,Instagram,Linkedin,Mail,MapPin,Menu,Moon,Search,ShieldCheck,Sun,X,Facebook} from 'lucide-react';
+import {translations} from './translations';
+import {profile,work,projects,articles,type PortfolioProject,type UiLanguage} from './data/royalCareer';
+import {certifications,allCredentials} from './data/royalCredentials';
+import {premiumText,projectTranslations,workTranslations,articleSummaries,type PremiumLanguage} from './data/premiumI18n';
+import {RoyalResumeHub,RoyalContact} from './components/RoyalHybrid';
+import './components/premium.css';
+
+const heroVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780159913/hero-bg-ikK1LdWz_cghkxm.mp4';
+const contactVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780397998/security-video-BYriqXQY_nfmcn0.webm';
+const projectMedia:Record<string,{image?:string;url?:string}>={
+ orbitwatch:{url:'https://github.com/AbdullahMushtaq67/Orbit-Watch'},
+ najd:{url:'https://github.com/AbdullahMushtaq67/NAJD-Recon'},
+ saqr:{url:'https://github.com/AbdullahMushtaq67/SAQRIntel'},
+ phishguard:{url:'https://github.com/AbdullahMushtaq67/PhishingGuard'},
+ climacast:{image:'/proj-climacast.jpg'},
+ plant:{image:'/proj-leafai.jpg',url:'https://github.com/AbdullahMushtaq67/LeafScan'},
+ network:{image:'/proj-network.jpg'},
+ encryption:{image:'/proj-encryption.jpg',url:'https://github.com/AbdullahMushtaq67/Encryption-App'},
+};
+const extraProjects:PortfolioProject[]=[
+ {id:'autopaper',title:'Question Paper Formation Software',category:'Education technology',status:'Demonstrated interface',
+  summary:'Question-paper creation software with subject, class, marks and question selection.',
+  problem:'Manual exam preparation is time-consuming.',approach:'Design a form-based interface for multiple-choice and long questions, editing and paper generation.',
+  outcome:'The uploaded screenshot demonstrates the project interface and its listed capabilities.',
+  stack:['Web application','Education','Document generation']},
+ {id:'urgov',title:'urGovernment App',category:'Web application',status:'Interface screenshot',
+  summary:'A sign-in interface for a government-themed web application.',
+  problem:'Service applications need clear account access screens.',approach:'A focused username-and-password entry interface.',
+  outcome:'The supplied screenshot shows the sign-in screen. Server features have not been verified.',
+  stack:['Web UI','Authentication interface']}
+];
+projectMedia.autopaper={image:'/proj-autopaper.jpg'};
+projectMedia.urgov={image:'/proj-phishing.jpg'};
+const everyProject=[...projects,...extraProjects];
+const featuredIds=['orbitwatch','najd','saqr','phishguard','plant','climacast'];
+const siteSocials=[
+ {label:'LinkedIn',url:profile.linkedIn,Icon:Linkedin},
+ {label:'GitHub',url:profile.github,Icon:Github},
+ {label:'Instagram',url:'https://www.instagram.com/am_2k2_?igsh=MWJyc2VtMHF6cHpzMQ%3D%3D&utm_source=qr',Icon:Instagram},
+ {label:'Facebook',url:'https://www.facebook.com/share/1ESTADtLDz/?mibextid=wwXIfr',Icon:Facebook},
+ {label:'X',url:'https://x.com/__abdullah20__?s=11',Icon:ExternalLink},
+ {label:'Medium',url:profile.medium,Icon:FileText},
+];
+const safeExternal=(u?:string)=>Boolean(u&&/^https:\/\//i.test(u));
+const isoFields:Record<string,Record<PremiumLanguage,string>>={
+ 'Cybersecurity':{en:'Cybersecurity',ar:'الأمن السيبراني',de:'Cybersicherheit'},
+ 'Governance & GRC':{en:'Governance & GRC',ar:'الحوكمة والمخاطر والامتثال',de:'Governance & GRC'},
+ 'Cloud & Networking':{en:'Cloud & Networking',ar:'الحوسبة السحابية والشبكات',de:'Cloud & Netzwerke'},
+ 'AI & Data':{en:'AI & Data',ar:'الذكاء الاصطناعي والبيانات',de:'KI & Daten'},
+ 'Management':{en:'Management',ar:'الإدارة',de:'Management'},
+ 'IT & Technology':{en:'IT & Technology',ar:'تقنية المعلومات',de:'IT & Technologie'}
+};
+const groupName=(key:string,lang:PremiumLanguage)=>isoFields[key]?.[lang]||key;
+
+function Brand({inverse=false}:{inverse?:boolean}){
+ return <span className={'rp-brand '+(inverse?'rp-brand-inverse':'')}>
+  <img src="/brand-amm.png" alt="AMM — signature monogram" width="78" height="46"/>
+  <span className="rp-brand-copy"><strong>Abdullah Mohammad Mushtaq</strong><small>Security · Systems · Trust</small></span>
+ </span>;
+}
+function SectionIntro({eyebrow,title,description}:{eyebrow:string;title:string;description?:string}){
+ return <div className="rp-sectionintro"><span className="rp-eyebrow">{eyebrow}</span><h2>{title}</h2>{description&&<p>{description}</p>}</div>;
+}
+export default function PremiumPortfolio(){
+ const [lang,setLang]=useState<PremiumLanguage>('en');
+ const [theme,setTheme]=useState<'light'|'dark'>('light');
+ const [menuOpen,setMenuOpen]=useState(false);
+ const [showAllProjects,setShowAllProjects]=useState(false);
+ const [showAllCredentials,setShowAllCredentials]=useState(false);
+ const [search,setSearch]=useState('');
+ const [issuer,setIssuer]=useState('');
+ const [field,setField]=useState('');
+ const [selectedCredId,setSelectedCredId]=useState('');
+ const [previewModal,setPreviewModal]=useState(false);
+ const [expandedProject,setExpandedProject]=useState<string|null>(null);
+ useEffect(()=>{try{const saved=window.localStorage.getItem('abdullah-portfolio-theme');if(saved==='dark'||saved==='light')setTheme(saved)}catch{}},[]);
+ useEffect(()=>{try{window.localStorage.setItem('abdullah-portfolio-theme',theme)}catch{}},[theme]);
+ useEffect(()=>{document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.documentElement.lang=lang},[lang]);
+ useEffect(()=>{if(!previewModal)return;function close(e:KeyboardEvent){if(e.key==='Escape')setPreviewModal(false)}window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[previewModal]);
+ const t=premiumText[lang],base=translations[lang];
+ const orgs=useMemo(()=>Object.keys(certifications).sort((a,b)=>a.localeCompare(b)),[]);
+ const fields=useMemo(()=>Array.from(new Set(allCredentials.flatMap(c=>c.fields))).sort(),[]);
+ const matching=useMemo(()=>allCredentials.filter(c=>(!issuer||c.issuer===issuer)&&(!field||c.fields.includes(field))&&(!search||[c.name,c.issuer,...c.fields].join(' ').toLowerCase().includes(search.toLowerCase()))),[issuer,field,search]);
+ const spotlight=allCredentials.find(c=>c.id===selectedCredId)||allCredentials.find(c=>c.name==='IBM Data Analyst')||allCredentials[0];
+ const filteredList=showAllCredentials?matching:matching.slice(0,9);
+ const displayProjects=showAllProjects?everyProject:everyProject.filter(p=>featuredIds.includes(p.id));
+ const featured=[{small:'Microsoft',title:'SC-200',hint:'Security Operations Analyst',find:'SC-200'},
+  {small:'ISO/IEC 27001',title:'Lead Auditor',hint:'Information Security',find:'27001:2022'},
+  {small:'Stanford',title:'Code in Place',hint:'Programming education',find:'Code in Place'}];
+ const openCred=(c:typeof allCredentials[number])=>{setSelectedCredId(c.id);document.getElementById('credentials')?.scrollIntoView({behavior:'smooth',block:'start'})};
+ const sourceFor=(c:typeof allCredentials[number])=>c.document||c.image;
+ return <div className={'rp-site '+(theme==='dark'?'rp-dark':'rp-light')} dir={lang==='ar'?'rtl':'ltr'}>
+  <a className="rp-skip" href="#home">Skip to content</a>
+  <header className="rp-header">
+   <div className="rp-container rp-header-inner">
+    <a href="#home" aria-label="Home" className="rp-brand-link" onClick={()=>setMenuOpen(false)}><Brand/></a>
+    <nav aria-label="Main navigation" className={'rp-nav '+(menuOpen?'rp-nav-open':'')}>
+      {(['home','projects','credentials','experience','about','writing','resume','contact'] as const).map(id=><a key={id} href={'#'+id} onClick={()=>setMenuOpen(false)}>{t.nav[id]}</a>)}
+    </nav>
+    <div className="rp-toptools">
+     <label className="rp-lang"><Globe size={14}/><span className="rp-sr-only">{t.langLabel}</span><select value={lang} onChange={e=>{setLang(e.target.value as PremiumLanguage);setMenuOpen(false)}} aria-label={t.langLabel}><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option></select></label>
+     <button type="button" className="rp-iconbutton rp-theme" onClick={()=>setTheme(v=>v==='light'?'dark':'light')} title={theme==='dark'?t.themeLight:t.themeDark} aria-label={theme==='dark'?t.themeLight:t.themeDark}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
+     <button type="button" className="rp-iconbutton rp-menu-btn" onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={t.menu}>{menuOpen?<X size={20}/>:<Menu size={20}/>}</button>
+    </div>
+   </div>
+  </header>
+
+  <main>
+   <section className="rp-hero" id="home">
+    <video autoPlay muted loop playsInline preload="none" className="rp-hero-video" aria-hidden="true"><source src={heroVideo} type="video/mp4"/></video>
+    <div className="rp-container rp-hero-grid">
+      <div className="rp-hero-copy">
+        <span className="rp-eyebrow">{t.eyebrow}</span>
+        <span className="rp-introducing">{t.intro}</span>
+        <h1>{lang==='ar'?profile.nameArabic:<>Abdullah<br/>Mohammad<br/><span>Mushtaq.</span></>}</h1>
+        <h3>{t.subtitle}</h3>
+        <p>{t.heroDesc}</p>
+        <div className="rp-hero-actions"><a className="rp-button rp-primary" href="#resume"><Download size={16}/>{t.resumeCta}</a><a className="rp-button rp-outline" href="#projects">{t.projectsCta}<ArrowUpRight size={16}/></a><a className="rp-button rp-minimal" href="#contact">{t.contactCta}<ArrowRight size={16}/></a></div>
+        <div className="rp-location"><MapPin size={15}/>{t.location}</div>
+        <div className="rp-hero-credentials"><span>Microsoft SC-200</span><span>ISO 27001 LA</span><span>Stanford Code in Place</span></div>
+      </div>
+      <div className="rp-hero-art"><div className="rp-portrait-orbit"><div className="rp-portrait"><img src="/profile.jpg" alt="Professional portrait" fetchPriority="high"/></div></div><span className="rp-portrait-vertical">SECURITY  ·  SYSTEMS  ·  TRUST</span><span className="rp-portrait-plaque"><ShieldCheck size={18}/><span>{t.trusted}</span></span></div>
+    </div>
+    <div className="rp-container rp-scroll-indicator"><ArrowDown size={13}/>{t.milestones}</div>
+   </section>
+   <div className="rp-milestone-section"><div className="rp-container rp-milestone-grid">
+   {featured.map((item,i)=><a href="#credentials" key={item.title} onClick={()=>{const cred=allCredentials.find(c=>c.name.includes(item.find));if(cred)setSelectedCredId(cred.id)}}><span className="rp-milestone-index">{String(i+1).padStart(2,'0')}</span><div><small>{item.small}</small><strong>{item.title}</strong><span>{item.hint}</span></div><ArrowUpRight size={15}/></a>)}
+   </div></div>
+
+   <section className="rp-section rp-credentials-section" id="credentials">
+    <div className="rp-container">
+     <div className="rp-sectiontop"><SectionIntro eyebrow={t.credentialsEyebrow} title={t.credentialsTitle} description={t.credentialsDesc}/><button className="rp-textbutton" onClick={()=>setShowAllCredentials(true)}>{t.allCredentials}<ArrowUpRight size={16}/></button></div>
+     <div className="rp-credential-showcase">
+      <div className="rp-preview-pane">
+       <div className="rp-preview-label"><span>{t.credentialCollection}</span><small>{String(allCredentials.indexOf(spotlight)+1).padStart(2,'0')} / {allCredentials.length}</small></div>
+       <div className="rp-document-frame">
+         {spotlight.image?<img src={spotlight.image} alt={spotlight.name} loading="lazy"/>:spotlight.document?<object data={spotlight.document+'#toolbar=0&navpanes=0'} type="application/pdf" aria-label={spotlight.name}><div className="rp-document-placeholder"><FileText size={48}/><span>{spotlight.name}</span></div></object>:<div className="rp-document-placeholder"><ShieldCheck size={46}/><span>{spotlight.issuer}</span><small>{t.credentialNoImage}</small></div>}
+       </div>
+       <div className="rp-preview-buttons"><button aria-label="Previous certificate" onClick={()=>setSelectedCredId(allCredentials[(allCredentials.indexOf(spotlight)-1+allCredentials.length)%allCredentials.length].id)}><ChevronLeft size={17}/></button><span>{t.viewPreview}</span><button aria-label="Next certificate" onClick={()=>setSelectedCredId(allCredentials[(allCredentials.indexOf(spotlight)+1)%allCredentials.length].id)}><ChevronRight size={17}/></button></div>
+      </div>
+      <div className="rp-preview-info"><span className="rp-eyebrow">{t.featured}</span><h3>{spotlight.name}</h3><p className="rp-issuer-line">{spotlight.issuer}{spotlight.year?' · '+spotlight.year:''}</p><p>{t.credentialsDesc}</p>
+       <div className="rp-quick-credentials">{[...allCredentials.filter(c=>c.name.includes('SC-200')), ...allCredentials.filter(c=>c.name.includes('27001:2022')),...allCredentials.filter(c=>c.name.includes('Code in Place')), ...allCredentials.filter(c=>c.verify)].filter((c,i,a)=>a.findIndex(x=>x.id===c.id)===i).slice(0,4).map((c,i)=><button key={c.id} className={spotlight.id===c.id?'rp-quick-active':''} onClick={()=>setSelectedCredId(c.id)}><span>{String(i+1).padStart(2,'0')}</span>{c.name}<ArrowUpRight size={15}/></button>)}</div>
+       <div className="rp-credential-actions">{safeExternal(spotlight.verify)?<a className="rp-button rp-primary" target="_blank" rel="noopener noreferrer" href={spotlight.verify}>{t.verify}<ExternalLink size={15}/></a>:<span className="rp-verification-note">{t.verificationPending}</span>}
+       {sourceFor(spotlight)&&<button type="button" className="rp-button rp-outline" onClick={()=>setPreviewModal(true)}>{t.viewDocument}<ArrowUpRight size={15}/></button>}</div>
+      </div>
+     </div>
+     <div className="rp-credential-filters"><label className="rp-credential-search"><Search size={17}/><input type="search" placeholder={t.search} aria-label={t.search} value={search} onChange={e=>setSearch(e.target.value)}/></label><select value={issuer} onChange={e=>setIssuer(e.target.value)} aria-label={t.allIssuers}><option value="">{t.allIssuers}</option>{orgs.map(o=><option key={o} value={o}>{o}</option>)}</select><select value={field} onChange={e=>setField(e.target.value)} aria-label={t.allFields}><option value="">{t.allFields}</option>{fields.map(f=><option key={f} value={f}>{groupName(f,lang)}</option>)}</select></div>
+     <div className="rp-issuer-chips">{['',...orgs].map(o=><button key={o} className={issuer===o?'rp-active':''} onClick={()=>{setIssuer(o);setShowAllCredentials(false)}}>{o||t.allIssuers}</button>)}</div>
+     <div className="rp-cert-list">{filteredList.map(c=><button className={'rp-cert-mini '+(spotlight.id===c.id?'rp-selected':'')} key={c.id} onClick={()=>openCred(c)}><span className="rp-cert-monogram">{c.issuer.slice(0,2).toUpperCase()}</span><span><strong>{c.name}</strong><small>{c.issuer} · {c.fields.slice(0,2).map(x=>groupName(x,lang)).join(' / ')}</small></span>{c.verify?<Check size={16} className="rp-cert-verified"/>:<ArrowUpRight size={16}/>}</button>)}</div>
+     {matching.length===0&&<p className="rp-empty">{lang==='ar'?'لا توجد شهادات مطابقة لخيارات البحث.':lang==='de'?'Keine passenden Zertifikate gefunden.':'No credentials match these filters.'}</p>}
+     {matching.length>filteredList.length&&<button className="rp-loadmore" onClick={()=>setShowAllCredentials(true)}>{t.viewMore}<ChevronDown size={16}/></button>}
+    </div>
+   </section>
+
+   <section className="rp-section rp-projects-section" id="projects"><div className="rp-container">
+     <div className="rp-sectiontop"><SectionIntro eyebrow={t.projectsEyebrow} title={t.projectsTitle} description={t.projectsDesc}/><button className="rp-textbutton" onClick={()=>setShowAllProjects(v=>!v)}>{showAllProjects?t.viewLess:t.allProjects}<ArrowUpRight size={16}/></button></div>
+     <div className="rp-project-list">{displayProjects.map((p,i)=>{
+      const localized=lang==='en'?p:projectTranslations[lang][p.id];
+      const media=projectMedia[p.id];const expanded=expandedProject===p.id;
+      return <article className={'rp-project-row '+(media?.image?'rp-with-image':'')} key={p.id}>
+        <span className="rp-row-number">{String(i+1).padStart(2,'0')}</span>
+        {media?.image&&<img className="rp-project-image" src={media.image} alt={p.title+' application screenshot'} loading="lazy"/>}
+        <div className="rp-project-content"><small>{p.category} · {p.status}</small><h3>{p.title}</h3><p>{localized?.summary||p.summary}</p><div className="rp-tech-tags">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
+          {expanded&&<div className="rp-project-details"><strong>{t.projectProblem}</strong><p>{localized?.problem||p.problem}</p><strong>{t.projectApproach}</strong><p>{localized?.approach||p.approach}</p><strong>{t.projectOutcome}</strong><p>{localized?.outcome||p.outcome}</p></div>}</div>
+        <div className="rp-project-actions">{safeExternal(media?.url)&&<a href={media!.url} target="_blank" rel="noopener noreferrer" aria-label={p.title+' GitHub'} title={t.github}><Github size={17}/></a>}<button type="button" aria-label={t.caseStudy+' — '+p.title} onClick={()=>setExpandedProject(expanded?null:p.id)}><ArrowUpRight size={17}/></button></div>
+       </article>})}</div>
+   </div></section>
+
+   <section className="rp-trust-section"><div className="rp-container rp-trust-card"><div className="rp-trust-copy"><span className="rp-eyebrow">{t.trustEyebrow}</span><h2>{t.trustTitle}</h2><p>{t.trustDesc}</p><div className="rp-trust-points">{[[t.trust1,t.trust1d],[t.trust2,t.trust2d],[t.trust3,t.trust3d]].map(([title,desc],i)=><div key={title}><small>0{i+1}</small><strong>{title}</strong><span>{desc}</span></div>)}</div></div><div className="rp-trust-emblem"><div className="rp-trust-ring"><ShieldCheck size={92} strokeWidth={.65}/></div></div></div></section>
+
+   <section className="rp-section rp-career-section" id="experience"><div className="rp-container rp-career-grid">
+      <div><SectionIntro eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDesc}/><div className="rp-career-list">{work.map((w,i)=>{const l=lang==='en'?null:workTranslations[lang][w.id];return <article key={w.id}><span className="rp-career-index">{String(i+1).padStart(2,'0')}</span><div><h3>{l?.role||w.role}</h3><strong>{w.organization}</strong><small>{w.place.replace(/\s*· Confirm.*$/,'')} · {w.dates}</small>{i<3&&<p>{l?.highlights[0]||w.highlights[0]}</p>}</div></article>})}</div></div>
+      <div id="about"><SectionIntro eyebrow={t.aboutEyebrow} title={t.aboutTitle}/><div className="rp-about-card"><div className="rp-about-portrait"><img src="/profile.jpg" alt="Portrait"/></div><strong>{t.aboutLabel}</strong>{[base.aboutP1,base.aboutP2,base.aboutP3].map((p,i)=><p key={i}>{p}</p>)}<div className="rp-about-facts"><span>{t.currentBase}<strong>{t.location}</strong></span><span>{t.languages}<strong>{t.languageValues}</strong></span></div></div><div className="rp-education"><h3>{t.education}</h3>{base.education.slice(0,2).map((e,i)=><article key={e.degree}><strong>{e.degree}</strong><span>{e.institution}</span><small>{e.period}</small></article>)}</div></div>
+   </div></section>
+
+   <section className="rp-section rp-writing-section" id="writing"><div className="rp-container"><div className="rp-sectiontop"><SectionIntro eyebrow={t.writingEyebrow} title={t.writingTitle} description={t.writingDesc}/><a className="rp-textbutton" href={profile.medium} target="_blank" rel="noopener noreferrer">{t.viewAllWriting}<ArrowUpRight size={16}/></a></div><div className="rp-articles">{articles.map((a,i)=><a key={a.url} href={a.url} target="_blank" rel="noopener noreferrer"><span>{a.date} · MEDIUM</span><h3>{a.title}</h3><p>{lang==='en'?a.excerpt:articleSummaries[lang][i]}</p><strong>{t.readMedium}<ArrowUpRight size={16}/></strong></a>)}</div></div></section>
+
+   <section className="rp-resume-section" aria-label={t.resumeTitle}><div className="rp-container"><SectionIntro eyebrow={t.resumeEyebrow} title={t.resumeTitle} description={t.resumeDesc}/></div><RoyalResumeHub lang={lang as UiLanguage}/></section>
+
+   <section className="rp-contact-section" id="contact"><video autoPlay muted loop playsInline preload="none" aria-hidden="true" className="rp-contact-video"><source src={contactVideo} type="video/webm"/></video><div className="rp-container rp-contact-inner"><span className="rp-eyebrow">{t.contactEyebrow}</span><h2>{t.contactTitle}</h2><p>{t.contactDesc}</p><a className="rp-button rp-contact-email" href={'mailto:'+profile.email}>{t.emailLink}<Mail size={16}/></a><RoyalContact lang={lang as UiLanguage}/></div></section>
+  </main>
+  <footer className="rp-footer"><div className="rp-container"><div className="rp-footer-main"><div><Brand inverse/><p>{t.footerSummary}</p></div><div><strong>{t.socials}</strong><div className="rp-socials">{siteSocials.map(s=><a href={s.url} key={s.label} title={s.label} aria-label={s.label} target="_blank" rel="noopener noreferrer"><s.Icon size={18}/></a>)}</div></div><div><strong>{t.nav.contact}</strong><a href={'mailto:'+profile.email}>{profile.email}</a><a href={profile.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div><div className="rp-footer-bottom"><small>© {new Date().getFullYear()} Abdullah Mohammad Mushtaq · {t.footerTag}</small><a href="#home">{t.backToTop}<ArrowUpRight size={14}/></a></div></div></footer>
+
+  {previewModal&&spotlight&&<div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setPreviewModal(false)}}><div className="rp-modal" role="dialog" aria-modal="true" aria-label={spotlight.name}><button className="rp-modal-close" onClick={()=>setPreviewModal(false)} aria-label={t.close}><X size={23}/></button><h2>{spotlight.name}</h2>{spotlight.document?<iframe src={spotlight.document} title={spotlight.name} />:spotlight.image?<img src={spotlight.image} alt={spotlight.name}/>:null}<div className="rp-modal-links">{spotlight.document&&<a href={spotlight.document} target="_blank" rel="noopener noreferrer">{t.viewDocument}<ExternalLink size={14}/></a>}{safeExternal(spotlight.verify)&&<a href={spotlight.verify} target="_blank" rel="noopener noreferrer">{t.verify}<ExternalLink size={14}/></a>}</div></div></div>}
+ </div>;
+}

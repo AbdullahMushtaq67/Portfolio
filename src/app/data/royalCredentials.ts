@@ -1,17 +1,17 @@
 /** Single editable issuer catalogue, adapted from the existing Portfolio repository. Verification links below are original user-supplied URLs; validate before relying on them. */
-export type Credential = {name:string;year?:string;verify?:string;image?:string};
+export type Credential = {name:string;year?:string;verify?:string;image?:string;document?:string};
 export const certifications: Record<string, Credential[]> = {
     IBM: [
       { name: 'Cybersecurity IT Fundamentals Specialization',  year: '2025', verify: 'https://www.credly.com/badges/0c572a23-5a62-4c0f-880c-c62b8904cf61', image: '/certs/ibm/ibm-cyber-fundamentals.png' },
-      { name: 'IBM AI Product Manager',                        year: '2025', verify: 'https://coursera.org/verify/professional-cert/FNJGYEJG4LZ5' },
+      { name: 'IBM AI Product Manager',                        year: '2025', verify: 'https://coursera.org/verify/professional-cert/FNJGYEJG4LZ5', document: '/credential-documents/Coursera_FNJGYEJG4LZ5_1780410618190.pdf' },
       { name: 'IBM Business Intelligence (BI) Analyst',        year: '2024', verify: 'https://coursera.org/verify/professional-cert/PVQEKBFXPK9E', image: '/certs/ibm/ibm-bi-analyst.jpg' },
-      { name: 'IBM Cybersecurity Analyst',                     year: '2025', verify: 'https://coursera.org/verify/professional-cert/HO1CYE5BQASP' },
+      { name: 'IBM Cybersecurity Analyst',                     year: '2025', verify: 'https://coursera.org/verify/professional-cert/HO1CYE5BQASP', document: '/credential-documents/Coursera_HO1CYE5BQASP_1780410618190.pdf' },
       { name: 'IBM Data Analyst',                              year: '2024', verify: 'https://coursera.org/verify/professional-cert/7ZGAD8X8CI28', image: '/certs/ibm/ibm-data-analyst.jpg' },
-      { name: 'IBM IT Project Manager',                        year: '2025', verify: 'https://coursera.org/verify/professional-cert/LGI1T1AEDYX0' },
-      { name: 'IBM IT Support',                                year: '2025', verify: 'https://coursera.org/verify/professional-cert/XF5RZZ1FJU19' },
-      { name: 'IBM Project Manager',                           year: '2025', verify: 'https://coursera.org/verify/professional-cert/C6BAGBISN5XV' },
-      { name: 'IBM Systems Analyst',                           year: '2025', verify: 'https://coursera.org/verify/professional-cert/D6NPZG1BGWFX' },
-      { name: 'IT Fundamentals for Cybersecurity',             year: '2025', verify: 'https://coursera.org/verify/specialization/UFQIGO8Q3ZFL' },
+      { name: 'IBM IT Project Manager',                        year: '2025', verify: 'https://coursera.org/verify/professional-cert/LGI1T1AEDYX0', document: '/credential-documents/Coursera_LGI1T1AEDYX0_1780410618191.pdf' },
+      { name: 'IBM IT Support',                                year: '2025', verify: 'https://coursera.org/verify/professional-cert/XF5RZZ1FJU19', document: '/credential-documents/Coursera_XF5RZZ1FJU19_1780410618192.pdf' },
+      { name: 'IBM Project Manager',                           year: '2025', verify: 'https://coursera.org/verify/professional-cert/C6BAGBISN5XV', document: '/credential-documents/Coursera_C6BAGBISN5XV_1780410618188.pdf' },
+      { name: 'IBM Systems Analyst',                           year: '2025', verify: 'https://coursera.org/verify/professional-cert/D6NPZG1BGWFX', document: '/credential-documents/Coursera_D6NPZG1BGWFX_1780410618189.pdf' },
+      { name: 'IT Fundamentals for Cybersecurity',             year: '2025', verify: 'https://coursera.org/verify/specialization/UFQIGO8Q3ZFL', document: '/credential-documents/Coursera_UFQIGO8Q3ZFL_1780410618192.pdf' },
     ],
     Microsoft: [
       { name: 'Microsoft Certified: Security Operations Analyst Associate (SC-200)', year: '2026' },
@@ -48,9 +48,9 @@ export const certifications: Record<string, Credential[]> = {
     ],
     OPSWAT: [{ name: 'Critical Infrastructure Protection' }],
     Rutgers: [
-      { name: 'Advanced Global Procurement & Sourcing Specialization' },
-      { name: 'Global Procurement & Sourcing Specialization' },
-      { name: 'Supply Chain Management Specialization' },
+      { name: 'Advanced Global Procurement & Sourcing Specialization', verify: 'https://coursera.org/verify/specialization/SMJX5XW18SG0', document: '/credential-documents/Coursera_SMJX5XW18SG0_1780260416817.pdf' },
+      { name: 'Global Procurement & Sourcing Specialization', verify: 'https://coursera.org/verify/specialization/U072E2UARDF6', document: '/credential-documents/Coursera_U072E2UARDF6_1780260416818.pdf' },
+      { name: 'Supply Chain Management Specialization', verify: 'https://coursera.org/verify/specialization/09NE6SHTIWRE', document: '/credential-documents/Coursera_09NE6SHTIWRE_1780260416816.pdf' },
     ],
     'EU Cyber Academy': [
       { name: 'CRPO – Certified Ransomware Protection Officer', year: '2026', image: '/certs/eu-cyber-academy/crpo.png' },
