@@ -46,3 +46,6 @@ This is a **draft pull request**. Main and production remain unchanged.
 - Four participation/appreciation documents remain indexed separately under Events & Community, bringing the total catalogue to 57 listings. This is a catalogued count, **not a claim that all 53 have been independently verified**.
 - Where a credential lacks a real verification URL, no dummy link is generated. Existing real PDFs and URLs were retained where aliases matched the previous issuer catalogue.
 - Certifications whose issue titles/issuers differ between user LinkedIn and existing portfolio should be manually reviewed before publication (particularly "Microsoft IT Support Specialist" issue-year duplicates, Cisco Ethical Hacker as a course, Stanford Code in Place participation).
+
+## Image asset integrity correction
+The initial three compressed JPEG previews failed decoding. This follow-up replaces them with byte-verified valid assets: PhishGuard JPEG, CyberCrawler WebP and SAQRIntel WebP. Source dashboard screenshots for TUWAIQ Shield and NAJD-Recon remain unchanged.

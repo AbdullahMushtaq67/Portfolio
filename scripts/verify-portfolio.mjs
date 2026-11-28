@@ -18,9 +18,9 @@ if(missing.length){console.error('Missing referenced public assets:',missing);pr
 for(const projectAsset of [
  'public/projects/tuwaiq-shield.png',
  'public/projects/najd-recon.png',
- 'public/projects/saqrintel.jpg',
+ 'public/projects/saqrintel.webp',
  'public/projects/phishguard.jpg',
- 'public/projects/cybercrawler.jpg'
+ 'public/projects/cybercrawler.webp'
 ])required.push(projectAsset);
 const fromLinkedIn=(credentials.match(/"source":"LinkedIn"/g)||[]).length;
 const fromExisting=(credentials.match(/"source":"Existing portfolio"/g)||[]).length;
@@ -36,7 +36,7 @@ const career=readFileSync(join(root,'src/app/data/royalCareer.ts'),'utf8');
 if(!career.includes("id:'tuwaiq'")||!career.includes("id:'crawler'")||!career.includes("id:'mpi'")||!career.includes("Arduino Nano")){
  console.error('Required TUWAIQ, CyberCrawler, or MPI project details missing');process.exit(1);
 }
-for(const asset of ['tuwaiq-shield.png','najd-recon.png','saqrintel.jpg','phishguard.jpg','cybercrawler.jpg']){
+for(const asset of ['tuwaiq-shield.png','najd-recon.png','saqrintel.webp','phishguard.jpg','cybercrawler.webp']){
  if(!preview.includes(asset)){console.error('Project image not wired: '+asset);process.exit(1)}
 }
 if(!preview.includes('base.education.map')||!preview.includes('/logo-iu.png')||!preview.includes('/logo-ict.jpg')){console.error('Three education cards with matched issuer logos are required');process.exit(1)}
