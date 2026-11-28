@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Mail, Linkedin, Github, ChevronDown, MapPin, Calendar, ImagePlus, User, Instagram, Facebook, Menu, X, FolderOpen, Folder } from 'lucide-react';
 
 import { translations, Lang } from './translations';
+import {RoyalFeatured,RoyalCredentialExplorer,RoyalProjects,RoyalExperience,RoyalArticles,RoyalResumeHub,RoyalContact,RoyalOrbitalSeal} from './components/RoyalHybrid';
 
 function XIcon({ size = 22, style }: { size?: number; style?: React.CSSProperties }) {
   return (
@@ -13,18 +14,7 @@ function XIcon({ size = 22, style }: { size?: number; style?: React.CSSPropertie
 }
 
 // ─── Palette ───────────────────────────────────────────────────────────────
-const C = {
-  bg0:      '#0b1120',
-  bg1:      '#101624',
-  bg2:      '#141c2e',
-  card:     '#1a2236',
-  border:   '#253044',
-  accent:   '#3e7cb1',
-  accentHi: '#5a9fd4',
-  text:     '#e0e6ed',
-  muted:    '#b8c1d1',
-  faint:    '#7a8ba0',
-};
+const C = {bg0:'#082820',bg1:'#0b3228',bg2:'#104034',card:'#184739',border:'#527365',accent:'#dfbf7d',accentHi:'#f2d6a0',text:'#f8f8f3',muted:'#d8e6dd',faint:'#a5c1b3'};
 
 // ─── Image Placeholder ──────────────────────────────────────────────────────
 function ImgPlaceholder({ width = '100%', height = 180, round = false, label = 'Add Image' }: {
@@ -159,9 +149,9 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="text-center mb-16 uppercase tracking-widest"
+      className="text-center mb-16"
       style={{
-        fontFamily: 'Oswald, sans-serif',
+        fontFamily: 'Inter, system-ui, sans-serif',
         fontSize: 'clamp(2rem, 4vw, 3rem)',
         fontWeight: 700,
         color: C.text,
@@ -346,9 +336,9 @@ function TechLineButton({
         onClick={onClick}
         className="px-8 py-3 rounded font-semibold tracking-widest text-sm uppercase transition-all"
         style={{
-          fontFamily: 'Oswald, sans-serif',
+          fontFamily: 'Inter, system-ui, sans-serif',
           background: primary ? C.accent : 'transparent',
-          color: primary ? '#fff' : C.muted,
+          color: primary ? '#142e26' : C.muted,
           border: primary ? 'none' : `1px solid ${C.border}`,
         }}
         onMouseEnter={e => {
@@ -455,7 +445,7 @@ function CertImageCard({ cert, delay, onClick }: { cert: CertEntry; delay: numbe
               animate={{ opacity: 1, scale: 1 }}
               style={{
                 background: 'rgba(10,20,40,0.82)', color: C.accentHi,
-                fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem',
+                fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.7rem',
                 letterSpacing: '0.12em', textTransform: 'uppercase',
                 padding: '7px 16px', borderRadius: 6,
                 border: `1px solid ${C.accent}66`,
@@ -538,7 +528,7 @@ function CertFolder({ issuer, certs, groupIndex, onViewImage }: {
           }
         </motion.div>
         <span style={{
-          fontFamily: 'Oswald, sans-serif', fontWeight: 700,
+          fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700,
           fontSize: '0.68rem', letterSpacing: '0.1em',
           textTransform: 'uppercase', whiteSpace: 'nowrap',
           color: isOpen ? '#fff' : palette.tab,
@@ -572,7 +562,7 @@ function CertFolder({ issuer, certs, groupIndex, onViewImage }: {
         >
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{
-              fontFamily: 'Oswald, sans-serif', fontWeight: 700,
+              fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700,
               fontSize: '0.95rem', color: C.text, margin: 0,
               letterSpacing: '0.06em', overflow: 'hidden',
               textOverflow: 'ellipsis', whiteSpace: 'nowrap',
@@ -739,78 +729,9 @@ export default function App() {
     setMenuOpen(false);
   };
 
-  const NAV = ['home', 'about', 'education', 'achievements', 'certifications', 'projects', 'experience', 'skills', 'contact'];
+  const NAV = ['home', 'experience', 'projects', 'certifications', 'resume', 'articles', 'contact'];
 
-  const certifications: Record<string, CertEntry[]> = {
-    IBM: [
-      { name: 'Cybersecurity IT Fundamentals Specialization',  year: '2025', verify: 'https://www.credly.com/badges/0c572a23-5a62-4c0f-880c-c62b8904cf61', image: '/certs/ibm/ibm-cyber-fundamentals.png' },
-      { name: 'IBM AI Product Manager',                        year: '2025', verify: 'https://coursera.org/verify/professional-cert/FNJGYEJG4LZ5' },
-      { name: 'IBM Business Intelligence (BI) Analyst',        year: '2024', verify: 'https://coursera.org/verify/professional-cert/PVQEKBFXPK9E', image: '/certs/ibm/ibm-bi-analyst.jpg' },
-      { name: 'IBM Cybersecurity Analyst',                     year: '2025', verify: 'https://coursera.org/verify/professional-cert/HO1CYE5BQASP' },
-      { name: 'IBM Data Analyst',                              year: '2024', verify: 'https://coursera.org/verify/professional-cert/7ZGAD8X8CI28', image: '/certs/ibm/ibm-data-analyst.jpg' },
-      { name: 'IBM IT Project Manager',                        year: '2025', verify: 'https://coursera.org/verify/professional-cert/LGI1T1AEDYX0' },
-      { name: 'IBM IT Support',                                year: '2025', verify: 'https://coursera.org/verify/professional-cert/XF5RZZ1FJU19' },
-      { name: 'IBM Project Manager',                           year: '2025', verify: 'https://coursera.org/verify/professional-cert/C6BAGBISN5XV' },
-      { name: 'IBM Systems Analyst',                           year: '2025', verify: 'https://coursera.org/verify/professional-cert/D6NPZG1BGWFX' },
-      { name: 'IT Fundamentals for Cybersecurity',             year: '2025', verify: 'https://coursera.org/verify/specialization/UFQIGO8Q3ZFL' },
-    ],
-    Microsoft: [
-      { name: 'AI Product Manager' },
-      { name: 'Cybersecurity Analyst' },
-      { name: 'IT Support Specialist' },
-      { name: 'Program Management' },
-    ],
-    Google: [
-      { name: 'Google AI Professional Certificate',           year: '2026', image: '/certs/google/google-ai.png' },
-      { name: 'Google Cybersecurity Professional Certificate', year: '2025', image: '/certs/google/google-cybersecurity.png' },
-      { name: 'Google IT Support Professional Certificate',    year: '2024', verify: 'https://coursera.org/verify/professional-cert/DX8HA8WBDE41', image: '/certs/google/google-it-support.png' },
-      { name: 'Google Project Management Certificate',         year: '2024', verify: 'https://coursera.org/verify/professional-cert/HLAXBFUWNWFQ', image: '/certs/google/google-project-management.jpg' },
-      { name: 'Networking in Google Cloud',                    year: '2025', image: '/certs/google/networking-google-cloud.png' },
-      { name: 'Fundamentals of Digital Marketing',             year: '2020', verify: 'https://learndigital.withgoogle.com/link/1qsdpcedm9s', image: '/certs/google/digital-marketing.jpg' },
-      { name: 'Cloud Certification Engineer Preparation' },
-      { name: 'Cloud Network Engineer' },
-    ],
-    Cisco: [
-      { name: 'Ethical Hacker',                  year: '2025', image: '/certs/cisco/ethical-hacker.jpg' },
-      { name: 'Introduction to Cybersecurity',   year: '2025', image: '/certs/cisco/intro-to-cybersecurity.jpg' },
-    ],
-    Oracle: [
-      { name: 'AI Vector Search Certified Professional' },
-      { name: 'OCI 2025 Certified AI Foundations Associate' },
-      { name: 'OCI 2025 Certified Foundations Associate' },
-      { name: 'OCI Certified Generative AI Professional' },
-      { name: 'Oracle Certified Foundations Associate' },
-    ],
-    'HP Life': [
-      { name: 'Agile Project Management',                  year: '2025', image: '/certs/hp-life/agile-project-management.jpg' },
-      { name: 'Introduction to Cybersecurity Awareness',   year: '2025', image: '/certs/hp-life/cybersecurity-awareness.jpg' },
-      { name: 'Certified Ethical Hacking Awareness' },
-    ],
-    OPSWAT: [{ name: 'Critical Infrastructure Protection' }],
-    Rutgers: [
-      { name: 'Advanced Global Procurement & Sourcing Specialization' },
-      { name: 'Global Procurement & Sourcing Specialization' },
-      { name: 'Supply Chain Management Specialization' },
-    ],
-    'EU Cyber Academy': [
-      { name: 'CRPO – Certified Ransomware Protection Officer', year: '2026', image: '/certs/eu-cyber-academy/crpo.png' },
-      { name: 'CSCSO – Certified SME Cyber Security Officer',    year: '2026', image: '/certs/eu-cyber-academy/cscso.png' },
-    ],
-    'ISC2': [{ name: 'Cybersecurity Specialist (CC)' }],
-    'EC-Council': [{ name: 'Cybersecurity for Businesses' }],
-    NEBOSH: [{ name: 'International General Certificate in Occupational Health and Safety' }],
-    LEORON: [{ name: 'ACGRC – Advanced Certificate in Governance, Risk and Compliance' }],
-    'ISO/IEC': [{ name: 'ISO/IEC 27001:2022 Lead Auditor' }],
-    'Govt. of Punjab': [{ name: 'Certified Ethical Hacker (CEH)', year: '2025', image: '/certs/govt-punjab/certified-ethical-hacker.png' }],
-    Other: [
-      { name: 'ADP – Entry-Level Payroll Specialist', year: '2024', verify: 'https://coursera.org/verify/professional-cert/9AE6CICGP7NM', image: '/certs/other/adp-payroll-specialist.jpg' },
-      { name: 'HRCI – Human Resource Associate',       year: '2024', image: '/certs/other/hrci-human-resource-associate.png' },
-      { name: 'Alison – Diploma in Human Resources Management' },
-      { name: 'Unilever – Supply Chain Data Analyst' },
-      { name: 'Univ. of Maryland – Cybersecurity in the AI Era' },
-      { name: 'Univ. of Minnesota – Human Resource Management' },
-    ],
-  };
+
 
   return (
     <div style={{ background: C.bg0, color: C.text, fontFamily: 'Inter, sans-serif', minHeight: '100vh', overflowX: 'hidden' }}>
@@ -834,7 +755,7 @@ export default function App() {
         }}
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, fontSize: '1.2rem', color: C.accent, letterSpacing: '0.1em' }}>
+          <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, fontSize: '1.2rem', color: C.accent, letterSpacing: '0.1em' }}>
             AMM
           </span>
           <div className="hidden md:flex items-center gap-7 text-xs">
@@ -842,7 +763,7 @@ export default function App() {
               <button
                 key={s}
                 onClick={() => scrollTo(s)}
-                style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 500, letterSpacing: '0.1em', color: C.muted, textTransform: 'uppercase' }}
+                style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 500, letterSpacing: '0.1em', color: C.muted, textTransform: 'uppercase' }}
                 className="hover:text-white transition-colors"
               >
                 {t.navLabels[s as keyof typeof t.navLabels] ?? s}
@@ -856,7 +777,7 @@ export default function App() {
                   onClick={() => setLang(l)}
                   className="px-2 py-0.5 rounded text-xs font-semibold transition-all"
                   style={{
-                    fontFamily: 'Oswald, sans-serif',
+                    fontFamily: 'Inter, system-ui, sans-serif',
                     letterSpacing: '0.08em',
                     background: lang === l ? C.accent : 'transparent',
                     color: lang === l ? '#fff' : C.faint,
@@ -900,7 +821,7 @@ export default function App() {
                   onClick={() => scrollTo(s)}
                   className="text-left py-3 hover:text-white transition-colors"
                   style={{
-                    fontFamily: 'Oswald, sans-serif', fontWeight: 500, fontSize: '0.95rem',
+                    fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 500, fontSize: '0.95rem',
                     letterSpacing: '0.1em', color: C.muted, textTransform: 'uppercase',
                     borderBottom: `1px solid ${C.border}55`,
                   }}
@@ -916,7 +837,7 @@ export default function App() {
                     onClick={() => setLang(l)}
                     className="px-3 py-1.5 rounded text-xs font-semibold transition-all"
                     style={{
-                      fontFamily: 'Oswald, sans-serif',
+                      fontFamily: 'Inter, system-ui, sans-serif',
                       letterSpacing: '0.08em',
                       background: lang === l ? C.accent : 'transparent',
                       color: lang === l ? '#fff' : C.faint,
@@ -934,6 +855,7 @@ export default function App() {
 
       {/* ── Hero ── */}
       <section id="home" className="min-h-screen flex items-center justify-center relative" style={{ zIndex: 1, overflow: 'hidden' }}>
+        <RoyalOrbitalSeal />
         {/* Hero video background */}
         <video
           autoPlay muted loop playsInline
@@ -947,12 +869,12 @@ export default function App() {
         </video>
         <div className="text-center px-6 relative z-10">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
-            <div className="mb-3 text-xs tracking-widest uppercase" style={{ color: C.accent, fontFamily: 'Oswald, sans-serif' }}>
+            <div className="mb-3 text-xs tracking-widest uppercase" style={{ color: C.accent, fontFamily: 'Inter, system-ui, sans-serif' }}>
               {t.heroTagline}
             </div>
             <h1
               style={{
-                fontFamily: 'Oswald, sans-serif',
+                fontFamily: 'Inter, system-ui, sans-serif',
                 fontWeight: 700,
                 fontSize: 'clamp(3rem, 9vw, 7rem)',
                 color: C.text,
@@ -960,11 +882,7 @@ export default function App() {
                 lineHeight: 1.05,
               }}
             >
-              ABDULLAH
-              <br />
-              <span style={{ color: C.accent }}>MOHAMMAD</span>
-              <br />
-              MUSHTAQ
+              {lang==='ar' ? 'عبدالله محمد مشتاق' : <>ABDULLAH<br /><span style={{ color: C.accent }}>MOHAMMAD</span><br />MUSHTAQ</>}
             </h1>
           </motion.div>
 
@@ -986,12 +904,15 @@ export default function App() {
             <TechLineButton onClick={() => scrollTo('projects')}>
               {t.heroCta2}
             </TechLineButton>
+            <TechLineButton onClick={() => scrollTo('resume')}>CV / Resume</TechLineButton>
           </motion.div>
 
         </div>
       </section>
 
       <Divider />
+
+      <RoyalFeatured lang={lang} />
 
       {/* ── About ── */}
       <section id="about" className="py-28 px-4 sm:px-6 relative" style={{ background: C.bg1, zIndex: 1 }}>
@@ -1081,7 +1002,7 @@ export default function App() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-2">
-                      <h3 style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: '1.05rem', color: C.text }}>
+                      <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600, fontSize: '1.05rem', color: C.text }}>
                         {edu.degree}
                       </h3>
                       <span className="flex items-center gap-1 text-xs whitespace-nowrap flex-shrink-0" style={{ color: C.faint }}>
@@ -1147,7 +1068,7 @@ export default function App() {
                 </div>
                 <div className="p-5 flex flex-col gap-2 flex-1">
                   <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: C.accent }}>{a.type}</span>
-                  <h3 style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: '1rem', color: C.text, lineHeight: 1.3 }}>{a.issuer}</h3>
+                  <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600, fontSize: '1rem', color: C.text, lineHeight: 1.3 }}>{a.issuer}</h3>
                   <p className="text-xs leading-relaxed" style={{ color: C.muted }}>{a.desc}</p>
                 </div>
               </motion.div>
@@ -1159,139 +1080,15 @@ export default function App() {
 
       <Divider />
 
-      {/* ── Certifications ── */}
-      <section id="certifications" className="py-20 sm:py-28 px-4 sm:px-6 relative" style={{ background: C.bg2, zIndex: 1 }}>
-        <div className="max-w-7xl mx-auto">
-          <SectionHeading>{t.certHeading}</SectionHeading>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-              gap: '2.2rem 1.6rem',
-              paddingTop: '0.5rem',
-            }}
-          >
-            {Object.entries(certifications).map(([issuer, certs], i) => (
-              <CertFolder key={issuer} issuer={issuer} certs={certs} groupIndex={i} onViewImage={setLightboxImg} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <RoyalCredentialExplorer lang={lang} />
 
       <Divider />
 
-      {/* ── Projects ── */}
-      <section id="projects" className="py-20 sm:py-28 px-4 sm:px-6 relative" style={{ background: C.bg1, zIndex: 1 }}>
-        <div className="max-w-7xl mx-auto">
-          <SectionHeading>{t.projHeading}</SectionHeading>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {t.projects.map((p, i) => {
-              const PROJ_IMGS = [
-                '/proj-autopaper.jpg',
-                '/proj-climacast.jpg',
-                '/proj-encryption.jpg',
-                '/proj-network.jpg',
-                '/proj-phishing.jpg',
-                '/proj-leafai.jpg',
-              ];
-              return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                whileHover={{ y: -4, borderColor: C.accentHi }}
-                className="rounded-xl overflow-hidden"
-                style={{ background: C.card, border: `1px solid ${C.border}`, transition: 'border-color 0.2s', position: 'relative' }}
-              >
-                <TechBorderOverlay rx={12} />
-                <div
-                  onClick={() => setLightboxImg(PROJ_IMGS[i])}
-                  style={{ height: 150, overflow: 'hidden', position: 'relative', cursor: 'pointer' }}
-                  className="group"
-                >
-                  <img
-                    src={PROJ_IMGS[i]}
-                    alt={p.title}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', transition: 'transform 0.3s ease' }}
-                    className="group-hover:scale-105"
-                  />
-                  <div
-                    className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                    style={{ background: 'rgba(0,0,0,0.45)' }}
-                  >
-                    <span className="text-white text-xs font-semibold tracking-widest uppercase px-3 py-1.5 rounded-full" style={{ background: 'rgba(62,124,177,0.85)' }}>{t.clickToView}</span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h3 style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: '1rem', color: C.text, lineHeight: 1.3 }}>
-                      {p.title}
-                    </h3>
-                    <span className="text-xs whitespace-nowrap pt-0.5" style={{ color: C.faint }}>{p.date}</span>
-                  </div>
-                  {p.association && (
-                    <div className="flex items-center gap-1 mb-3 text-xs" style={{ color: C.accent }}>
-                      <MapPin size={11} />{p.association}
-                    </div>
-                  )}
-                  <p className="text-sm leading-relaxed mb-5" style={{ color: C.muted }}>{p.description}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.stack.map((t, ti) => <Tag key={ti}>{t}</Tag>)}
-                  </div>
-                </div>
-              </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <RoyalProjects lang={lang} />
 
       <Divider />
 
-      {/* ── Experience ── */}
-      <section id="experience" className="py-20 sm:py-28 px-4 sm:px-6 relative" style={{ background: C.bg2, zIndex: 1 }}>
-        <div className="max-w-4xl mx-auto">
-          <SectionHeading>{t.expHeading}</SectionHeading>
-          <div className="relative pl-7 sm:pl-8 border-l" style={{ borderColor: C.border }}>
-            {t.experiences.map((exp, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
-                className="mb-10 relative"
-              >
-                {/* Timeline node */}
-                <div
-                  className="absolute -left-[1.85rem] top-1.5 w-3 h-3 rounded-full"
-                  style={{ background: C.accent, border: `2px solid ${C.bg2}` }}
-                />
-                <div
-                  className="rounded-xl p-6"
-                  style={{ background: C.card, border: `1px solid ${C.border}` }}
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
-                    <h3 style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: '1.05rem', color: C.text }}>
-                      {exp.role}
-                    </h3>
-                    <span className="flex items-center gap-1 text-xs whitespace-nowrap" style={{ color: C.faint }}>
-                      <Calendar size={11} />{exp.period}
-                    </span>
-                  </div>
-                  <p className="text-sm font-medium mb-1" style={{ color: C.accent }}>{exp.company}</p>
-                  <div className="flex items-center gap-1 mb-3 text-xs" style={{ color: C.faint }}>
-                    <MapPin size={11} />{exp.location}
-                  </div>
-                  <p className="text-sm leading-relaxed" style={{ color: C.muted }}>{exp.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <RoyalExperience lang={lang} />
 
       <Divider />
 
@@ -1310,7 +1107,7 @@ export default function App() {
                 className="rounded-xl p-6"
                 style={{ background: C.card, border: `1px solid ${C.border}` }}
               >
-                <h3 className="mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, color: C.accent }}>
+                <h3 className="mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600, color: C.accent }}>
                   {cat}
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -1329,7 +1126,7 @@ export default function App() {
             className="mt-8 rounded-xl p-6"
             style={{ background: C.card, border: `1px solid ${C.border}` }}
           >
-            <h3 className="mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 600, color: C.accent }}>
+            <h3 className="mb-4 uppercase tracking-wider text-sm" style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600, color: C.accent }}>
               {t.coreCompHeading}
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -1341,6 +1138,10 @@ export default function App() {
 
       <Divider />
 
+      <RoyalArticles lang={lang} />
+      <Divider />
+      <RoyalResumeHub lang={lang} />
+      <Divider />
       {/* ── Contact ── */}
       <section id="contact" className="py-20 sm:py-28 px-4 sm:px-6 relative" style={{ background: C.bg2, zIndex: 1, overflow: 'hidden' }}>
         {/* Video background */}
@@ -1409,111 +1210,7 @@ export default function App() {
             ))}
           </motion.div>
 
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            className="w-full text-left mb-10"
-            style={{
-              background: C.card,
-              border: `1px solid ${C.border}`,
-              borderRadius: 16,
-              padding: '2rem',
-            }}
-          >
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col sm:flex-row gap-4">
-                <div className="flex-1 flex flex-col gap-1.5">
-                  <label className="text-xs uppercase tracking-widest" style={{ color: C.faint, fontFamily: 'Oswald, sans-serif' }}>Name</label>
-                  <input
-                    type="text"
-                    placeholder="Your name"
-                    value={contactForm.name}
-                    onChange={e => setContactForm(f => ({ ...f, name: e.target.value }))}
-                    className="w-full rounded-lg px-4 py-2.5 text-sm outline-none"
-                    style={{
-                      background: C.bg1,
-                      border: `1px solid ${C.border}`,
-                      color: C.text,
-                      transition: 'border-color 0.2s',
-                    }}
-                    onFocus={e => (e.currentTarget.style.borderColor = C.accent)}
-                    onBlur={e => (e.currentTarget.style.borderColor = C.border)}
-                  />
-                </div>
-                <div className="flex-1 flex flex-col gap-1.5">
-                  <label className="text-xs uppercase tracking-widest" style={{ color: C.faint, fontFamily: 'Oswald, sans-serif' }}>Email</label>
-                  <input
-                    type="email"
-                    placeholder="your@email.com"
-                    value={contactForm.email}
-                    onChange={e => setContactForm(f => ({ ...f, email: e.target.value }))}
-                    className="w-full rounded-lg px-4 py-2.5 text-sm outline-none"
-                    style={{
-                      background: C.bg1,
-                      border: `1px solid ${C.border}`,
-                      color: C.text,
-                      transition: 'border-color 0.2s',
-                    }}
-                    onFocus={e => (e.currentTarget.style.borderColor = C.accent)}
-                    onBlur={e => (e.currentTarget.style.borderColor = C.border)}
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs uppercase tracking-widest" style={{ color: C.faint, fontFamily: 'Oswald, sans-serif' }}>Message</label>
-                <textarea
-                  rows={4}
-                  placeholder="Your message..."
-                  value={contactForm.message}
-                  onChange={e => setContactForm(f => ({ ...f, message: e.target.value }))}
-                  className="w-full rounded-lg px-4 py-2.5 text-sm outline-none resize-none"
-                  style={{
-                    background: C.bg1,
-                    border: `1px solid ${C.border}`,
-                    color: C.text,
-                    transition: 'border-color 0.2s',
-                  }}
-                  onFocus={e => (e.currentTarget.style.borderColor = C.accent)}
-                  onBlur={e => (e.currentTarget.style.borderColor = C.border)}
-                />
-              </div>
-
-              {/* Send Message button with revolving border */}
-              <div className="flex justify-end mt-1">
-                <div style={{ position: 'relative', display: 'inline-block' }}>
-                  <TechBorderOverlay rx={6} />
-                  <button
-                    onClick={() => {
-                      const subject = encodeURIComponent(`Portfolio Contact from ${contactForm.name || 'Visitor'}`);
-                      const body = encodeURIComponent(
-                        `Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\nMessage:\n${contactForm.message}`
-                      );
-                      window.open(
-                        `https://mail.google.com/mail/?view=cm&fs=1&to=abdullah.mushtaq6876@gmail.com&su=${subject}&body=${body}`,
-                        '_blank'
-                      );
-                    }}
-                    className="px-8 py-3 rounded font-semibold tracking-widest text-sm uppercase"
-                    style={{
-                      fontFamily: 'Oswald, sans-serif',
-                      background: C.accent,
-                      color: '#fff',
-                      border: 'none',
-                      cursor: 'pointer',
-                      transition: 'background 0.2s',
-                    }}
-                    onMouseEnter={e => (e.currentTarget.style.background = C.accentHi)}
-                    onMouseLeave={e => (e.currentTarget.style.background = C.accent)}
-                  >
-                    {t.contactCta}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+          <RoyalContact lang={lang} />
 
           <p className="mt-4 text-xs" style={{ color: C.faint }}>
             {t.contactFooter}

@@ -1,0 +1,97 @@
+import {useEffect,useMemo,useState,type FormEvent} from 'react';
+import {ArrowUpRight,BookOpen,BriefcaseBusiness,Check,ChevronDown,Download,ExternalLink,FileDown,FileText,Globe,Mail,Search,ShieldCheck,X} from 'lucide-react';
+import {profile,projects,work,articles,type UiLanguage} from '../data/royalCareer';
+import {allCredentials} from '../data/royalCredentials';
+import './royal.css';
+
+const ui={
+ en:{featured:'Featured credentials',credentials:'Credentials & verification',projects:'Selected engineering work',experience:'Professional experience',articles:'Writing & insights',resume:'Resume & professional card',contact:'Send a message',search:'Search qualifications',issuer:'All issuing organizations',field:'All specializations',view:'View original',verify:'Verify credential',noverify:'Verification link not supplied',details:'Project details',language:'Document language',classic:'Classic ATS-conscious CV',executive:'Executive ATS-conscious CV',print:'Print / save as PDF',card:'Professional sharing card',flip:'Flip card',name:'Name',email:'Email',company:'Company (optional)',message:'Message',send:'Send message',sent:'Your message was submitted.',error:'Could not deliver. Please use the email link.',select:'Select a language',status:'Status',close:'Close'},
+ ar:{featured:'أبرز المؤهلات',credentials:'الشهادات والتحقق',projects:'المشاريع الهندسية',experience:'الخبرة المهنية',articles:'المقالات والمعرفة',resume:'السيرة الذاتية والبطاقة المهنية',contact:'إرسال رسالة',search:'ابحث في المؤهلات',issuer:'كل الجهات المانحة',field:'كل التخصصات',view:'عرض الوثيقة',verify:'التحقق من الشهادة',noverify:'لم يتم توفير رابط تحقق',details:'تفاصيل المشروع',language:'لغة المستند',classic:'السيرة الذاتية البسيطة',executive:'السيرة التنفيذية',print:'طباعة / حفظ PDF',card:'بطاقة التواصل المهنية',flip:'اقلب البطاقة',name:'الاسم',email:'البريد الإلكتروني',company:'المؤسسة (اختياري)',message:'الرسالة',send:'إرسال الرسالة',sent:'تم إرسال رسالتك.',error:'تعذر الإرسال. يرجى التواصل بالبريد الإلكتروني.',select:'اختر اللغة',status:'الحالة',close:'إغلاق'},
+ de:{featured:'Ausgewählte Nachweise',credentials:'Zertifikate & Verifizierung',projects:'Ausgewählte Projekte',experience:'Berufserfahrung',articles:'Artikel & Einblicke',resume:'Lebenslauf & Visitenkarte',contact:'Nachricht senden',search:'Nachweise suchen',issuer:'Alle Anbieter',field:'Alle Fachbereiche',view:'Dokument ansehen',verify:'Zertifikat prüfen',noverify:'Kein Prüfungslink angegeben',details:'Projektdetails',language:'Dokumentsprache',classic:'Klassischer ATS-Lebenslauf',executive:'Moderner ATS-Lebenslauf',print:'Drucken / Als PDF speichern',card:'Digitale Visitenkarte',flip:'Karte umdrehen',name:'Name',email:'E-Mail',company:'Unternehmen (optional)',message:'Nachricht',send:'Nachricht senden',sent:'Nachricht wurde gesendet.',error:'Übertragung fehlgeschlagen. Bitte direkt per E-Mail kontaktieren.',select:'Sprache wählen',status:'Status',close:'Schließen'}
+} as const;
+const tr=(l:UiLanguage,k:keyof typeof ui.en):string=>ui[l][k]||ui.en[k];
+const external=(value?:string)=>Boolean(value && /^https:\/\//i.test(value));
+
+export function RoyalFeatured({lang}:{lang:UiLanguage}){
+ const items=[{title:'Microsoft SC-200',detail:'Security Operations Analyst Associate',issuer:'Microsoft',keyword:'SC-200'},
+ {title:'ISO/IEC 27001:2022',detail:'Lead Auditor',issuer:'ISO/IEC · Lead Auditor',keyword:'27001'},
+ {title:'Stanford Code in Place',detail:'Programming education · 2026',issuer:'Stanford',keyword:'Stanford'}];
+ return <section className="rh-featured" aria-labelledby="rh-featured-title" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell">
+ <div className="rh-kicker">PROFESSIONAL CREDENTIALS</div><h2 id="rh-featured-title">{tr(lang,'featured')}</h2>
+ <div className="rh-featuregrid">{items.map((item,i)=><a className="rh-featurecard" key={item.title} href="#certifications"><span className="rh-featureindex">0{i+1}</span><span className="rh-feature-issuer">{item.issuer}</span><strong>{item.title}</strong><span>{item.detail}</span><ArrowUpRight size={18}/></a>)}</div>
+ </div></section>;
+}
+export function RoyalCredentialExplorer({lang}:{lang:UiLanguage}){
+ const [query,setQuery]=useState('');const [issuer,setIssuer]=useState('');const [field,setField]=useState('');const [selected,setSelected]=useState<typeof allCredentials[number]|null>(null);
+ const issuers=useMemo(()=>Array.from(new Set(allCredentials.map(c=>c.issuer))).sort((a,b)=>a.localeCompare(b)),[]);
+ const fields=useMemo(()=>Array.from(new Set(allCredentials.flatMap(c=>c.fields))).sort(),[]);
+ const filtered=useMemo(()=>allCredentials.filter(c=>(!issuer||c.issuer===issuer)&&(!field||c.fields.includes(field))&&(!query||[c.name,c.issuer,...c.fields].join(' ').toLowerCase().includes(query.trim().toLowerCase()))),[issuer,field,query]);
+ useEffect(()=>{if(!selected)return;const fn=(e:KeyboardEvent)=>{if(e.key==='Escape')setSelected(null)};window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn)},[selected]);
+ return <section className="rh-section rh-credential" id="certifications" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell">
+ <div className="rh-kicker">CREDENTIALS / VERIFIED WHERE AVAILABLE</div><div className="rh-headingrow"><div><h2>{tr(lang,'credentials')}</h2><p>Browse actual issuer records and available certificate images. Links are shown only if a verification URL was supplied.</p></div><span className="rh-counter">{filtered.length} / {allCredentials.length}</span></div>
+ <div className="rh-controls"><label className="rh-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={tr(lang,'search')} aria-label={tr(lang,'search')}/></label>
+ <select aria-label={tr(lang,'issuer')} value={issuer} onChange={e=>setIssuer(e.target.value)}><option value="">{tr(lang,'issuer')}</option>{issuers.map(x=><option key={x} value={x}>{x}</option>)}</select>
+ <select aria-label={tr(lang,'field')} value={field} onChange={e=>setField(e.target.value)}><option value="">{tr(lang,'field')}</option>{fields.map(x=><option key={x} value={x}>{x}</option>)}</select></div>
+ <div className="rh-issuers">{['',...issuers].map(x=><button key={x} className={issuer===x?'is-active':''} onClick={()=>setIssuer(x)}>{x||tr(lang,'issuer')}</button>)}</div>
+ {filtered.length===0?<p className="rh-empty">No credentials match these filters.</p>:<div className="rh-credentialgrid">{filtered.map(c=><article key={c.id} className="rh-certcard">
+ <div className="rh-certthumb">{c.image?<img alt={c.name} src={c.image} loading="lazy"/>:<ShieldCheck size={38}/>}</div>
+ <div className="rh-certcontent"><span className="rh-eyebrow">{c.issuer}{c.year?' · '+c.year:''}</span><h3>{c.name}</h3><div className="rh-tags">{c.fields.slice(0,2).map(f=><span key={f}>{f}</span>)}</div>
+ <div className="rh-certactions">{c.image&&<button onClick={()=>setSelected(c)}>{tr(lang,'view')}</button>}{external(c.verify)?<a href={c.verify} target="_blank" rel="noopener noreferrer">{tr(lang,'verify')} <ArrowUpRight size={14}/></a>:<span>{tr(lang,'noverify')}</span>}</div></div></article>)}</div>}
+ </div>
+ {selected&&<div className="rh-modal" role="dialog" aria-modal="true" aria-label={selected.name} onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><div className="rh-modalcontent"><button className="rh-modalclose" onClick={()=>setSelected(null)} aria-label={tr(lang,'close')}><X/></button>{selected.image&&<img src={selected.image} alt={selected.name}/>}<h3>{selected.name}</h3><p>{selected.issuer}</p>{external(selected.verify)&&<a href={selected.verify} target="_blank" rel="noopener noreferrer">{tr(lang,'verify')} ↗</a>}</div></div>}
+ </section>;
+}
+export function RoyalProjects({lang}:{lang:UiLanguage}){
+ const [open,setOpen]=useState<string|null>(null);
+ return <section className="rh-section rh-projects" id="projects" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell"><div className="rh-kicker">ENGINEERING / SECURITY</div><h2>{tr(lang,'projects')}</h2><p className="rh-lead">Evidence-led case studies, without fabricated screenshots or unsupported performance claims.</p>
+ <div className="rh-projectgrid">{projects.map((p,i)=><article className="rh-projectcard" key={p.id}><div className="rh-projecttop"><span className="rh-projectnumber">{String(i+1).padStart(2,'0')}</span><span className="rh-projectstatus">{p.status}</span></div><div className="rh-eyebrow">{p.category}</div><h3>{p.title}</h3><p>{p.summary}</p><div className="rh-tags">{p.stack.slice(0,5).map(s=><span key={s}>{s}</span>)}</div><button className="rh-detailtoggle" aria-expanded={open===p.id} onClick={()=>setOpen(open===p.id?null:p.id)}>{tr(lang,'details')} <ChevronDown className={open===p.id?'rh-rotated':''} size={17}/></button>{open===p.id&&<div className="rh-projectdetail"><h4>Problem</h4><p>{p.problem}</p><h4>Approach</h4><p>{p.approach}</p><h4>Result / status</h4><p>{p.outcome}</p>{p.url&&external(p.url)&&<a href={p.url} target="_blank" rel="noopener noreferrer">Repository <ExternalLink size={14}/></a>}</div>}</article>)}</div>
+ </div></section>;
+}
+export function RoyalExperience({lang}:{lang:UiLanguage}){
+ return <section className="rh-section rh-experience" id="experience" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell"><div className="rh-kicker">CAREER TIMELINE</div><h2>{tr(lang,'experience')}</h2><div className="rh-worklist">{work.map(w=><article className="rh-workitem" key={w.id}><div><time>{w.dates}</time><span>{w.type}</span></div><div><h3>{w.role}</h3><strong>{w.organization}</strong><small>{w.place}</small><ul>{w.highlights.map((h,i)=><li key={i}>{h}</li>)}</ul></div></article>)}</div></div></section>;
+}
+export function RoyalArticles({lang}:{lang:UiLanguage}){
+ return <section className="rh-section rh-articles" id="articles" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell"><div className="rh-kicker">RESEARCH & WRITING</div><h2>{tr(lang,'articles')}</h2><div className="rh-articlegrid">{articles.map(a=><a href={a.url} target="_blank" rel="noopener noreferrer" key={a.url}><span>{a.date}</span><h3>{a.title}</h3><p>{a.excerpt}</p><strong>Read on Medium <ArrowUpRight size={16}/></strong></a>)}</div></div></section>
+}
+const languages=[['en','English'],['ar','العربية'],['de','Deutsch'],['zh','简体中文'],['fr','Français'],['es','Español'],['ur','اردو'],['pt','Português']] as const;
+type DownloadLanguage=typeof languages[number][0];
+const cvLabels:Record<DownloadLanguage,{summary:string;experience:string;projects:string;credentials:string;education:string;skills:string}> = {
+ en:{summary:'Professional summary',experience:'Experience',projects:'Projects',credentials:'Certifications',education:'Education',skills:'Skills'},
+ ar:{summary:'الملخص المهني',experience:'الخبرة',projects:'المشاريع',credentials:'الشهادات',education:'التعليم',skills:'المهارات'},
+ de:{summary:'Profil',experience:'Berufserfahrung',projects:'Projekte',credentials:'Zertifikate',education:'Ausbildung',skills:'Kompetenzen'},
+ zh:{summary:'专业简介',experience:'工作经历',projects:'项目',credentials:'认证',education:'教育',skills:'技能'},
+ fr:{summary:'Profil professionnel',experience:'Expérience',projects:'Projets',credentials:'Certifications',education:'Formation',skills:'Compétences'},
+ es:{summary:'Perfil profesional',experience:'Experiencia',projects:'Proyectos',credentials:'Certificaciones',education:'Educación',skills:'Competencias'},
+ ur:{summary:'پیشہ ورانہ خلاصہ',experience:'تجربہ',projects:'منصوبے',credentials:'سرٹیفکیٹس',education:'تعلیم',skills:'مہارتیں'},
+ pt:{summary:'Resumo profissional',experience:'Experiência',projects:'Projetos',credentials:'Certificações',education:'Formação',skills:'Competências'}
+};
+const qrSrc=(dest:string)=>'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=12&data='+encodeURIComponent(dest);
+const destinations=[{key:'LinkedIn',url:profile.linkedIn},{key:'Portfolio',url:profile.portfolio},{key:'CV hub',url:profile.portfolio+'#resume'}];
+export function RoyalResumeHub({lang}:{lang:UiLanguage}){
+ const [docLang,setDocLang]=useState<DownloadLanguage|' '>(lang==='ar'?' ':lang);const [style,setStyle]=useState<'classic'|'executive'>('classic');const [flipped,setFlipped]=useState(false);
+ useEffect(()=>{if(location.hash==='#resume')document.getElementById('resume')?.scrollIntoView({block:'start'})},[]);
+ const resolved=docLang===' '?'en':docLang;
+ const print=(template:'classic'|'executive')=>{if(docLang===' ')return;setStyle(template);document.body.classList.add('rh-printing');const done=()=>{document.body.classList.remove('rh-printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)};
+ const cvtitle=docLang==='ar'||docLang==='ur'?(docLang==='ar'?profile.nameArabic:'عبداللہ محمد مشتاق'):profile.name;
+ const cv=cvLabels[resolved];
+ return <section id="resume" className="rh-section rh-resume" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell"><div className="rh-kicker">RECRUITER RESOURCES</div><h2>{tr(lang,'resume')}</h2><p className="rh-lead">Two selectable-text, single-column CV layouts. Choose a document language; use the browser’s Save as PDF option. All translations require editorial review before professional use.</p>
+ <div className="rh-resumeg rid rh-resumegrid"><div className="rh-resumepanel"><label htmlFor="rh-doclang">{tr(lang,'language')}</label><select id="rh-doclang" value={docLang} onChange={e=>setDocLang(e.target.value as DownloadLanguage)}><option value=" ">{tr(lang,'select')}</option>{languages.map(([code,title])=><option key={code} value={code}>{title}</option>)}</select><div className="rh-cvoptions"><button disabled={docLang===' '} onClick={()=>print('classic')}><FileText size={21}/><span><strong>{tr(lang,'classic')}</strong><small>{tr(lang,'print')}</small></span><Download size={18}/></button><button disabled={docLang===' '} onClick={()=>print('executive')}><FileText size={21}/><span><strong>{tr(lang,'executive')}</strong><small>{tr(lang,'print')}</small></span><Download size={18}/></button></div><p className="rh-disclosure">These are print-to-PDF templates, not pre-generated downloadable files. Both use real text; no ATS system can be guaranteed 100% compatible.</p></div>
+ <div className="rh-cardcolumn"><h3>{tr(lang,'card')}</h3><button type="button" aria-label={tr(lang,'flip')} className={'rh-cardflip'+(flipped?' is-flipped':'')} onClick={()=>setFlipped(x=>!x)}><span className="rh-cardinner"><span className="rh-cardface rh-cardface-front"><img className="rh-cardportrait" src="/profile.jpg" alt=""/><span className="rh-cardbrand">AMM<span> / PROFESSIONAL PROFILE</span></span><strong>{lang==='ar'?profile.nameArabic:profile.name}</strong><small>{lang==='ar'?profile.roleArabic:profile.role}</small><em>View contact links and QR codes ↻</em></span><span className="rh-cardface rh-cardface-back"><strong>CONNECT / EXPLORE</strong><span className="rh-qrrow">{destinations.map(d=><span key={d.key}><img src={qrSrc(d.url)} alt={'QR to '+d.key} loading="lazy"/><small>{d.key}</small></span>)}</span><small>{profile.email}</small></span></span></button><div className="rh-cardlinks">{destinations.map(d=><a href={d.url} key={d.key} target={d.key==='CV hub'?'_self':'_blank'} rel="noopener noreferrer">{d.key} <ArrowUpRight size={15}/></a>)}</div></div></div>
+ </div>
+ <div className={'rh-print-sheet rh-print-'+style} dir={resolved==='ar'||resolved==='ur'?'rtl':'ltr'}>
+ <header><h1>{cvtitle}</h1><p>{profile.role}</p><p>{profile.email} · {profile.linkedIn} · {profile.portfolio}</p></header>
+ <section><h2>{cv.summary}</h2><p>{resolved==='ar'?profile.summaryArabic:resolved==='de'?profile.summaryGerman:profile.summary}</p></section>
+ <section><h2>{cv.experience}</h2>{work.map(w=><article key={w.id}><h3>{w.role} — {w.organization}</h3><p>{w.dates} · {w.place}</p><ul>{w.highlights.map((h,i)=><li key={i}>{h}</li>)}</ul></article>)}</section>
+ <section><h2>{cv.projects}</h2>{projects.filter(p=>p.featured).map(p=><article key={p.id}><h3>{p.title}</h3><p>{p.summary} — {p.status}</p></article>)}</section>
+ <section><h2>{cv.credentials}</h2><p>Microsoft Certified: Security Operations Analyst Associate (SC-200) · ISO/IEC 27001:2022 Lead Auditor · ISO/IEC 27701:2025 Lead Auditor · ISC2 CC · Stanford Code in Place</p></section>
+ <section><h2>{cv.education}</h2><p>BS Computer Science — Iqra University (2023–2027, expected)</p><p>Diploma of Associate Engineering, Computer Information Technology (2022)</p></section>
+ <section><h2>{cv.skills}</h2><p>Security Operations · SIEM · Governance, Risk & Compliance · ISO 27001 · IT Infrastructure · Networking · Python · Cloud Observability</p></section>
+ <footer>Portfolio and current credentials: {profile.portfolio}</footer></div>
+ </section>
+}
+export function RoyalContact({lang}:{lang:UiLanguage}){
+ const [form,setForm]=useState({name:'',email:'',company:'',message:'',website:''});const [state,setState]=useState<'idle'|'sending'|'sent'|'error'>('idle');
+ async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setState('sending');try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});if(!r.ok)throw new Error();setState('sent');setForm({name:'',email:'',company:'',message:'',website:''})}catch{setState('error')}}
+ return <div className="rh-contact" dir={lang==='ar'?'rtl':'ltr'}><form onSubmit={submit}><h3>{tr(lang,'contact')}</h3><div className="rh-twofields"><label>{tr(lang,'name')}<input required minLength={2} maxLength={90} autoComplete="name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>{tr(lang,'email')}<input required type="email" maxLength={200} autoComplete="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label></div><label>{tr(lang,'company')}<input maxLength={140} value={form.company} onChange={e=>setForm({...form,company:e.target.value})}/></label><label>{tr(lang,'message')}<textarea required minLength={10} maxLength={5000} rows={5} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></label><div className="rh-honeypot" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={form.website} onChange={e=>setForm({...form,website:e.target.value})}/></div><button type="submit" disabled={state==='sending'}><Mail size={17}/>{state==='sending'?'Sending…':tr(lang,'send')}</button>{state==='sent'&&<p role="status">{tr(lang,'sent')}</p>}{state==='error'&&<p role="alert">{tr(lang,'error')}</p>}<small>Contact delivery must be activated via RESEND_API_KEY and CONTACT_FROM_EMAIL on Vercel. Alternatively, email <a href={'mailto:'+profile.email}>{profile.email}</a>.</small></form></div>;
+}
+export function RoyalOrbitalSeal(){return <div className="rh-orbital" aria-hidden="true"><div className="rh-orbital-ring rh-ring-one"/><div className="rh-orbital-ring rh-ring-two"/><div className="rh-orbital-core"><ShieldCheck size={59} strokeWidth={1.4}/></div></div>}
