@@ -290,9 +290,9 @@ export default function PremiumPortfolio(){
       const media=projectMedia[p.id];const expanded=expandedProject===p.id;
       return <article className={'rp-project-row '+(media?.image?'rp-with-image':'')} key={p.id}>
         <span className="rp-row-number">{String(i+1).padStart(2,'0')}</span>
-        {media?.image&&<button className="rp-project-photo" type="button" aria-label={(lang==='ar'?'عرض الصورة':lang==='ur'?'تصویر دیکھیں':'View Image')+' — '+p.title} onClick={()=>setProjectPreviewId(p.id)}>
+        {media?.image&&<button className="rp-project-photo" type="button" aria-label={(lang==='ar'?'عرض الصورة':lang==='de'?'Bild ansehen':'View Image')+' — '+p.title} onClick={()=>setProjectPreviewId(p.id)}>
          <img className="rp-project-image" src={media.image} alt={p.id==='crawler'?'CyberCrawler exhibition photo with three contributors':p.id==='saqr'?'SAQRIntel FastAPI server running in a terminal':p.title+' original project screenshot'} loading="lazy"/>
-         <span className="rp-project-photo-zoom"><ExternalLink size={14}/>{(lang==='ar'?'عرض الصورة':lang==='ur'?'تصویر دیکھیں':'View Image')}</span>
+         <span className="rp-project-photo-zoom"><ExternalLink size={14}/>{(lang==='ar'?'عرض الصورة':lang==='de'?'Bild ansehen':'View Image')}</span>
         </button>}
         <div className="rp-project-content"><small>{translateLabel(p.category,lang,categoryLabels)} · {translateLabel(p.status,lang,statusLabels)}</small><h3>{p.title}</h3><p>{localized?.summary||p.summary}</p><div className="rp-tech-tags">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
           {expanded&&<div className="rp-project-details"><strong>{t.projectProblem}</strong><p>{localized?.problem||p.problem}</p><strong>{t.projectApproach}</strong><p>{localized?.approach||p.approach}</p><strong>{t.projectOutcome}</strong><p>{localized?.outcome||p.outcome}</p></div>}</div>
@@ -333,7 +333,7 @@ export default function PremiumPortfolio(){
      <button type="button" className="rp-modal-close" onClick={()=>setProjectPreviewId(null)} aria-label={t.close}><X size={23}/></button>
      <h2>{item.title}</h2>
      <div className="rp-modal-links" style={{flexWrap:'wrap'}}><button type="button" className="rp-button rp-outline" aria-label="Zoom out" onClick={()=>setImageZoom(z=>Math.max(1,z-.5))}>−</button><button type="button" className="rp-button rp-outline" onClick={()=>setImageZoom(1)}>{Math.round(imageZoom*100)}%</button><button type="button" className="rp-button rp-outline" aria-label="Zoom in" onClick={()=>setImageZoom(z=>Math.min(4,z+.5))}>+</button></div><div style={{overflow:'auto',maxHeight:'70vh',background:'#fff',marginTop:12}}><img src={media.image} alt={item.title+' screenshot'} style={{display:'block',width:(imageZoom*100)+'%',maxWidth:'none',height:'auto',objectFit:'contain'}}/></div>
-     <div className="rp-modal-links"><a href={media.image} target="_blank" rel="noopener noreferrer">{(lang==='ar'?'عرض الصورة':lang==='ur'?'تصویر دیکھیں':'View Image')}<ExternalLink size={14}/></a>{safeExternal(media.url)&&<a href={media.url} target="_blank" rel="noopener noreferrer">{t.github}<Github size={14}/></a>}</div>
+     <div className="rp-modal-links"><a href={media.image} target="_blank" rel="noopener noreferrer">{(lang==='ar'?'عرض الصورة':lang==='de'?'Bild ansehen':'View Image')}<ExternalLink size={14}/></a>{safeExternal(media.url)&&<a href={media.url} target="_blank" rel="noopener noreferrer">{t.github}<Github size={14}/></a>}</div>
     </div>
    </div>;
   })()}
