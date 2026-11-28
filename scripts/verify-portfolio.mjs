@@ -1,0 +1,29 @@
+import {existsSync,readFileSync,statSync} from 'node:fs';
+import {join} from 'node:path';
+const root=process.cwd();
+const required=[
+ 'public/brand-amm.png','public/profile.jpg','public/royal/linkedin-qr.png',
+ 'public/royal/portfolio-qr.png','public/royal/resume-qr.png',
+ 'public/proj-leafai.jpg','public/proj-network.jpg','public/proj-autopaper.jpg',
+ 'public/proj-phishing.jpg','public/proj-climacast.jpg','public/proj-encryption.jpg',
+ 'src/app/PremiumPortfolio.tsx','src/app/components/premium.css','src/app/data/premiumI18n.ts'
+];
+const credentials=readFileSync(join(root,'src/app/data/royalCredentials.ts'),'utf8');
+for(const match of credentials.matchAll(/\b(?:image|document)\s*:\s*['"]\/([^'"]+)['"]/g))required.push('public/'+match[1]);
+const missing=[...new Set(required)].filter(p=>!existsSync(join(root,p))||statSync(join(root,p)).size===0);
+if(missing.length){console.error('Missing referenced public assets:',missing);process.exit(1)}
+const expectedDocuments=['09NE6SHTIWRE','C6BAGBISN5XV','D6NPZG1BGWFX','FNJGYEJG4LZ5','HO1CYE5BQASP','LGI1T1AEDYX0','SMJX5XW18SG0','U072E2UARDF6','UFQIGO8Q3ZFL','XF5RZZ1FJU19'];
+for(const code of expectedDocuments){if(!credentials.includes('Coursera_'+code)){console.error('Credential PDF not mapped: '+code);process.exit(1)}}
+const preview=readFileSync(join(root,'src/app/PremiumPortfolio.tsx'),'utf8');
+if(!preview.includes('rp-dark')||!preview.includes('data/royalCredentials')||!preview.includes('brand-amm.png')){
+ console.error('Premium theme / credentials / brand integration missing');process.exit(1);
+}
+const i18n=readFileSync(join(root,'src/app/data/premiumI18n.ts'),'utf8');
+for(const token of ['en:{','ar:{','de:{','projectTranslations','workTranslations']){
+ if(!i18n.includes(token)){console.error('Localization missing '+token);process.exit(1)}
+}
+const print=readFileSync(join(root,'src/app/components/RoyalHybrid.tsx'),'utf8');
+if(!print.includes('const pages=cardSides.map')||!print.includes('iframe')||!print.includes('brand-amm.png')){
+ console.error('Two-page card printer / logo integration missing');process.exit(1);
+}
+console.log('Portfolio assets, source PDFs, brand, localization, light/dark and card-print integrations verified.');
