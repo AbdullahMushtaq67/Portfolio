@@ -46,7 +46,7 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"Fundamentals of Digital Marketing","year":"2020","verify":"https://learndigital.withgoogle.com/link/1qsdpcedm9s","image":"/certs/google/digital-marketing.jpg","source":"Existing portfolio"}
   ],
   "IBM": [
-    {"name":"Cybersecurity IT Fundamentals Specialization","year":"2025","verify":"https://www.credly.com/badges/0c572a23-5a62-4c0f-880c-c62b8904cf61","image":"/certs/ibm/ibm-cyber-fundamentals.png","source":"LinkedIn"},
+    {"name":"Cybersecurity IT Fundamentals Specialization","year":"2025","verify":"https://www.credly.com/badges/0c572a23-5a62-4c0f-880c-c62b8904cf61","image":"/certs/ibm/ibm-cyber-fundamentals.png","document":"/credential-documents/Coursera_UFQIGO8Q3ZFL_1780410618192.pdf","source":"LinkedIn"},
     {"name":"IBM Project Manager","year":"2025","verify":"https://coursera.org/verify/professional-cert/C6BAGBISN5XV","document":"/credential-documents/Coursera_C6BAGBISN5XV_1780410618188.pdf","source":"LinkedIn"},
     {"name":"IBM IT Project Manager","year":"2025","verify":"https://coursera.org/verify/professional-cert/LGI1T1AEDYX0","document":"/credential-documents/Coursera_LGI1T1AEDYX0_1780410618191.pdf","source":"LinkedIn"},
     {"name":"IBM AI Product Manager","year":"2025","verify":"https://coursera.org/verify/professional-cert/FNJGYEJG4LZ5","document":"/credential-documents/Coursera_FNJGYEJG4LZ5_1780410618190.pdf","source":"LinkedIn"},
