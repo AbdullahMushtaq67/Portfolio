@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["react", "react-dom"]
+  },
+  "include": [
+    "src/app/App.tsx",
+    "src/app/PremiumPortfolio.tsx",
+    "src/app/components/RoyalHybrid.tsx",
+    "src/app/data/**/*.ts",
+    "src/app/translations.ts",
+    "src/**/*.d.ts"
+  ]
+}
