@@ -73,7 +73,38 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  useEffect(()=>setDocLang(lang==='ar'?' ':lang),[lang]);
  useEffect(()=>{if(location.hash==='#resume')document.getElementById('resume')?.scrollIntoView({block:'start'})},[]);
  const resolved=docLang===' '?'en':docLang;
- const print=(template:'classic'|'executive')=>{if(docLang===' ')return;setStyle(template);document.body.classList.add('rh-printing');const done=()=>{document.body.classList.remove('rh-printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)};
+ const print=(template:'classic'|'executive')=>{
+ if(docLang===' ')return;
+ setStyle(template);
+ const cvSource=document.querySelector<HTMLElement>('.rh-print-sheet');
+ if(!cvSource)return;
+ const frame=document.createElement('iframe');
+ frame.title='Resume print';
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:fixed;left:-9999px;top:0;width:820px;height:1100px;border:0;opacity:0;pointer-events:none';
+ const direction=resolved==='ar'||resolved==='ur'?'rtl':'ltr';
+ const content='<div class="rh-print-sheet rh-print-'+template+'">'+cvSource.innerHTML+'</div>';
+ let disposed=false;let timer:number|undefined;
+ const cleanup=()=>{
+  if(disposed)return;disposed=true;
+  if(timer!==undefined)window.clearTimeout(timer);
+  frame.contentWindow?.removeEventListener('afterprint',cleanup);
+  frame.remove();
+ };
+ frame.addEventListener('load',async()=>{
+  const win=frame.contentWindow,doc=frame.contentDocument;
+  if(!win||!doc){cleanup();return;}
+  try{
+   await Promise.all(Array.from(doc.images,img=>img.decode().catch(()=>{})));
+   await doc.fonts.ready;
+   win.addEventListener('afterprint',cleanup,{once:true});
+   timer=window.setTimeout(cleanup,120000);
+   win.focus();win.print();
+  }catch{cleanup();}
+ },{once:true});
+ frame.srcdoc='<!doctype html><html lang="'+resolved+'" dir="'+direction+'"><head><meta charset="utf-8"><title>Professional resume</title><style>'+"@page{size:A4 portrait;margin:15mm}\n*{box-sizing:border-box}\nhtml,body{margin:0;padding:0;background:#fff;color:#182721;width:100%;font-family:Arial,'Noto Naskh Arabic','Noto Sans Arabic',sans-serif}\n.rh-print-sheet{display:block;width:100%;padding:0;margin:0;font:10.2pt/1.45 Arial,'Noto Naskh Arabic','Noto Sans Arabic',sans-serif;color:#182721}\n.rh-print-sheet h1{font-size:20pt;margin:0 0 5mm;line-height:1.1;letter-spacing:-.03em}\n.rh-print-sheet header{border-bottom:1px solid #8a938d;padding-bottom:6mm;margin-bottom:5mm}\n.rh-print-sheet header p{margin:1mm 0;font-size:9pt;overflow-wrap:anywhere}\n.rh-print-sheet section{margin:6mm 0;break-inside:auto}\n.rh-print-sheet h2{font-size:11pt;line-height:1.2;border-bottom:1px solid #bdc6bc;margin:3mm 0 3mm;padding-bottom:1.2mm;text-transform:uppercase;break-after:avoid}\n.rh-print-sheet article{margin:2.5mm 0;break-inside:avoid}\n.rh-print-sheet h3{font-size:10pt;margin:0 0 .8mm;break-after:avoid}\n.rh-print-sheet article p,.rh-print-sheet section>p{margin:1mm 0}\n.rh-print-sheet ul{margin:1mm 0 2mm;padding-inline-start:5mm}\n.rh-print-sheet li{margin:.3mm 0}\n.rh-print-sheet footer{border-top:1px solid #bec9bc;padding-top:3mm;margin-top:6mm;font-size:8pt;color:#536055}\n.rh-print-sheet footer img{height:12mm;width:12mm;object-fit:contain}\n.rh-print-executive header{border-bottom:3px solid #1e5541}\n.rh-print-executive h1,.rh-print-executive h2{color:#19503b}\n@media screen{body{max-width:210mm;margin:10mm auto;padding:12mm;box-shadow:0 0 20px #0002}}"+'</style></head><body>'+content+'</body></html>';
+ document.body.appendChild(frame);
+};
  const printCard=()=>{
  if(docLang===' ')return;
  const source=document.querySelector<HTMLElement>('.rh-print-card-sheet');
