@@ -10,7 +10,7 @@ import './components/premium.css';
 const heroVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780159913/hero-bg-ikK1LdWz_cghkxm.mp4';
 const contactVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780397998/security-video-BYriqXQY_nfmcn0.webm';
 const projectMedia:Record<string,{image?:string;url?:string}>={
- orbitwatch:{url:'https://github.com/AbdullahMushtaq67/Orbit-Watch'},
+ orbitwatch:{image:'/projects/orbitwatch.webp',url:'https://github.com/AbdullahMushtaq67/Orbit-Watch'},
  tuwaiq:{image:'/projects/tuwaiq-shield.png',url:'https://github.com/AbdullahMushtaq67/TUWAIQ-Shield'},
  najd:{image:'/projects/najd-recon.png',url:'https://github.com/AbdullahMushtaq67/NAJD-Recon'},
  saqr:{image:'/projects/saqrintel.webp',url:'https://github.com/AbdullahMushtaq67/SAQRIntel'},
@@ -36,6 +36,12 @@ const extraProjects:PortfolioProject[]=[
 projectMedia.autopaper={image:'/proj-autopaper.jpg'};
 projectMedia.urgov={image:'/proj-phishing.jpg'};
 const everyProject=[...projects,...extraProjects];
+const experienceLogos:Record<string,{src:string;alt:string}>={
+ secut:{src:'/employers/secutec.webp',alt:'SecuTech Arabia'},
+ mahira:{src:'/employers/al-mahira.webp',alt:'Al-Mahira Workshop W.L.L.'},
+ orzala:{src:'/employers/orzala.webp',alt:'Orzala Academy'},
+ soc:{src:'/employers/secure-dev-labs.webp',alt:'Secure Dev Labs'}
+};
 const featuredIds=['orbitwatch','tuwaiq','najd','saqr','phishguard','crawler','plant','climacast','encryption'];
 const siteSocials=[
  {label:'LinkedIn',url:profile.linkedIn,Icon:Linkedin},
@@ -172,7 +178,7 @@ export default function PremiumPortfolio(){
         <div className="rp-location"><MapPin size={15}/>{t.location}</div>
         <div className="rp-hero-credentials"><span>Microsoft SC-200</span><span>ISO 27001 LA</span><span>Stanford Code in Place</span></div>
       </div>
-      <div className="rp-hero-art"><div className="rp-portrait-orbit"><div className="rp-portrait"><img src="/profile.jpg" alt="Professional portrait" fetchPriority="high"/></div></div><span className="rp-portrait-vertical">SECURITY  ·  SYSTEMS  ·  TRUST</span><span className="rp-portrait-plaque"><ShieldCheck size={18}/><span>{t.trusted}</span></span></div>
+      <div className="rp-hero-art"><div className="rp-portrait-orbit"><div className="rp-portrait"><img src="/profile.webp" alt="Professional portrait" fetchPriority="high"/></div></div><span className="rp-portrait-vertical">SECURITY  ·  SYSTEMS  ·  TRUST</span><span className="rp-portrait-plaque"><ShieldCheck size={18}/><span>{t.trusted}</span></span></div>
     </div>
     <div className="rp-container rp-scroll-indicator"><ArrowDown size={13}/>{t.milestones}</div>
    </section>
@@ -185,7 +191,7 @@ export default function PremiumPortfolio(){
     <div className="rp-container">
       <SectionIntro eyebrow={t.aboutEyebrow} title={t.aboutTitle}/>
       <div className="rp-about-card rp-about-card-wide">
-        <div className="rp-about-portrait"><img src="/profile.jpg" alt={lang==='ar'?'صورة شخصية مهنية':lang==='de'?'Professionelles Porträt':'Professional portrait'} loading="lazy"/></div>
+        
         <div className="rp-about-description">
           <strong>{t.aboutLabel}</strong>
           {[base.aboutP1,base.aboutP2,base.aboutP3].map((paragraph,i)=><p key={i}>{paragraph}</p>)}
@@ -272,7 +278,7 @@ export default function PremiumPortfolio(){
    <section className="rp-trust-section"><div className="rp-container rp-trust-card"><div className="rp-trust-copy"><span className="rp-eyebrow">{t.trustEyebrow}</span><h2>{t.trustTitle}</h2><p>{t.trustDesc}</p><div className="rp-trust-points">{[[t.trust1,t.trust1d],[t.trust2,t.trust2d],[t.trust3,t.trust3d]].map(([title,desc],i)=><div key={title}><small>0{i+1}</small><strong>{title}</strong><span>{desc}</span></div>)}</div></div><div className="rp-trust-emblem"><div className="rp-trust-ring"><ShieldCheck size={92} strokeWidth={.65}/></div></div></div></section>
 
    <section className="rp-section rp-career-section" id="experience"><div className="rp-container rp-career-grid">
-      <div><SectionIntro eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDesc}/><div className="rp-career-list">{work.map((w,i)=>{const l=lang==='en'?null:workTranslations[lang][w.id];return <article key={w.id}><span className="rp-career-index">{String(i+1).padStart(2,'0')}</span><div><h3>{l?.role||w.role}</h3><strong>{w.organization}</strong><small>{formatPlace(w.place,lang)} · {formatPeriod(w.dates,lang)}</small>{i<3&&<p>{l?.highlights[0]||w.highlights[0]}</p>}</div></article>})}</div></div>
+      <div><SectionIntro eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDesc}/><div className="rp-career-list">{work.map((w,i)=>{const l=lang==='en'?null:workTranslations[lang][w.id];return <article key={w.id}><span className="rp-career-index">{String(i+1).padStart(2,'0')}</span><div className="rp-career-employer-logo">{experienceLogos[w.id]?<img src={experienceLogos[w.id].src} alt={experienceLogos[w.id].alt+" logo"} loading="lazy"/>:<span aria-hidden="true">{w.organization.slice(0,2).toUpperCase()}</span>}</div><div className="rp-career-copy"><h3>{l?.role||w.role}</h3><strong>{w.organization}</strong><small>{formatPlace(w.place,lang)} · {formatPeriod(w.dates,lang)}</small>{i<3&&<p>{l?.highlights[0]||w.highlights[0]}</p>}</div></article>})}</div></div>
    </div></section>
 
    <section className="rp-section rp-writing-section" id="writing"><div className="rp-container"><div className="rp-sectiontop"><SectionIntro eyebrow={t.writingEyebrow} title={t.writingTitle} description={t.writingDesc}/><a className="rp-textbutton" href={profile.medium} target="_blank" rel="noopener noreferrer">{t.viewAllWriting}<ArrowUpRight size={16}/></a></div><div className="rp-articles">{articles.map((a,i)=><a key={a.url} href={a.url} target="_blank" rel="noopener noreferrer"><span>{a.date} · MEDIUM</span><h3>{a.title}</h3><p>{lang==='en'?a.excerpt:articleSummaries[lang][i]}</p><strong>{t.readMedium}<ArrowUpRight size={16}/></strong></a>)}</div></div></section>
