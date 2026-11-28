@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowDown,ArrowRight,ArrowUpRight,Check,ChevronDown,ChevronLeft,ChevronRight,Download,ExternalLink,FileText,Github,Globe,Instagram,Linkedin,Mail,MapPin,Menu,Moon,Search,ShieldCheck,Sun,X,Facebook} from 'lucide-react';
 import {translations} from './translations';
-import {profile,work,projects,articles,type PortfolioProject,type UiLanguage} from './data/royalCareer';
+import {profile,work,projects,articles,highlights,type PortfolioProject,type UiLanguage} from './data/royalCareer';
 import {certifications,allCredentials} from './data/royalCredentials';
 import {premiumText,projectTranslations,workTranslations,articleSummaries,type PremiumLanguage} from './data/premiumI18n';
 import {RoyalResumeHub,RoyalContact} from './components/RoyalHybrid';
@@ -34,7 +34,7 @@ const extraProjects:PortfolioProject[]=[
 projectMedia.autopaper={image:'/proj-autopaper.jpg'};
 projectMedia.urgov={image:'/proj-phishing.jpg'};
 const everyProject=[...projects,...extraProjects];
-const featuredIds=['orbitwatch','najd','saqr','phishguard','plant','climacast'];
+const featuredIds=['orbitwatch','najd','saqr','phishguard','plant','climacast','encryption'];
 const siteSocials=[
  {label:'LinkedIn',url:profile.linkedIn,Icon:Linkedin},
  {label:'GitHub',url:profile.github,Icon:Github},
@@ -114,11 +114,12 @@ export default function PremiumPortfolio(){
  const [field,setField]=useState('');
  const [selectedCredId,setSelectedCredId]=useState('');
  const [previewModal,setPreviewModal]=useState(false);
+ const [highlightOpen,setHighlightOpen]=useState<string|null>(null);
  const [expandedProject,setExpandedProject]=useState<string|null>(null);
  useEffect(()=>{try{const saved=window.localStorage.getItem('abdullah-portfolio-theme');if(saved==='dark'||saved==='light')setTheme(saved)}catch{}},[]);
  useEffect(()=>{try{window.localStorage.setItem('abdullah-portfolio-theme',theme)}catch{}},[theme]);
  useEffect(()=>{document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.documentElement.lang=lang},[lang]);
- useEffect(()=>{if(!previewModal)return;function close(e:KeyboardEvent){if(e.key==='Escape')setPreviewModal(false)}window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[previewModal]);
+ useEffect(()=>{if(!previewModal&&!highlightOpen)return;function close(e:KeyboardEvent){if(e.key==='Escape'){setPreviewModal(false);setHighlightOpen(null)}}window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[previewModal,highlightOpen]);
  const t=premiumText[lang],base=translations[lang];
  const orgs=useMemo(()=>Object.keys(certifications).sort((a,b)=>a.localeCompare(b)),[]);
  const fields=useMemo(()=>Array.from(new Set(allCredentials.flatMap(c=>c.fields))).sort(),[]);
@@ -137,7 +138,7 @@ export default function PremiumPortfolio(){
    <div className="rp-container rp-header-inner">
     <a href="#home" aria-label="Home" className="rp-brand-link" onClick={()=>setMenuOpen(false)}><Brand/></a>
     <nav aria-label="Main navigation" className={'rp-nav '+(menuOpen?'rp-nav-open':'')}>
-      {(['home','projects','credentials','experience','about','writing','resume','contact'] as const).map(id=><a key={id} href={'#'+id} onClick={()=>setMenuOpen(false)}>{t.nav[id]}</a>)}
+      {(['home','about','education','credentials','projects','experience','writing','resume','contact'] as const).map(id=><a key={id} href={'#'+id} onClick={()=>setMenuOpen(false)}>{t.nav[id]}</a>)}
     </nav>
     <div className="rp-toptools">
      <label className="rp-lang"><Globe size={14}/><span className="rp-sr-only">{t.langLabel}</span><select value={lang} onChange={e=>{setLang(e.target.value as PremiumLanguage);setMenuOpen(false)}} aria-label={t.langLabel}><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option></select></label>
@@ -169,6 +170,36 @@ export default function PremiumPortfolio(){
    {featured.map((item,i)=><a href="#credentials" key={item.title} onClick={()=>{const cred=allCredentials.find(c=>c.name.includes(item.find));if(cred)setSelectedCredId(cred.id)}}><span className="rp-milestone-index">{String(i+1).padStart(2,'0')}</span><div><small>{item.small}</small><strong>{item.title}</strong><span>{item.hint}</span></div><ArrowUpRight size={15}/></a>)}
    </div></div>
 
+   {/* About and Education now precede the credentials, without changing other content. */}
+   <section className="rp-section rp-about-section" id="about">
+    <div className="rp-container">
+      <SectionIntro eyebrow={t.aboutEyebrow} title={t.aboutTitle}/>
+      <div className="rp-about-card rp-about-card-wide">
+        <div className="rp-about-portrait"><img src="/profile.jpg" alt={lang==='ar'?'صورة شخصية مهنية':lang==='de'?'Professionelles Porträt':'Professional portrait'} loading="lazy"/></div>
+        <div className="rp-about-description">
+          <strong>{t.aboutLabel}</strong>
+          {[base.aboutP1,base.aboutP2,base.aboutP3].map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+          <div className="rp-about-facts">
+            <span>{t.currentBase}<strong>{t.location}</strong></span>
+            <span>{t.languages}<strong>{t.languageValues}</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+   </section>
+   <section className="rp-section rp-education-section" id="education">
+    <div className="rp-container">
+      <SectionIntro eyebrow={t.educationEyebrow} title={t.educationTitle} description={t.educationDesc}/>
+      <div className="rp-education rp-education-cards">
+        {base.education.slice(0,2).map((entry,i)=><article key={entry.degree}>
+          <span className="rp-education-index">{String(i+1).padStart(2,'0')}</span>
+          <strong>{entry.degree}</strong>
+          <span>{entry.institution}</span>
+          <small>{entry.period}</small>
+        </article>)}
+      </div>
+    </div>
+   </section>
    <section className="rp-section rp-credentials-section" id="credentials">
     <div className="rp-container">
      <div className="rp-sectiontop"><SectionIntro eyebrow={t.credentialsEyebrow} title={t.credentialsTitle} description={t.credentialsDesc}/><button className="rp-textbutton" onClick={()=>setShowAllCredentials(true)}>{t.allCredentials}<ArrowUpRight size={16}/></button></div>
@@ -194,6 +225,19 @@ export default function PremiumPortfolio(){
     </div>
    </section>
 
+   <section className="rp-section rp-highlights-section" id="highlights">
+     <div className="rp-container">
+       <SectionIntro eyebrow={t.highlightsEyebrow} title={t.highlightsTitle} description={t.highlightsDesc}/>
+       <div className="rp-highlights-grid">
+         {highlights.map(h=><button type="button" className="rp-highlight-card" key={h.id} onClick={()=>setHighlightOpen(h.id)} aria-label={t.viewHighlight+' — '+h.title}>
+           <img src={h.image} alt={h.title} loading="lazy"/>
+           <span className="rp-highlight-meta">{h.type==='Participation'?t.highlightParticipation:h.type==='Appreciation'?t.highlightAppreciation:t.highlightCommunity} · {h.year}</span>
+           <strong>{h.title}</strong>
+           <span className="rp-highlight-view">{t.viewHighlight}<ArrowUpRight size={15}/></span>
+         </button>)}
+       </div>
+     </div>
+   </section>
    <section className="rp-section rp-projects-section" id="projects"><div className="rp-container">
      <div className="rp-sectiontop"><SectionIntro eyebrow={t.projectsEyebrow} title={t.projectsTitle} description={t.projectsDesc}/><button className="rp-textbutton" onClick={()=>setShowAllProjects(v=>!v)}>{showAllProjects?t.viewLess:t.allProjects}<ArrowUpRight size={16}/></button></div>
      <div className="rp-project-list">{displayProjects.map((p,i)=>{
@@ -212,7 +256,6 @@ export default function PremiumPortfolio(){
 
    <section className="rp-section rp-career-section" id="experience"><div className="rp-container rp-career-grid">
       <div><SectionIntro eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDesc}/><div className="rp-career-list">{work.map((w,i)=>{const l=lang==='en'?null:workTranslations[lang][w.id];return <article key={w.id}><span className="rp-career-index">{String(i+1).padStart(2,'0')}</span><div><h3>{l?.role||w.role}</h3><strong>{w.organization}</strong><small>{formatPlace(w.place,lang)} · {formatPeriod(w.dates,lang)}</small>{i<3&&<p>{l?.highlights[0]||w.highlights[0]}</p>}</div></article>})}</div></div>
-      <div id="about"><SectionIntro eyebrow={t.aboutEyebrow} title={t.aboutTitle}/><div className="rp-about-card"><div className="rp-about-portrait"><img src="/profile.jpg" alt="Portrait"/></div><strong>{t.aboutLabel}</strong>{[base.aboutP1,base.aboutP2,base.aboutP3].map((p,i)=><p key={i}>{p}</p>)}<div className="rp-about-facts"><span>{t.currentBase}<strong>{t.location}</strong></span><span>{t.languages}<strong>{t.languageValues}</strong></span></div></div><div className="rp-education"><h3>{t.education}</h3>{base.education.slice(0,2).map((e,i)=><article key={e.degree}><strong>{e.degree}</strong><span>{e.institution}</span><small>{e.period}</small></article>)}</div></div>
    </div></section>
 
    <section className="rp-section rp-writing-section" id="writing"><div className="rp-container"><div className="rp-sectiontop"><SectionIntro eyebrow={t.writingEyebrow} title={t.writingTitle} description={t.writingDesc}/><a className="rp-textbutton" href={profile.medium} target="_blank" rel="noopener noreferrer">{t.viewAllWriting}<ArrowUpRight size={16}/></a></div><div className="rp-articles">{articles.map((a,i)=><a key={a.url} href={a.url} target="_blank" rel="noopener noreferrer"><span>{a.date} · MEDIUM</span><h3>{a.title}</h3><p>{lang==='en'?a.excerpt:articleSummaries[lang][i]}</p><strong>{t.readMedium}<ArrowUpRight size={16}/></strong></a>)}</div></div></section>
@@ -223,6 +266,17 @@ export default function PremiumPortfolio(){
   </main>
   <footer className="rp-footer"><div className="rp-container"><div className="rp-footer-main"><div><Brand inverse/><p>{t.footerSummary}</p></div><div><strong>{t.socials}</strong><div className="rp-socials">{siteSocials.map(s=><a href={s.url} key={s.label} title={s.label} aria-label={s.label} target="_blank" rel="noopener noreferrer"><s.Icon size={18}/></a>)}</div></div><div><strong>{t.nav.contact}</strong><a href={'mailto:'+profile.email}>{profile.email}</a><a href={profile.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div><div className="rp-footer-bottom"><small>© {new Date().getFullYear()} Abdullah Mohammad Mushtaq · {t.footerTag}</small><a href="#home">{t.backToTop}<ArrowUpRight size={14}/></a></div></div></footer>
 
+  {highlightOpen&&highlights.find(h=>h.id===highlightOpen)&&(()=>{
+   const selected=highlights.find(h=>h.id===highlightOpen)!;
+   return <div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setHighlightOpen(null)}}>
+     <div className="rp-modal rp-highlight-modal" role="dialog" aria-modal="true" aria-label={selected.title}>
+       <button type="button" className="rp-modal-close" onClick={()=>setHighlightOpen(null)} aria-label={t.close}><X size={23}/></button>
+       <h2>{selected.title}</h2>
+       <img src={selected.image} alt={selected.title}/>
+       <p>{selected.description}</p>
+     </div>
+   </div>;
+  })()}
   {previewModal&&spotlight&&<div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setPreviewModal(false)}}><div className="rp-modal" role="dialog" aria-modal="true" aria-label={spotlight.name}><button className="rp-modal-close" onClick={()=>setPreviewModal(false)} aria-label={t.close}><X size={23}/></button><h2>{spotlight.name}</h2>{spotlight.document?<iframe src={spotlight.document} title={spotlight.name} />:spotlight.image?<img src={spotlight.image} alt={spotlight.name}/>:null}<div className="rp-modal-links">{spotlight.document&&<a href={spotlight.document} target="_blank" rel="noopener noreferrer">{t.viewDocument}<ExternalLink size={14}/></a>}{safeExternal(spotlight.verify)&&<a href={spotlight.verify} target="_blank" rel="noopener noreferrer">{t.verify}<ExternalLink size={14}/></a>}</div></div></div>}
  </div>;
 }

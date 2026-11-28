@@ -63,6 +63,12 @@ export const certifications: Record<string, Credential[]> = {
     'ISO/IEC': [{ name: 'ISO/IEC 27001:2022 Lead Auditor', year: '2026' },{name:'ISO/IEC 27701:2025 Lead Auditor',year:'2026'}],
     'Govt. of Punjab': [{ name: 'Certified Ethical Hacker (CEH)', year: '2025', image: '/certs/govt-punjab/certified-ethical-hacker.png' }],
     Stanford: [{name:'Code in Place 2026 — participation / acceptance', year:'2026', image:'/ach-stanford.jpg'}],
+    'Events & Community': [
+      {name:'Cyber Secure Pakistan Conference 2026 — Participation',year:'2026',image:'/ach-cybersecure.jpg'},
+      {name:'Agentic AI Meetup Islamabad — Participation',year:'2026',image:'/ach-datayard.jpg'},
+      {name:'Promptopia V2.0 — Certificate of Appreciation',year:'2025',image:'/ach-gdgoc.jpg'},
+      {name:'National AI Training Bootcamp — Participation',year:'2026',image:'/ach-indusai.jpg'},
+    ],
     Other: [
       { name: 'ADP – Entry-Level Payroll Specialist', year: '2024', verify: 'https://coursera.org/verify/professional-cert/9AE6CICGP7NM', image: '/certs/other/adp-payroll-specialist.jpg' },
       { name: 'HRCI – Human Resource Associate',       year: '2024', image: '/certs/other/hrci-human-resource-associate.png' },

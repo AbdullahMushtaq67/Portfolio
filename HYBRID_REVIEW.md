@@ -31,3 +31,10 @@ This is a **draft pull request**. Main and production remain unchanged.
 - npm ci && npm run build; open Vercel preview; check EN/AR/DE, light/dark, 320px–desktop, credentials, links, card print and contact form.
 - Human proofread professional Arabic and German translations before public publication.
 - If visual/icon issues are found, correct on this review branch; do not merge into main without owner approval.
+
+## Follow-up: section order and newly supplied materials
+- Homepage now flows Home → About Me → standalone Education → Credentials; Experience remains its own later section. Existing dark/light colors, videos, brand, project and résumé features are preserved.
+- The new photos were visually checked against the originals already in GitHub. The uploaded professional portrait is the same pictured subject as `public/profile.jpg`, and the encryption screenshot matches `public/proj-encryption.jpg`. They are reused, not duplicated.
+- All four currently uploaded event/community images already exist as `public/ach-*.jpg`; original Indus AI participation certificate from earlier messages is also present. Added an editable highlight gallery with accurate 'participation', 'appreciation' and 'community feature' labels.
+- Added participation certificates as a separate 'Events & Community' issuer group **without invented verification links**. The PakTech Nation feature is not classified as a certificate.
+- The Coursera PDFs uploaded again are the same credential IDs already stored under `public/credential-documents`; no duplicate documents were committed.

@@ -10,6 +10,8 @@ const required=[
 ];
 const credentials=readFileSync(join(root,'src/app/data/royalCredentials.ts'),'utf8');
 for(const match of credentials.matchAll(/\b(?:image|document)\s*:\s*['"]\/([^'"]+)['"]/g))required.push('public/'+match[1]);
+const careerSource=readFileSync(join(root,'src/app/data/royalCareer.ts'),'utf8');
+for(const m of careerSource.matchAll(/"image":\s*"\/(ach-[^"]+)"/g))required.push('public/'+m[1]);
 const missing=[...new Set(required)].filter(p=>!existsSync(join(root,p))||statSync(join(root,p)).size===0);
 if(missing.length){console.error('Missing referenced public assets:',missing);process.exit(1)}
 const expectedDocuments=['09NE6SHTIWRE','C6BAGBISN5XV','D6NPZG1BGWFX','FNJGYEJG4LZ5','HO1CYE5BQASP','LGI1T1AEDYX0','SMJX5XW18SG0','U072E2UARDF6','UFQIGO8Q3ZFL','XF5RZZ1FJU19'];

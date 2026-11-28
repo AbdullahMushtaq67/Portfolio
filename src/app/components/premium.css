@@ -260,3 +260,38 @@
 @media print{
  body.rh-printing .rp-site .rh-print-sheet section h2{display:block!important;color:#132e26!important}
 }
+
+
+/* Revised narrative order: About -> Education -> credential catalogue. */
+.rp-about-section{background:var(--rp-bg);scroll-margin-top:90px}
+.rp-about-section .rp-sectionintro{margin-bottom:28px}
+.rp-about-card-wide{display:grid;grid-template-columns:minmax(185px,260px) minmax(0,1fr);align-items:start;gap:38px;max-width:1080px;margin-top:0;padding:36px 42px}
+.rp-about-card-wide .rp-about-portrait{width:205px;height:205px;margin:16px auto 0}
+.rp-about-description{min-width:0}
+.rp-about-description>strong{display:block;font-size:14px;color:var(--rp-ink);margin-bottom:13px}
+.rp-about-description>p{font-size:18px;line-height:1.72;text-align:justify;text-justify:inter-word;hyphens:auto;overflow-wrap:break-word;color:var(--rp-inksoft);margin:0 0 18px}
+.rp-about-description .rp-about-facts{justify-content:flex-start;gap:60px;margin-top:4px}
+.rp-education-section{background:var(--rp-bg-alt);scroll-margin-top:90px}
+.rp-education-section .rp-sectionintro{margin-bottom:26px}
+.rp-education-cards{margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rp-education-cards article{padding:24px 26px;min-height:160px;border:1px solid var(--rp-line);border-radius:12px;background:var(--rp-surface);box-shadow:var(--rp-shadow);gap:9px}
+.rp-education-cards strong{font-size:16px;line-height:1.4;color:var(--rp-ink)}
+.rp-education-cards span{font-size:13px;color:var(--rp-inksoft)}
+.rp-education-cards small{font-size:12px;color:var(--rp-muted)}
+.rp-education-index{font-size:10px!important;color:var(--rp-accent)!important;font-weight:800;letter-spacing:.15em}
+.rp-career-section .rp-career-grid{display:block;max-width:920px}
+.rp-career-section .rp-career-list{max-width:900px}
+.rp-highlights-section{background:var(--rp-bg);scroll-margin-top:90px;padding-top:68px;padding-bottom:75px}
+.rp-highlights-section .rp-sectionintro{margin-bottom:26px}
+.rp-highlights-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.rp-highlight-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid var(--rp-line);background:var(--rp-surface);border-radius:11px;padding:11px;text-align:start;min-width:0;color:var(--rp-ink);transition:border-color .2s,transform .2s,box-shadow .2s}
+.rp-highlight-card:hover{border-color:var(--rp-accent);transform:translateY(-3px);box-shadow:var(--rp-shadow)}
+.rp-highlight-card img{display:block;width:100%;height:125px;object-fit:contain;background:#f7f7f4;border-radius:6px;border:1px solid var(--rp-line)}
+.rp-highlight-meta{font-size:10px;font-weight:800;color:var(--rp-accent)}
+.rp-highlight-card>strong{font-size:12px;line-height:1.42;flex:1}
+.rp-highlight-view{display:flex;align-items:center;gap:6px;color:var(--rp-inksoft);font-size:10px;font-weight:800}
+.rp-highlight-modal>img{height:auto;max-height:70vh;object-fit:contain}
+.rp-highlight-modal>p{margin:12px 0 0;color:var(--rp-muted);font-size:12px}
+@media(max-width:1050px){.rp-highlights-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rp-about-card-wide{gap:24px;padding:28px}}
+@media(max-width:690px){.rp-about-card-wide{grid-template-columns:1fr;padding:24px;gap:20px}.rp-about-card-wide .rp-about-portrait{margin:0 auto 5px}.rp-about-description>p{font-size:18px}.rp-education-cards{grid-template-columns:1fr}.rp-highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-highlights-section{padding:58px 0}}
+@media(max-width:390px){.rp-highlights-grid{grid-template-columns:1fr}.rp-highlight-card img{height:170px}.rp-about-description .rp-about-facts{gap:24px}}

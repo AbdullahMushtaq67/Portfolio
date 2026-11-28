@@ -44,3 +44,48 @@ export const articles:Article[]=[
  {title:'The Dark Side of Generative AI in Cybercrime',date:'Feb 2026',excerpt:'Risks of generative AI in contemporary cybercrime.',url:'https://medium.com/@abdullahalbishawi/the-dark-side-of-generative-ai-in-cybercrime-b0f0d06275bd'},
  {title:'Cybersecurity on the Rise in Saudi Arabia',date:'Nov 2025',excerpt:'Technology, cybersecurity and Saudi Vision 2030.',url:'https://medium.com/@abdullahalbishawi/cybersecurity-on-the-rise-in-saudi-arabia-489288749e71'}
 ];
+
+/** Editable community and professional highlights; do not confuse participation with earned professional credentials. */
+export interface Highlight {id:string;title:string;type:'Participation'|'Appreciation'|'Community feature';year:string;image:string;description:string}
+export const highlights:Highlight[]=[
+  {
+    "id": "cybersecure",
+    "title": "Cyber Secure Pakistan Conference 2026",
+    "type": "Participation",
+    "year": "2026",
+    "image": "/ach-cybersecure.jpg",
+    "description": "Participation in the Cyber Secure Pakistan Conference on 11 March 2026."
+  },
+  {
+    "id": "datayard",
+    "title": "Agentic AI Meetup Islamabad",
+    "type": "Participation",
+    "year": "2026",
+    "image": "/ach-datayard.jpg",
+    "description": "Participated in the meetup and Claude / n8n masterclasses, organized by DataYard."
+  },
+  {
+    "id": "gdgoc",
+    "title": "Promptopia V2.0 — GDGoC FAST Islamabad",
+    "type": "Appreciation",
+    "year": "2025",
+    "image": "/ach-gdgoc.jpg",
+    "description": "Certificate of appreciation for participation on 21 November 2025."
+  },
+  {
+    "id": "indusai",
+    "title": "National AI Training Bootcamp",
+    "type": "Participation",
+    "year": "2026",
+    "image": "/ach-indusai.jpg",
+    "description": "Participation in training activities organized during Indus AI Week (9–10 February 2026)."
+  },
+  {
+    "id": "paktech",
+    "title": "PakTech Nation — Community Feature",
+    "type": "Community feature",
+    "year": "2026",
+    "image": "/ach-paktech.jpg",
+    "description": "Professional community spotlight on cybersecurity and GRC; not a certification."
+  }
+];
