@@ -17,6 +17,7 @@
     "src/app/PremiumPortfolio.tsx",
     "src/app/components/RoyalHybrid.tsx",
     "src/app/data/**/*.ts",
-    "src/app/translations.ts"
+    "src/app/translations.ts",
+    "src/**/*.d.ts"
   ]
 }
