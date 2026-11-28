@@ -927,7 +927,7 @@ export default function App() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15 }}
-                  className="text-base leading-relaxed"
+                  className="rh-about-copy"
                   style={{ color: C.muted }}
                 >
                   {p}
@@ -943,7 +943,7 @@ export default function App() {
             >
               {/* Larger original portrait in a refined, responsive editorial frame. */}
               <div className="rh-about-photo-stage">
-                <div className="rh-about-photo-frame">
+                <div className="rh-about-photo-circle">
                   <img
                     src="/profile.jpg"
                     alt="Abdullah Mohammad Mushtaq — professional portrait"
@@ -956,27 +956,12 @@ export default function App() {
               <div className="rh-about-card-details space-y-3 text-sm" style={{ color: C.muted }}>
                 {[
                   { label: t.aboutLocation, value: t.aboutLocationVal },
-                  { label: t.aboutEmail, value: 'abdullah.mushtaq6876@gmail.com', link: 'mailto:abdullah.mushtaq6876@gmail.com' },
-                  { label: t.aboutLinkedIn, value: t.aboutLinkedInVal, link: 'https://www.linkedin.com/in/abdullah-mohammad-mushtaq/' },
-                  { label: t.aboutCerts, value: t.aboutCertsVal },
                   { label: t.aboutExp, value: t.aboutExpVal },
                   { label: t.aboutLangs, value: t.aboutLangsVal },
                 ].map(r => (
-                  <div key={r.label} className="flex justify-between gap-2 flex-wrap sm:flex-nowrap">
+                  <div key={r.label} className="flex justify-between items-start gap-3 flex-wrap sm:flex-nowrap">
                     <span style={{ color: C.faint, flexShrink: 0 }}>{r.label}</span>
-                    {'link' in r ? (
-                      <a
-                        href={r.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-right hover:underline"
-                        style={{ color: C.accentHi, wordBreak: 'break-all', minWidth: 0 }}
-                      >
-                        {r.value}
-                      </a>
-                    ) : (
-                      <span className="text-right" style={{ color: C.text, wordBreak: 'break-word', minWidth: 0 }}>{r.value}</span>
-                    )}
+                    <span className="text-end" style={{ color: C.text, minWidth: 0 }}>{r.value}</span>
                   </div>
                 ))}
               </div>

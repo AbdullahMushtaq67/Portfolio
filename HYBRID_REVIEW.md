@@ -22,3 +22,10 @@ src/app/components/RoyalHybrid.tsx: views and interactive features.
 
 ## Mandatory review
 Check facts and dates against employment and education documents. Confirm SecuTech role before publication. Test real Vercel preview, CV print in 8 languages, original videos, credential links and email delivery. No ATS can be guaranteed 100% compatible. Do not merge until the preview is accepted.
+
+## About & contact refinement (Nov 2026)
+- About uses a gold-edged animated circular portrait and 18px justified description. The metadata panel shows only current location, general experience and EN / AR / UR.
+- The card keeps all three printable QR destinations, but removes redundant in-page Website and CV Hub links. Its printable front uses the site's AMM wordmark.
+- Contact is now Name + Email + Message. It attempts the Vercel Resend endpoint first; when the Resend sender is not configured (HTTP 503 or missing endpoint), the browser sends an AJAX request to FormSubmit.co using the public contact email. The visitor stays on-page.
+- **Mandatory one-time FormSubmit activation:** submit the contact form yourself after preview deployment and click FormSubmit's activation link delivered to abdullah.mushtaq6876@gmail.com. Until the address is confirmed, delivery is pending. FormSubmit is a third-party processor; review its privacy terms before using it. Do not claim live email delivery until a second test message arrives.
+- If Vercel Resend is later configured, the same-origin /api/contact endpoint takes precedence. Do not insert API keys into source code; use Vercel encrypted environment variables.

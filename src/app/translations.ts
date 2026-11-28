@@ -113,7 +113,7 @@ const en: Translation = {
   aboutP2: 'Holding certifications from IBM, Google, Microsoft, Oracle, Cisco and more, including ISO/IEC 27001:2022 Lead Auditor and NEBOSH IGC, I bring both breadth and depth to every engagement.',
   aboutP3: 'Currently pursuing a Bachelor of Computer Science at Iqra University, I continuously bridge academic theory with practical real-world implementation across security operations, network design and AI-driven tooling.',
   aboutLocation: 'Location',
-  aboutLocationVal: 'Islamabad, Pakistan · Saudi Arabia focus',
+  aboutLocationVal: 'Islamabad, Pakistan',
   aboutEmail: 'Email',
   aboutLinkedIn: 'LinkedIn',
   aboutLinkedInVal: 'in/abdullah-mohammad-mushtaq',
@@ -122,7 +122,7 @@ const en: Translation = {
   aboutExp: 'Experience',
   aboutExpVal: '4+ Years',
   aboutLangs: 'Languages',
-  aboutLangsVal: 'EN · AR · UR · PK · HI · PS',
+  aboutLangsVal: 'EN · AR · UR',
 
   eduHeading: 'Education',
   education: [
@@ -246,7 +246,7 @@ const ar: Translation = {
   aboutP2: 'أحمل شهادات من IBM وGoogle وMicrosoft وOracle وCisco وغيرها، بما فيها شهادة ISO/IEC 27001:2022 كمدقق رائد وNEBOSH IGC، مما يمنحني اتساعًا وعمقًا في كل مشاركة أقوم بها.',
   aboutP3: 'أتابع حاليًا دراسة بكالوريوس علوم الحاسوب في جامعة إقرا، وأحرص على ربط النظرية الأكاديمية بالتطبيق العملي في مجالات عمليات الأمن وتصميم الشبكات والأدوات المدعومة بالذكاء الاصطناعي.',
   aboutLocation: 'الموقع',
-  aboutLocationVal: 'إسلام آباد، باكستان · اهتمام مهني بالسعودية',
+  aboutLocationVal: 'إسلام آباد، باكستان',
   aboutEmail: 'البريد الإلكتروني',
   aboutLinkedIn: 'لينكد إن',
   aboutLinkedInVal: 'in/abdullah-mohammad-mushtaq',
@@ -255,7 +255,7 @@ const ar: Translation = {
   aboutExp: 'الخبرة',
   aboutExpVal: 'أكثر من 4 سنوات',
   aboutLangs: 'اللغات',
-  aboutLangsVal: 'EN · AR · UR · PK · HI · PS',
+  aboutLangsVal: 'EN · AR · UR',
 
   eduHeading: 'التعليم',
   education: [
@@ -387,7 +387,7 @@ const de: Translation = {
   aboutP2: 'Mit Zertifizierungen von IBM, Google, Microsoft, Oracle, Cisco und weiteren Anbietern, darunter ISO/IEC 27001:2022 Lead Auditor und NEBOSH IGC, bringe ich sowohl Breite als auch Tiefe in jedes Engagement.',
   aboutP3: 'Derzeit studiere ich Informatik an der Iqra University und verbinde kontinuierlich akademische Theorie mit praktischer Umsetzung in Sicherheitsoperationen, Netzwerkdesign und KI-gestützten Tools.',
   aboutLocation: 'Standort',
-  aboutLocationVal: 'Islamabad, Pakistan · Saudi Arabia focus',
+  aboutLocationVal: 'Islamabad, Pakistan',
   aboutEmail: 'E-Mail',
   aboutLinkedIn: 'LinkedIn',
   aboutLinkedInVal: 'in/abdullah-mohammad-mushtaq',
@@ -396,7 +396,7 @@ const de: Translation = {
   aboutExp: 'Erfahrung',
   aboutExpVal: '4+ Jahre',
   aboutLangs: 'Sprachen',
-  aboutLangsVal: 'EN · AR · UR · PK · HI · PS',
+  aboutLangsVal: 'EN · AR · UR',
 
   eduHeading: 'Ausbildung',
   education: [

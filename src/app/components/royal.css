@@ -217,3 +217,69 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}
   .rh-about-photo-frame{transition:none}
   .rh-about-card:hover .rh-about-photo-frame{transform:none}
 }
+
+
+/* Circular editorial portrait with a subtle animated Saudi-gold orbit. */
+.rh-about-copy{
+  font-size:18px!important;line-height:1.82!important;
+  text-align:justify;text-justify:inter-word;
+  hyphens:auto;overflow-wrap:break-word;
+}
+.rh-about-photo-stage{
+  min-height:360px;
+  padding:30px 18px 26px;
+  background:radial-gradient(circle at 50% 47%,rgba(206,179,109,.15),transparent 63%),
+             linear-gradient(145deg,#103b2e,#0b2e26 75%);
+}
+.rh-about-photo-stage::before{inset:14px;border:1px solid rgba(210,182,115,.20);border-radius:22px}
+.rh-about-photo-stage::after{display:none}
+.rh-about-photo-circle{
+  position:relative;isolation:isolate;
+  width:min(90%,295px);aspect-ratio:1;height:auto;max-height:none;
+  border-radius:50%;padding:7px;
+  background:linear-gradient(150deg,#ebd99d,#94743d 55%,#e5d59c);
+  box-shadow:0 20px 48px rgba(0,16,11,.4),0 0 0 8px rgba(229,205,137,.08);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.rh-about-photo-circle::before{
+  content:"";position:absolute;inset:-10px;border-radius:50%;
+  border:1px solid rgba(222,198,134,.30);border-top:2px solid rgba(251,232,171,.9);
+  border-bottom:2px solid rgba(212,181,112,.62);
+  animation:rh-about-ring 18s linear infinite;
+  pointer-events:none;
+}
+.rh-about-photo-circle::after{
+  content:"";position:absolute;inset:-20px;border-radius:50%;
+  border:1px dashed rgba(231,207,146,.19);
+  animation:rh-about-ring 34s linear infinite reverse;
+  pointer-events:none;
+}
+.rh-about-portrait{
+  display:block;width:100%;height:100%;aspect-ratio:1;
+  border-radius:50%;object-fit:cover;object-position:center center;
+  box-shadow:inset 0 0 14px rgba(0,0,0,.2);
+}
+.rh-about-card:hover .rh-about-photo-circle{
+  transform:translateY(-3px);
+  box-shadow:0 25px 54px rgba(0,16,11,.50),0 0 0 8px rgba(229,205,137,.13);
+}
+.rh-about-card-details{padding:20px 26px 28px}
+@keyframes rh-about-ring{to{transform:rotate(360deg)}}
+@media(max-width:767px){
+ .rh-about-copy{font-size:18px!important;line-height:1.7!important}
+ .rh-about-photo-stage{min-height:330px}
+ .rh-about-photo-circle{width:min(72%,275px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .rh-about-photo-circle::before,.rh-about-photo-circle::after{animation:none!important}
+ .rh-about-card:hover .rh-about-photo-circle{transform:none}
+}
+
+.rh-exportheading{display:flex;align-items:center;gap:9mm}
+.rh-exportmark{display:inline-block;color:#e3c785!important;font:700 18pt/1 Inter,Arial,sans-serif;letter-spacing:.14em}
+@media print{
+ body.rh-card-printing .rh-print-card-sheet{position:fixed!important;top:0!important;left:0!important;right:0!important;inset:auto!important;display:block!important}
+ body.rh-card-printing .rh-exportcard{page-break-inside:avoid;break-inside:avoid}
+ body.rh-card-printing .rh-exportfront{break-after:page;page-break-after:always}
+ body.rh-card-printing .rh-exportback{break-after:auto}
+}

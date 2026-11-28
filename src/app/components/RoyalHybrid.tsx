@@ -66,7 +66,7 @@ const cvLabels:Record<DownloadLanguage,{summary:string;experience:string;project
  pt:{summary:'Resumo profissional',experience:'Experiência',projects:'Projetos',credentials:'Certificações',education:'Formação',skills:'Competências'}
 };
 const qrSrc=(dest:string)=>dest===profile.linkedIn?'/royal/linkedin-qr.png':dest===profile.portfolio?'/royal/portfolio-qr.png':'/royal/resume-qr.png';
-const destinations=[{key:'LinkedIn',url:profile.linkedIn},{key:'Portfolio',url:profile.portfolio},{key:'CV hub',url:profile.portfolio+'#resume'}];
+const destinations=[{key:'LinkedIn',url:profile.linkedIn},{key:'Portfolio',url:profile.portfolio},{key:'Download CV',url:profile.portfolio+'#resume'}];
 export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  const [docLang,setDocLang]=useState<DownloadLanguage|' '>(lang==='ar'?' ':lang);const [style,setStyle]=useState<'classic'|'executive'>('classic');const [flipped,setFlipped]=useState(false);
  useEffect(()=>setDocLang(lang==='ar'?' ':lang),[lang]);
@@ -78,7 +78,7 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  const cv=cvLabels[resolved];
  return <section id="resume" className="rh-section rh-resume" dir={lang==='ar'?'rtl':'ltr'}><div className="rh-shell"><div className="rh-kicker">RECRUITER RESOURCES</div><h2>{tr(lang,'resume')}</h2><p className="rh-lead">Two selectable-text, single-column CV layouts. Choose a document language; use the browser’s Save as PDF option. All translations require editorial review before professional use.</p>
  <div className="rh-resumegrid"><div className="rh-resumepanel"><label htmlFor="rh-doclang">{tr(lang,'language')}</label><select id="rh-doclang" value={docLang} onChange={e=>setDocLang(e.target.value as DownloadLanguage)}><option value=" ">{tr(lang,'select')}</option>{languages.map(([code,title])=><option key={code} value={code}>{title}</option>)}</select><div className="rh-cvoptions"><button disabled={docLang===' '} onClick={()=>print('classic')}><FileText size={21}/><span><strong>{tr(lang,'classic')}</strong><small>{tr(lang,'print')}</small></span><Download size={18}/></button><button disabled={docLang===' '} onClick={()=>print('executive')}><FileText size={21}/><span><strong>{tr(lang,'executive')}</strong><small>{tr(lang,'print')}</small></span><Download size={18}/></button></div><p className="rh-disclosure">These are print-to-PDF templates, not pre-generated downloadable files. Both use real text; no ATS system can be guaranteed 100% compatible.</p></div>
- <div className="rh-cardcolumn"><h3>{tr(lang,'card')}</h3><button type="button" aria-label={tr(lang,'flip')} className={'rh-cardflip'+(flipped?' is-flipped':'')} onClick={()=>setFlipped(x=>!x)}><span className="rh-cardinner"><span className="rh-cardface rh-cardface-front"><img className="rh-cardportrait" src="/profile.jpg" alt=""/><span className="rh-cardbrand">AMM<span> / PROFESSIONAL PROFILE</span></span><strong>{lang==='ar'?profile.nameArabic:profile.name}</strong><small>{lang==='ar'?profile.roleArabic:profile.role}</small><em>View contact links and QR codes ↻</em></span><span className="rh-cardface rh-cardface-back"><strong>CONNECT / EXPLORE</strong><span className="rh-qrrow">{destinations.map(d=><span key={d.key}><img src={qrSrc(d.url)} alt={'QR to '+d.key} loading="lazy"/><small>{d.key}</small></span>)}</span><small>{profile.email}</small></span></span></button><div className="rh-cardlinks">{destinations.map(d=><a href={d.url} key={d.key} target={d.key==='CV hub'?'_self':'_blank'} rel="noopener noreferrer">{d.key} <ArrowUpRight size={15}/></a>)}</div><button type="button" className="rh-cardprint" disabled={docLang===' '} onClick={printCard}><FileDown size={16}/> {tr(lang,'print')} — {tr(lang,'card')}</button></div></div>
+ <div className="rh-cardcolumn"><h3>{tr(lang,'card')}</h3><button type="button" aria-label={tr(lang,'flip')} className={'rh-cardflip'+(flipped?' is-flipped':'')} onClick={()=>setFlipped(x=>!x)}><span className="rh-cardinner"><span className="rh-cardface rh-cardface-front"><img className="rh-cardportrait" src="/profile.jpg" alt=""/><span className="rh-cardbrand">AMM<span> / PROFESSIONAL PROFILE</span></span><strong>{lang==='ar'?profile.nameArabic:profile.name}</strong><small>{lang==='ar'?profile.roleArabic:profile.role}</small><em>View contact links and QR codes ↻</em></span><span className="rh-cardface rh-cardface-back"><strong>CONNECT / EXPLORE</strong><span className="rh-qrrow">{destinations.map(d=><span key={d.key}><img src={qrSrc(d.url)} alt={'QR to '+d.key} loading="lazy"/><small>{d.key}</small></span>)}</span><small>{profile.email}</small></span></span></button><div className="rh-cardlinks"><a href={profile.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15}/></a></div><button type="button" className="rh-cardprint" disabled={docLang===' '} onClick={printCard}><FileDown size={16}/> {tr(lang,'print')} — {tr(lang,'card')}</button></div></div>
  </div>
  <div className={'rh-print-sheet rh-print-'+style} dir={resolved==='ar'||resolved==='ur'?'rtl':'ltr'}>
  <header><h1>{cvtitle}</h1><p>{profile.role}</p><p>{profile.email} · {profile.linkedIn} · {profile.portfolio}</p></header>
@@ -91,7 +91,7 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  <footer>Portfolio and current credentials: {profile.portfolio} <img src="/royal/portfolio-qr.png" alt="Portfolio QR" style={{width:46,height:46,display:'inline-block',verticalAlign:'middle',marginInlineStart:12}} /></footer></div>
 
  <div className="rh-print-card-sheet" dir={resolved==='ar'||resolved==='ur'?'rtl':'ltr'}>
-  <section className="rh-exportcard rh-exportfront"><div className="rh-exportheading">AMM / PROFESSIONAL PROFILE</div>
+  <section className="rh-exportcard rh-exportfront"><div className="rh-exportheading"><span className="rh-exportmark">AMM</span><span>PROFESSIONAL PROFILE</span></div>
    <div className="rh-exportidentity"><div><h1>{cvtitle}</h1><p>{resolved==='ar'?profile.roleArabic:profile.role}</p></div><img src="/profile.jpg" alt="" /></div>
   </section>
   <section className="rh-exportcard rh-exportback"><h2>Connect & explore</h2>
@@ -102,8 +102,55 @@ export function RoyalResumeHub({lang}:{lang:UiLanguage}){
  </section>
 }
 export function RoyalContact({lang}:{lang:UiLanguage}){
- const [form,setForm]=useState({name:'',email:'',company:'',message:'',website:''});const [state,setState]=useState<'idle'|'sending'|'sent'|'error'>('idle');
- async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setState('sending');try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});if(!r.ok)throw new Error();setState('sent');setForm({name:'',email:'',company:'',message:'',website:''})}catch{setState('error')}}
- return <div className="rh-contact" dir={lang==='ar'?'rtl':'ltr'}><form onSubmit={submit}><h3>{tr(lang,'contact')}</h3><div className="rh-twofields"><label>{tr(lang,'name')}<input required minLength={2} maxLength={90} autoComplete="name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>{tr(lang,'email')}<input required type="email" maxLength={200} autoComplete="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label></div><label>{tr(lang,'company')}<input maxLength={140} value={form.company} onChange={e=>setForm({...form,company:e.target.value})}/></label><label>{tr(lang,'message')}<textarea required minLength={10} maxLength={5000} rows={5} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></label><div className="rh-honeypot" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={form.website} onChange={e=>setForm({...form,website:e.target.value})}/></div><button type="submit" disabled={state==='sending'}><Mail size={17}/>{state==='sending'?'Sending…':tr(lang,'send')}</button>{state==='sent'&&<p role="status">{tr(lang,'sent')}</p>}{state==='error'&&<p role="alert">{tr(lang,'error')}</p>}<small>Contact delivery must be activated via RESEND_API_KEY and CONTACT_FROM_EMAIL on Vercel. Alternatively, email <a href={'mailto:'+profile.email}>{profile.email}</a>.</small></form></div>;
+ const empty={name:'',email:'',message:'',website:''};
+ const [form,setForm]=useState(empty);
+ const [state,setState]=useState<'idle'|'sending'|'sent'|'activation'|'error'>('idle');
+ async function submit(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();
+  if(form.website)return; // honeypot: ignore bot-filled submissions
+  setState('sending');
+  // Prefer the secure, same-origin mail backend if a verified sender is configured.
+  // Until it is configured, use FormSubmit's email-confirmed AJAX delivery.
+  let fallback=false;
+  try{
+   const response=await fetch('/api/contact',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(form)
+   });
+   if(response.ok){setForm(empty);setState('sent');return;}
+   if(response.status===404||response.status===503){fallback=true;}
+   else{setState('error');return;}
+  }catch{fallback=true;}
+  if(!fallback){setState('error');return;}
+  try{
+   const response=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(profile.email),{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+     name:form.name,email:form.email,message:form.message,
+     _subject:'New portfolio message from '+form.name,_honey:form.website
+    })
+   });
+   const data:unknown=await response.json();
+   const result=(typeof data==='object'&&data!==null?data:{} ) as {success?:boolean|string;message?:string};
+   if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Email form did not accept the submission');
+   setForm(empty);
+   if(/activat|verify|confirm/i.test(result.message||''))setState('activation');
+   else setState('sent');
+  }catch{setState('error');}
+ }
+ return <div className="rh-contact" dir={lang==='ar'?'rtl':'ltr'}><form onSubmit={submit}>
+  <h3>{tr(lang,'contact')}</h3>
+  <div className="rh-twofields">
+   <label>{tr(lang,'name')}<input name="name" required minLength={2} maxLength={90} autoComplete="name" value={form.name} onChange={e=>{setForm({...form,name:e.target.value});setState('idle')}}/></label>
+   <label>{tr(lang,'email')}<input name="email" required type="email" maxLength={200} autoComplete="email" value={form.email} onChange={e=>{setForm({...form,email:e.target.value});setState('idle')}}/></label>
+  </div>
+  <label>{tr(lang,'message')}<textarea name="message" required minLength={10} maxLength={5000} rows={5} value={form.message} onChange={e=>{setForm({...form,message:e.target.value});setState('idle')}}/></label>
+  <div className="rh-honeypot" aria-hidden="true"><input tabIndex={-1} autoComplete="off" name="_honey" value={form.website} onChange={e=>setForm({...form,website:e.target.value})}/></div>
+  <button type="submit" disabled={state==='sending'}><Mail size={17}/>{state==='sending'?'Sending…':tr(lang,'send')}</button>
+  {state==='sent'&&<p role="status">{tr(lang,'sent')}</p>}
+  {state==='activation'&&<p role="status">Your message was submitted. Delivery begins once the portfolio owner confirms their email address.</p>}
+  {state==='error'&&<p role="alert">{tr(lang,'error')}</p>}
+ </form></div>;
 }
 export function RoyalOrbitalSeal(){return <div className="rh-orbital" aria-hidden="true"><div className="rh-orbital-ring rh-ring-one"/><div className="rh-orbital-ring rh-ring-two"/><div className="rh-orbital-core"><ShieldCheck size={59} strokeWidth={1.4}/></div></div>}
