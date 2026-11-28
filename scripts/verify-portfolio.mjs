@@ -15,9 +15,30 @@ const careerSource=readFileSync(join(root,'src/app/data/royalCareer.ts'),'utf8')
 for(const m of careerSource.matchAll(/"image":\s*"\/(ach-[^"]+)"/g))required.push('public/'+m[1]);
 const missing=[...new Set(required)].filter(p=>!existsSync(join(root,p))||statSync(join(root,p)).size===0);
 if(missing.length){console.error('Missing referenced public assets:',missing);process.exit(1)}
+for(const projectAsset of [
+ 'public/projects/tuwaiq-shield.png',
+ 'public/projects/najd-recon.png',
+ 'public/projects/saqrintel.jpg',
+ 'public/projects/phishguard.jpg',
+ 'public/projects/cybercrawler.jpg'
+])required.push(projectAsset);
+const fromLinkedIn=(credentials.match(/"source":"LinkedIn"/g)||[]).length;
+const fromExisting=(credentials.match(/"source":"Existing portfolio"/g)||[]).length;
+const eventCount=(credentials.match(/"source":"Event \/ recognition"/g)||[]).length;
+if(fromLinkedIn!==49||fromExisting!==4||eventCount!==4){
+ console.error('Expected 49 LinkedIn non-event records + 4 existing records + 4 event records; got',fromLinkedIn,fromExisting,eventCount);
+ process.exit(1);
+}
 const expectedDocuments=['09NE6SHTIWRE','C6BAGBISN5XV','D6NPZG1BGWFX','FNJGYEJG4LZ5','HO1CYE5BQASP','LGI1T1AEDYX0','SMJX5XW18SG0','U072E2UARDF6','UFQIGO8Q3ZFL','XF5RZZ1FJU19'];
 for(const code of expectedDocuments){if(!credentials.includes('Coursera_'+code)){console.error('Credential PDF not mapped: '+code);process.exit(1)}}
 const preview=readFileSync(join(root,'src/app/PremiumPortfolio.tsx'),'utf8');
+const career=readFileSync(join(root,'src/app/data/royalCareer.ts'),'utf8');
+if(!career.includes("id:'tuwaiq'")||!career.includes("id:'crawler'")||!career.includes("id:'mpi'")||!career.includes("Arduino Nano")){
+ console.error('Required TUWAIQ, CyberCrawler, or MPI project details missing');process.exit(1);
+}
+for(const asset of ['tuwaiq-shield.png','najd-recon.png','saqrintel.jpg','phishguard.jpg','cybercrawler.jpg']){
+ if(!preview.includes(asset)){console.error('Project image not wired: '+asset);process.exit(1)}
+}
 if(!preview.includes('base.education.map')||!preview.includes('/logo-iu.png')||!preview.includes('/logo-ict.jpg')){console.error('Three education cards with matched issuer logos are required');process.exit(1)}
 if(!preview.includes('rp-dark')||!preview.includes('data/royalCredentials')||!preview.includes('brand-amm.png')){
  console.error('Premium theme / credentials / brand integration missing');process.exit(1);

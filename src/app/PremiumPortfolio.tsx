@@ -2,7 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {ArrowDown,ArrowRight,ArrowUpRight,Check,ChevronDown,ChevronLeft,ChevronRight,Download,ExternalLink,FileText,Github,Globe,Instagram,Linkedin,Mail,MapPin,Menu,Moon,Search,ShieldCheck,Sun,X,Facebook} from 'lucide-react';
 import {translations} from './translations';
 import {profile,work,projects,articles,highlights,type PortfolioProject,type UiLanguage} from './data/royalCareer';
-import {certifications,allCredentials} from './data/royalCredentials';
+import {certifications,allCredentials,professionalCredentialCount} from './data/royalCredentials';
 import {premiumText,projectTranslations,workTranslations,articleSummaries,type PremiumLanguage} from './data/premiumI18n';
 import {RoyalResumeHub,RoyalContact} from './components/RoyalHybrid';
 import './components/premium.css';
@@ -11,9 +11,11 @@ const heroVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780159913/h
 const contactVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780397998/security-video-BYriqXQY_nfmcn0.webm';
 const projectMedia:Record<string,{image?:string;url?:string}>={
  orbitwatch:{url:'https://github.com/AbdullahMushtaq67/Orbit-Watch'},
- najd:{url:'https://github.com/AbdullahMushtaq67/NAJD-Recon'},
- saqr:{url:'https://github.com/AbdullahMushtaq67/SAQRIntel'},
- phishguard:{url:'https://github.com/AbdullahMushtaq67/PhishingGuard'},
+ tuwaiq:{image:'/projects/tuwaiq-shield.png',url:'https://github.com/AbdullahMushtaq67/TUWAIQ-Shield'},
+ najd:{image:'/projects/najd-recon.png',url:'https://github.com/AbdullahMushtaq67/NAJD-Recon'},
+ saqr:{image:'/projects/saqrintel.jpg',url:'https://github.com/AbdullahMushtaq67/SAQRIntel'},
+ phishguard:{image:'/projects/phishguard.jpg',url:'https://github.com/AbdullahMushtaq67/PhishingGuard'},
+ crawler:{image:'/projects/cybercrawler.jpg'},
  climacast:{image:'/proj-climacast.jpg'},
  plant:{image:'/proj-leafai.jpg',url:'https://github.com/AbdullahMushtaq67/LeafScan'},
  network:{image:'/proj-network.jpg'},
@@ -34,7 +36,7 @@ const extraProjects:PortfolioProject[]=[
 projectMedia.autopaper={image:'/proj-autopaper.jpg'};
 projectMedia.urgov={image:'/proj-phishing.jpg'};
 const everyProject=[...projects,...extraProjects];
-const featuredIds=['orbitwatch','najd','saqr','phishguard','plant','climacast','encryption'];
+const featuredIds=['orbitwatch','tuwaiq','najd','saqr','phishguard','crawler','plant','climacast','encryption'];
 const siteSocials=[
  {label:'LinkedIn',url:profile.linkedIn,Icon:Linkedin},
  {label:'GitHub',url:profile.github,Icon:Github},
@@ -55,6 +57,10 @@ const isoFields:Record<string,Record<PremiumLanguage,string>>={
 const groupName=(key:string,lang:PremiumLanguage)=>isoFields[key]?.[lang]||key;
 
 const categoryLabels:Record<string,{ar:string;de:string}>={
+ 'Adversarial AI Security':{ar:'أمن الذكاء الاصطناعي الهجومي',de:'Adversarial AI Security'},
+ 'Robotics & Embedded Systems':{ar:'الروبوتات والأنظمة المدمجة',de:'Robotik & Embedded Systems'},
+ 'Distributed Computing':{ar:'الحوسبة الموزعة',de:'Verteiltes Rechnen'},
+
  'Cloud observability':{ar:'مراقبة الأنظمة السحابية',de:'Cloud-Observability'},
  'Security engineering':{ar:'هندسة الأمن السيبراني',de:'Security Engineering'},
  'Threat intelligence':{ar:'استخبارات التهديدات',de:'Threat Intelligence'},
@@ -68,6 +74,10 @@ const categoryLabels:Record<string,{ar:string;de:string}>={
  'Web application':{ar:'تطبيق ويب',de:'Webanwendung'}
 };
 const statusLabels:Record<string,{ar:string;de:string}>={
+ 'Research prototype':{ar:'نموذج بحثي أولي',de:'Forschungsprototyp'},
+ 'Built · Jul 2026':{ar:'مكتمل · يوليو ٢٠٢٦',de:'Umgesetzt · Juli 2026'},
+ 'University project · Jun 2026':{ar:'مشروع جامعي · يونيو ٢٠٢٦',de:'Hochschulprojekt · Juni 2026'},
+
  'In development · FYP':{ar:'قيد التطوير · مشروع التخرج',de:'In Entwicklung · Abschlussprojekt'},
  'Project source developed':{ar:'المصدر البرمجي متوفر',de:'Quellcode vorhanden'},
  Prototype:{ar:'نموذج أولي',de:'Prototyp'},
@@ -124,7 +134,7 @@ export default function PremiumPortfolio(){
  const orgs=useMemo(()=>Object.keys(certifications).sort((a,b)=>a.localeCompare(b)),[]);
  const fields=useMemo(()=>Array.from(new Set(allCredentials.flatMap(c=>c.fields))).sort(),[]);
  const matching=useMemo(()=>allCredentials.filter(c=>(!issuer||c.issuer===issuer)&&(!field||c.fields.includes(field))&&(!search||[c.name,c.issuer,...c.fields].join(' ').toLowerCase().includes(search.toLowerCase()))),[issuer,field,search]);
- const spotlight=allCredentials.find(c=>c.id===selectedCredId)||allCredentials.find(c=>c.name==='IBM Data Analyst')||allCredentials[0];
+ const spotlight=allCredentials.find(c=>c.id===selectedCredId)||allCredentials.find(c=>c.name==='IBM Cybersecurity Analyst')||allCredentials.find(c=>c.document||c.image)||allCredentials[0];
  const filteredList=showAllCredentials?matching:matching.slice(0,9);
  const displayProjects=showAllProjects?everyProject:everyProject.filter(p=>featuredIds.includes(p.id));
  const featured=[{small:'Microsoft',title:'SC-200',hint:'Security Operations Analyst',find:'SC-200'},
@@ -209,7 +219,7 @@ export default function PremiumPortfolio(){
    </section>
    <section className="rp-section rp-credentials-section" id="credentials">
     <div className="rp-container">
-     <div className="rp-sectiontop"><SectionIntro eyebrow={t.credentialsEyebrow} title={t.credentialsTitle} description={t.credentialsDesc}/><button className="rp-textbutton" onClick={()=>setShowAllCredentials(true)}>{t.allCredentials}<ArrowUpRight size={16}/></button></div>
+     <div className="rp-sectiontop"><div><SectionIntro eyebrow={t.credentialsEyebrow} title={t.credentialsTitle} description={t.credentialsDesc}/><span className="rp-credential-total">{professionalCredentialCount} {lang==='ar'?'مؤهلاً مهنياً وتعليمياً':lang==='de'?'berufliche und fachliche Qualifikationen':'professional & learning credentials'}</span></div><button className="rp-textbutton" onClick={()=>setShowAllCredentials(true)}>{t.allCredentials}<ArrowUpRight size={16}/></button></div>
      <div className="rp-credential-showcase">
       <div className="rp-preview-pane">
        <div className="rp-preview-label"><span>{t.credentialCollection}</span><small>{String(allCredentials.indexOf(spotlight)+1).padStart(2,'0')} / {allCredentials.length}</small></div>
@@ -252,7 +262,7 @@ export default function PremiumPortfolio(){
       const media=projectMedia[p.id];const expanded=expandedProject===p.id;
       return <article className={'rp-project-row '+(media?.image?'rp-with-image':'')} key={p.id}>
         <span className="rp-row-number">{String(i+1).padStart(2,'0')}</span>
-        {media?.image&&<img className="rp-project-image" src={media.image} alt={p.title+' application screenshot'} loading="lazy"/>}
+        {media?.image&&<img className="rp-project-image" src={media.image} alt={p.id==='crawler'?'CyberCrawler exhibition photo with three contributors':p.id==='saqr'?'SAQRIntel FastAPI server running in a terminal':p.title+' original project screenshot'} loading="lazy"/>}
         <div className="rp-project-content"><small>{translateLabel(p.category,lang,categoryLabels)} · {translateLabel(p.status,lang,statusLabels)}</small><h3>{p.title}</h3><p>{localized?.summary||p.summary}</p><div className="rp-tech-tags">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
           {expanded&&<div className="rp-project-details"><strong>{t.projectProblem}</strong><p>{localized?.problem||p.problem}</p><strong>{t.projectApproach}</strong><p>{localized?.approach||p.approach}</p><strong>{t.projectOutcome}</strong><p>{localized?.outcome||p.outcome}</p></div>}</div>
         <div className="rp-project-actions">{safeExternal(media?.url)&&<a href={media!.url} target="_blank" rel="noopener noreferrer" aria-label={p.title+' GitHub'} title={t.github}><Github size={17}/></a>}<button type="button" aria-label={t.caseStudy+' — '+p.title} onClick={()=>setExpandedProject(expanded?null:p.id)}><ArrowUpRight size={17}/></button></div>
