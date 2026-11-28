@@ -54,6 +54,46 @@ const isoFields:Record<string,Record<PremiumLanguage,string>>={
 };
 const groupName=(key:string,lang:PremiumLanguage)=>isoFields[key]?.[lang]||key;
 
+const categoryLabels:Record<string,{ar:string;de:string}>={
+ 'Cloud observability':{ar:'مراقبة الأنظمة السحابية',de:'Cloud-Observability'},
+ 'Security engineering':{ar:'هندسة الأمن السيبراني',de:'Security Engineering'},
+ 'Threat intelligence':{ar:'استخبارات التهديدات',de:'Threat Intelligence'},
+ 'Security awareness':{ar:'التوعية الأمنية',de:'Sicherheitsbewusstsein'},
+ 'Application development':{ar:'تطوير التطبيقات',de:'Anwendungsentwicklung'},
+ 'Applied AI':{ar:'الذكاء الاصطناعي التطبيقي',de:'Angewandte KI'},
+ Infrastructure:{ar:'البنية التحتية',de:'Infrastruktur'},
+ Engineering:{ar:'الهندسة التقنية',de:'Engineering'},
+ 'Application security':{ar:'أمن التطبيقات',de:'Anwendungssicherheit'},
+ 'Education technology':{ar:'تقنيات التعليم',de:'Bildungstechnologie'},
+ 'Web application':{ar:'تطبيق ويب',de:'Webanwendung'}
+};
+const statusLabels:Record<string,{ar:string;de:string}>={
+ 'In development · FYP':{ar:'قيد التطوير · مشروع التخرج',de:'In Entwicklung · Abschlussprojekt'},
+ 'Project source developed':{ar:'المصدر البرمجي متوفر',de:'Quellcode vorhanden'},
+ Prototype:{ar:'نموذج أولي',de:'Prototyp'},
+ 'Working student prototype':{ar:'نموذج طلابي عملي',de:'Studentischer Funktionsprototyp'},
+ Built:{ar:'تم التطوير',de:'Entwickelt'},
+ 'Student project':{ar:'مشروع طلابي',de:'Studienprojekt'},
+ 'Completed lab':{ar:'مختبر مكتمل',de:'Abgeschlossenes Laborprojekt'},
+ 'Project built':{ar:'تم تطوير المشروع',de:'Projekt umgesetzt'},
+ 'Demonstrated interface':{ar:'واجهة موثقة',de:'Demonstrierte Benutzeroberfläche'},
+ 'Interface screenshot':{ar:'صورة للواجهة',de:'Screenshot der Oberfläche'}
+};
+const translateLabel=(key:string,locale:PremiumLanguage,dict:Record<string,{ar:string;de:string}>)=>locale==='en'?key:dict[key]?.[locale]||key;
+const formatPlace=(place:string,locale:PremiumLanguage)=>{
+ const trimmed=place.replace(/\s*· Confirm.*$/,'');
+ if(locale==='en')return trimmed;
+ const parts=trimmed.split(' · ');
+ const lookup:Record<string,{ar:string;de:string}>={
+ 'Saudi Arabia':{ar:'السعودية',de:'Saudi-Arabien'},Bahrain:{ar:'البحرين',de:'Bahrain'},
+ Remote:{ar:'عن بُعد',de:'Remote'},Hybrid:{ar:'هجين',de:'Hybrid'},
+ 'Islamabad, Pakistan':{ar:'إسلام آباد، باكستان',de:'Islamabad, Pakistan'}
+ };
+ return parts.map(p=>lookup[p]?.[locale]||p).join(' · ');
+};
+const formatPeriod=(period:string,locale:PremiumLanguage)=>locale==='ar'?period.replace('Present','حتى الآن'):locale==='de'?period.replace('Present','heute'):period;
+
+
 function Brand({inverse=false}:{inverse?:boolean}){
  return <span className={'rp-brand '+(inverse?'rp-brand-inverse':'')}>
   <img src="/brand-amm.png" alt="AMM — signature monogram" width="78" height="46"/>
@@ -162,7 +202,7 @@ export default function PremiumPortfolio(){
       return <article className={'rp-project-row '+(media?.image?'rp-with-image':'')} key={p.id}>
         <span className="rp-row-number">{String(i+1).padStart(2,'0')}</span>
         {media?.image&&<img className="rp-project-image" src={media.image} alt={p.title+' application screenshot'} loading="lazy"/>}
-        <div className="rp-project-content"><small>{p.category} · {p.status}</small><h3>{p.title}</h3><p>{localized?.summary||p.summary}</p><div className="rp-tech-tags">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
+        <div className="rp-project-content"><small>{translateLabel(p.category,lang,categoryLabels)} · {translateLabel(p.status,lang,statusLabels)}</small><h3>{p.title}</h3><p>{localized?.summary||p.summary}</p><div className="rp-tech-tags">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
           {expanded&&<div className="rp-project-details"><strong>{t.projectProblem}</strong><p>{localized?.problem||p.problem}</p><strong>{t.projectApproach}</strong><p>{localized?.approach||p.approach}</p><strong>{t.projectOutcome}</strong><p>{localized?.outcome||p.outcome}</p></div>}</div>
         <div className="rp-project-actions">{safeExternal(media?.url)&&<a href={media!.url} target="_blank" rel="noopener noreferrer" aria-label={p.title+' GitHub'} title={t.github}><Github size={17}/></a>}<button type="button" aria-label={t.caseStudy+' — '+p.title} onClick={()=>setExpandedProject(expanded?null:p.id)}><ArrowUpRight size={17}/></button></div>
        </article>})}</div>
@@ -171,7 +211,7 @@ export default function PremiumPortfolio(){
    <section className="rp-trust-section"><div className="rp-container rp-trust-card"><div className="rp-trust-copy"><span className="rp-eyebrow">{t.trustEyebrow}</span><h2>{t.trustTitle}</h2><p>{t.trustDesc}</p><div className="rp-trust-points">{[[t.trust1,t.trust1d],[t.trust2,t.trust2d],[t.trust3,t.trust3d]].map(([title,desc],i)=><div key={title}><small>0{i+1}</small><strong>{title}</strong><span>{desc}</span></div>)}</div></div><div className="rp-trust-emblem"><div className="rp-trust-ring"><ShieldCheck size={92} strokeWidth={.65}/></div></div></div></section>
 
    <section className="rp-section rp-career-section" id="experience"><div className="rp-container rp-career-grid">
-      <div><SectionIntro eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDesc}/><div className="rp-career-list">{work.map((w,i)=>{const l=lang==='en'?null:workTranslations[lang][w.id];return <article key={w.id}><span className="rp-career-index">{String(i+1).padStart(2,'0')}</span><div><h3>{l?.role||w.role}</h3><strong>{w.organization}</strong><small>{w.place.replace(/\s*· Confirm.*$/,'')} · {w.dates}</small>{i<3&&<p>{l?.highlights[0]||w.highlights[0]}</p>}</div></article>})}</div></div>
+      <div><SectionIntro eyebrow={t.experienceEyebrow} title={t.experienceTitle} description={t.experienceDesc}/><div className="rp-career-list">{work.map((w,i)=>{const l=lang==='en'?null:workTranslations[lang][w.id];return <article key={w.id}><span className="rp-career-index">{String(i+1).padStart(2,'0')}</span><div><h3>{l?.role||w.role}</h3><strong>{w.organization}</strong><small>{formatPlace(w.place,lang)} · {formatPeriod(w.dates,lang)}</small>{i<3&&<p>{l?.highlights[0]||w.highlights[0]}</p>}</div></article>})}</div></div>
       <div id="about"><SectionIntro eyebrow={t.aboutEyebrow} title={t.aboutTitle}/><div className="rp-about-card"><div className="rp-about-portrait"><img src="/profile.jpg" alt="Portrait"/></div><strong>{t.aboutLabel}</strong>{[base.aboutP1,base.aboutP2,base.aboutP3].map((p,i)=><p key={i}>{p}</p>)}<div className="rp-about-facts"><span>{t.currentBase}<strong>{t.location}</strong></span><span>{t.languages}<strong>{t.languageValues}</strong></span></div></div><div className="rp-education"><h3>{t.education}</h3>{base.education.slice(0,2).map((e,i)=><article key={e.degree}><strong>{e.degree}</strong><span>{e.institution}</span><small>{e.period}</small></article>)}</div></div>
    </div></section>
 

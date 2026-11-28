@@ -193,7 +193,7 @@
 .rp-resume-section{background:var(--rp-bg);padding-top:72px}
 .rp-resume-section>.rp-container>.rp-sectionintro{padding-bottom:0}
 .rp-resume-section>.rh-section{background:transparent!important;padding-top:15px}
-.rp-resume-section .rh-resume h2{display:none}
+.rp-resume-section .rh-resume>.rh-shell>h2{display:none}
 .rp-resume-section .rh-resume>.rh-shell>.rh-kicker{display:none}
 .rp-resume-section .rh-resume>.rh-shell>.rh-lead{display:none}
 .rp-resume-section .rh-resumepanel,.rp-resume-section .rh-cvoptions button{background:var(--rp-surface);color:var(--rp-ink);border-color:var(--rp-line)}
@@ -248,3 +248,15 @@
 .rp-site .rh-cardbrand>span{font-size:9px;letter-spacing:.11em;color:#e2c789}
 .rp-site .rh-exportlogo{width:55mm;height:19mm;object-fit:contain;object-position:left center}
 @media(max-width:600px){.rp-site .rh-cardbrand{margin-top:-44px}.rp-site .rh-cardbrand-image{width:55px;height:25px}.rp-site .rh-cardbrand>span{font-size:8px}}
+
+/* Avoid large letter-spacing in RTL metadata; maintain readable control sizes. */
+.rp-site[dir="rtl"] .rp-hero h1{font-size:clamp(39px,4vw,62px);line-height:1.26;letter-spacing:0}
+.rp-site[dir="rtl"] .rp-brand-copy{direction:ltr;text-align:left}
+.rp-site[dir="rtl"] .rp-brand>img{transform:none}
+.rp-site[dir="rtl"] .rp-project-details{border-left:0;border-right:2px solid var(--rp-accent)}
+.rp-site[dir="rtl"] .rp-portrait-vertical{right:auto;left:0}
+.rp-site[dir="rtl"] .rp-eyebrow{letter-spacing:0}
+.rp-site[dir="rtl"] .rp-about-card>p{text-align:justify}
+@media print{
+ body.rh-printing .rp-site .rh-print-sheet section h2{display:block!important;color:#132e26!important}
+}
