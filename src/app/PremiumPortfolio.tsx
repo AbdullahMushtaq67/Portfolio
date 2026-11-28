@@ -17,8 +17,8 @@ const projectMedia:Record<string,{image?:string;url?:string}>={
  phishguard:{image:'/projects/phishguard.jpg',url:'https://github.com/AbdullahMushtaq67/PhishingGuard'},
  crawler:{image:'/projects/cybercrawler.webp'},
  climacast:{image:'/proj-climacast.jpg'},
- plant:{image:'/proj-leafai.jpg',url:'https://github.com/AbdullahMushtaq67/LeafScan'},
- network:{image:'/proj-network.jpg'},
+ plant:{image:'/proj-autopaper.jpg',url:'https://github.com/AbdullahMushtaq67/LeafScan'},
+ network:{image:'/proj-phishing.jpg'},
  encryption:{image:'/proj-encryption.jpg',url:'https://github.com/AbdullahMushtaq67/Encryption-App'},
 };
 const extraProjects:PortfolioProject[]=[
@@ -33,8 +33,8 @@ const extraProjects:PortfolioProject[]=[
   outcome:'The supplied screenshot shows the sign-in screen. Server features have not been verified.',
   stack:['Web UI','Authentication interface']}
 ];
-projectMedia.autopaper={image:'/proj-autopaper.jpg'};
-projectMedia.urgov={image:'/proj-phishing.jpg'};
+projectMedia.autopaper={image:'/proj-leafai.jpg'};
+projectMedia.urgov={image:'/proj-network.jpg'};
 const everyProject=[...projects,...extraProjects];
 const experienceLogos:Record<string,{src:string;alt:string}>={
  secut:{src:'/employers/secutec.webp',alt:'SecuTech Arabia'},
@@ -130,8 +130,15 @@ export default function PremiumPortfolio(){
  const [field,setField]=useState('');
  const [selectedCredId,setSelectedCredId]=useState('');
  const [previewModal,setPreviewModal]=useState(false);
+ const [projectPreviewId,setProjectPreviewId]=useState<string|null>(null);
  const [highlightOpen,setHighlightOpen]=useState<string|null>(null);
  const [expandedProject,setExpandedProject]=useState<string|null>(null);
+ useEffect(()=>{
+  if(!previewModal&&!highlightOpen&&!projectPreviewId)return;
+  const close=(event:KeyboardEvent)=>{if(event.key==='Escape'){setPreviewModal(false);setHighlightOpen(null);setProjectPreviewId(null)}};
+  window.addEventListener('keydown',close);
+  return ()=>window.removeEventListener('keydown',close);
+ },[previewModal,highlightOpen,projectPreviewId]);
  useEffect(()=>{try{const saved=window.localStorage.getItem('abdullah-portfolio-theme');if(saved==='dark'||saved==='light')setTheme(saved)}catch{}},[]);
  useEffect(()=>{try{window.localStorage.setItem('abdullah-portfolio-theme',theme)}catch{}},[theme]);
  useEffect(()=>{document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.documentElement.lang=lang},[lang]);
@@ -230,7 +237,7 @@ export default function PremiumPortfolio(){
       <div className="rp-preview-pane">
        <div className="rp-preview-label"><span>{t.credentialCollection}</span><small>{String(allCredentials.indexOf(spotlight)+1).padStart(2,'0')} / {allCredentials.length}</small></div>
        <div className="rp-document-frame">
-         {spotlight.image?<img src={spotlight.image} alt={spotlight.name} loading="lazy"/>:spotlight.document?<object data={spotlight.document+'#toolbar=0&navpanes=0'} type="application/pdf" aria-label={spotlight.name}><div className="rp-document-placeholder"><FileText size={48}/><span>{spotlight.name}</span></div></object>:<div className="rp-document-placeholder"><ShieldCheck size={46}/><span>{spotlight.issuer}</span><small>{t.credentialNoImage}</small></div>}
+         {spotlight.image?<button type="button" className="rp-document-open" onClick={()=>setPreviewModal(true)} aria-label={t.viewDocument+' — '+spotlight.name}><img src={spotlight.image} alt={spotlight.name} loading="lazy"/><span className="rp-document-open-hint">{t.viewDocument}<ExternalLink size={15}/></span></button>:spotlight.document?<object data={spotlight.document+'#toolbar=0&navpanes=0'} type="application/pdf" aria-label={spotlight.name}><div className="rp-document-placeholder"><FileText size={48}/><span>{spotlight.name}</span></div></object>:<div className="rp-document-placeholder"><ShieldCheck size={46}/><span>{spotlight.issuer}</span><small>{t.credentialNoImage}</small></div>}
        </div>
        <div className="rp-preview-buttons"><button aria-label="Previous certificate" onClick={()=>setSelectedCredId(allCredentials[(allCredentials.indexOf(spotlight)-1+allCredentials.length)%allCredentials.length].id)}><ChevronLeft size={17}/></button><span>{t.viewPreview}</span><button aria-label="Next certificate" onClick={()=>setSelectedCredId(allCredentials[(allCredentials.indexOf(spotlight)+1)%allCredentials.length].id)}><ChevronRight size={17}/></button></div>
       </div>
@@ -242,7 +249,20 @@ export default function PremiumPortfolio(){
      </div>
      <div className="rp-credential-filters"><label className="rp-credential-search"><Search size={17}/><input type="search" placeholder={t.search} aria-label={t.search} value={search} onChange={e=>setSearch(e.target.value)}/></label><select value={issuer} onChange={e=>setIssuer(e.target.value)} aria-label={t.allIssuers}><option value="">{t.allIssuers}</option>{orgs.map(o=><option key={o} value={o}>{o}</option>)}</select><select value={field} onChange={e=>setField(e.target.value)} aria-label={t.allFields}><option value="">{t.allFields}</option>{fields.map(f=><option key={f} value={f}>{groupName(f,lang)}</option>)}</select></div>
      <div className="rp-issuer-chips">{['',...orgs].map(o=><button key={o} className={issuer===o?'rp-active':''} onClick={()=>{setIssuer(o);setShowAllCredentials(false)}}>{o||t.allIssuers}</button>)}</div>
-     <div className="rp-cert-list">{filteredList.map(c=><button className={'rp-cert-mini '+(spotlight.id===c.id?'rp-selected':'')} key={c.id} onClick={()=>openCred(c)}><span className="rp-cert-monogram">{c.issuer.slice(0,2).toUpperCase()}</span><span><strong>{c.name}</strong><small>{c.issuer} · {c.fields.slice(0,2).map(x=>groupName(x,lang)).join(' / ')}</small></span>{c.verify?<Check size={16} className="rp-cert-verified"/>:<ArrowUpRight size={16}/>}</button>)}</div>
+     <div className="rp-cert-list">{filteredList.map(c=><article className={'rp-cert-gallery-card '+(spotlight.id===c.id?'rp-selected':'')} key={c.id}>
+       <button className="rp-cert-gallery-thumb" type="button" aria-label={(sourceFor(c)?t.viewDocument:t.viewPreview)+' — '+c.name} onClick={()=>{setSelectedCredId(c.id);if(sourceFor(c))setPreviewModal(true);else openCred(c)}}>
+        {c.image?<img src={c.image} alt={c.name+' — '+c.issuer} loading="lazy" decoding="async"/>:c.document?<span className="rp-cert-gallery-fallback"><FileText size={39}/><small>PDF</small></span>:<span className="rp-cert-gallery-fallback"><ShieldCheck size={40}/><small>{t.credentialNoImage}</small></span>}
+        {sourceFor(c)&&<span className="rp-cert-gallery-zoom"><ExternalLink size={15}/>{t.viewDocument}</span>}
+       </button>
+       <div className="rp-cert-gallery-body">
+        <small className="rp-cert-gallery-issuer">{c.issuer}{c.year?' · '+c.year:''}</small>
+        <button className="rp-cert-gallery-title" type="button" onClick={()=>openCred(c)}>{c.name}</button>
+        <div className="rp-cert-gallery-actions">
+         {safeExternal(c.verify)?<a href={c.verify} target="_blank" rel="noopener noreferrer" aria-label={t.verify+' — '+c.name}><Check size={14}/>{t.verify}</a>:<span>{t.verificationPending}</span>}
+         {sourceFor(c)&&<button type="button" onClick={()=>{setSelectedCredId(c.id);setPreviewModal(true)}}>{t.viewDocument}<ArrowUpRight size={13}/></button>}
+        </div>
+       </div>
+      </article>)}</div>
      {matching.length===0&&<p className="rp-empty">{lang==='ar'?'لا توجد شهادات مطابقة لخيارات البحث.':lang==='de'?'Keine passenden Zertifikate gefunden.':'No credentials match these filters.'}</p>}
      {matching.length>filteredList.length&&<button className="rp-loadmore" onClick={()=>setShowAllCredentials(true)}>{t.viewMore}<ChevronDown size={16}/></button>}
     </div>
@@ -268,7 +288,10 @@ export default function PremiumPortfolio(){
       const media=projectMedia[p.id];const expanded=expandedProject===p.id;
       return <article className={'rp-project-row '+(media?.image?'rp-with-image':'')} key={p.id}>
         <span className="rp-row-number">{String(i+1).padStart(2,'0')}</span>
-        {media?.image&&<img className="rp-project-image" src={media.image} alt={p.id==='crawler'?'CyberCrawler exhibition photo with three contributors':p.id==='saqr'?'SAQRIntel FastAPI server running in a terminal':p.title+' original project screenshot'} loading="lazy"/>}
+        {media?.image&&<button className="rp-project-photo" type="button" aria-label={t.viewPreview+' — '+p.title} onClick={()=>setProjectPreviewId(p.id)}>
+         <img className="rp-project-image" src={media.image} alt={p.id==='crawler'?'CyberCrawler exhibition photo with three contributors':p.id==='saqr'?'SAQRIntel FastAPI server running in a terminal':p.title+' original project screenshot'} loading="lazy"/>
+         <span className="rp-project-photo-zoom"><ExternalLink size={14}/>{t.viewPreview}</span>
+        </button>}
         <div className="rp-project-content"><small>{translateLabel(p.category,lang,categoryLabels)} · {translateLabel(p.status,lang,statusLabels)}</small><h3>{p.title}</h3><p>{localized?.summary||p.summary}</p><div className="rp-tech-tags">{p.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
           {expanded&&<div className="rp-project-details"><strong>{t.projectProblem}</strong><p>{localized?.problem||p.problem}</p><strong>{t.projectApproach}</strong><p>{localized?.approach||p.approach}</p><strong>{t.projectOutcome}</strong><p>{localized?.outcome||p.outcome}</p></div>}</div>
         <div className="rp-project-actions">{safeExternal(media?.url)&&<a href={media!.url} target="_blank" rel="noopener noreferrer" aria-label={p.title+' GitHub'} title={t.github}><Github size={17}/></a>}<button type="button" aria-label={t.caseStudy+' — '+p.title} onClick={()=>setExpandedProject(expanded?null:p.id)}><ArrowUpRight size={17}/></button></div>
@@ -300,6 +323,18 @@ export default function PremiumPortfolio(){
      </div>
    </div>;
   })()}
-  {previewModal&&spotlight&&<div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setPreviewModal(false)}}><div className="rp-modal" role="dialog" aria-modal="true" aria-label={spotlight.name}><button className="rp-modal-close" onClick={()=>setPreviewModal(false)} aria-label={t.close}><X size={23}/></button><h2>{spotlight.name}</h2>{spotlight.document?<iframe src={spotlight.document} title={spotlight.name} />:spotlight.image?<img src={spotlight.image} alt={spotlight.name}/>:null}<div className="rp-modal-links">{spotlight.document&&<a href={spotlight.document} target="_blank" rel="noopener noreferrer">{t.viewDocument}<ExternalLink size={14}/></a>}{safeExternal(spotlight.verify)&&<a href={spotlight.verify} target="_blank" rel="noopener noreferrer">{t.verify}<ExternalLink size={14}/></a>}</div></div></div>}
+  {projectPreviewId&&everyProject.find(p=>p.id===projectPreviewId)&&projectMedia[projectPreviewId]?.image&&(()=>{
+   const item=everyProject.find(p=>p.id===projectPreviewId)!;
+   const media=projectMedia[projectPreviewId]!;
+   return <div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setProjectPreviewId(null)}}>
+    <div className="rp-modal rp-project-modal" role="dialog" aria-modal="true" aria-label={item.title}>
+     <button type="button" className="rp-modal-close" onClick={()=>setProjectPreviewId(null)} aria-label={t.close}><X size={23}/></button>
+     <h2>{item.title}</h2>
+     <img src={media.image} alt={item.title+' screenshot'} />
+     <div className="rp-modal-links"><a href={media.image} target="_blank" rel="noopener noreferrer">{t.viewPreview}<ExternalLink size={14}/></a>{safeExternal(media.url)&&<a href={media.url} target="_blank" rel="noopener noreferrer">{t.github}<Github size={14}/></a>}</div>
+    </div>
+   </div>;
+  })()}
+  {previewModal&&spotlight&&<div className="rp-modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setPreviewModal(false)}}><div className="rp-modal" role="dialog" aria-modal="true" aria-label={spotlight.name}><button className="rp-modal-close" onClick={()=>setPreviewModal(false)} aria-label={t.close}><X size={23}/></button><h2>{spotlight.name}</h2>{spotlight.image?<img src={spotlight.image} alt={spotlight.name}/>:spotlight.document?<iframe src={spotlight.document} title={spotlight.name} />:null}<div className="rp-modal-links">{spotlight.image&&<a href={spotlight.image} target="_blank" rel="noopener noreferrer">{t.viewDocument}<ExternalLink size={14}/></a>}{spotlight.document&&<a href={spotlight.document} target="_blank" rel="noopener noreferrer">{t.viewDocument}<ExternalLink size={14}/></a>}{safeExternal(spotlight.verify)&&<a href={spotlight.verify} target="_blank" rel="noopener noreferrer">{t.verify}<ExternalLink size={14}/></a>}</div></div></div>}
  </div>;
 }
