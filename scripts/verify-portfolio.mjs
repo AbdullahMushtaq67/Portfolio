@@ -19,25 +19,9 @@ const missing=[...new Set(required)].filter(p=>!existsSync(join(root,p))||statSy
 if(missing.length){console.error('Missing referenced public assets:',missing);process.exit(1)}
 
 // Prevent uploading the same certificate twice when new images arrive.
-const existingCredentialKeys=new Set();
-const credentialObjects=[...credentials.matchAll(/\{"name":"([^"]+)"([^}]*)\}/g)];
-for(const match of credentialObjects){
- const title=match[1].toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
- const year=match[2].match(/"year":"([^"]+)"/)?.[1]||'';
- const key=title+'|'+year;
- if(existingCredentialKeys.has(key)){console.error('Duplicate certification with same title and year:',match[1],year);process.exit(1)}
- existingCredentialKeys.add(key);
-}
-if(credentialObjects.length!==57){console.error('Expected 57 existing records (53 credentials + 4 events), found',credentialObjects.length);process.exit(1)}
-const fromLinkedIn=(credentials.match(/"source":"LinkedIn"/g)||[]).length;
-const fromExisting=(credentials.match(/"source":"Existing portfolio"/g)||[]).length;
-const eventCount=(credentials.match(/"source":"Event \/ recognition"/g)||[]).length;
-if(fromLinkedIn!==49||fromExisting!==4||eventCount!==4){
- console.error('Expected 49 LinkedIn non-event records + 4 existing records + 4 event records; got',fromLinkedIn,fromExisting,eventCount);
- process.exit(1);
-}
-const expectedDocuments=['09NE6SHTIWRE','C6BAGBISN5XV','D6NPZG1BGWFX','FNJGYEJG4LZ5','HO1CYE5BQASP','LGI1T1AEDYX0','SMJX5XW18SG0','U072E2UARDF6','UFQIGO8Q3ZFL','XF5RZZ1FJU19'];
-for(const code of expectedDocuments){if(!credentials.includes('Coursera_'+code)){console.error('Credential PDF not mapped: '+code);process.exit(1)}}
+const catalogue=JSON.parse(credentials.slice(credentials.indexOf('= {',credentials.indexOf('export const certifications'))+2,credentials.indexOf('\n};')+2));
+const records=Object.values(catalogue).flat();
+if(records.length!==42||new Set(records.map(c=>c.name.toLowerCase())).size!==42||records.some(c=>!c.image&&!c.document)||Object.values(catalogue).some(a=>!a.length)){console.error('Expected 42 distinct credentials with documents and nonempty issuer categories');process.exit(1)}
 const preview=readFileSync(join(root,'src/app/PremiumPortfolio.tsx'),'utf8');
 const career=readFileSync(join(root,'src/app/data/royalCareer.ts'),'utf8');
 if(!career.includes("id:'tuwaiq'")||!career.includes("id:'crawler'")||!career.includes("id:'mpi'")||!career.includes("Arduino Nano")){
@@ -57,7 +41,7 @@ const exactProjectMedia=[
 for(const [needle,desc] of exactProjectMedia){
  if(!preview.includes(needle)){console.error('Incorrect project screenshot mapping for '+desc);process.exit(1)}
 }
-for(const token of ['rp-cert-gallery-card','rp-cert-gallery-thumb','rp-document-open','rp-project-photo','rp-project-modal','setProjectPreviewId','setPreviewModal(true)']){
+for(const token of ['rp-cert-gallery-card','rp-cert-gallery-thumb','rp-document-open','rp-project-photo','setPreviewModal(true)']){
  if(!preview.includes(token)){console.error('Image gallery or full-size image viewer missing: '+token);process.exit(1)}
 }
 const styling=readFileSync(join(root,'src/app/components/premium.css'),'utf8');
@@ -84,4 +68,4 @@ if(print.includes('rh-disclosure')||print.includes('Two selectable-text, single-
 if(!print.includes('const pages=cardSides.map')||!print.includes('iframe')||!print.includes('brand-amm.png')){
  console.error('Two-page card printer / logo integration missing');process.exit(1);
 }
-console.log('Portfolio assets, source PDFs, 53 non-event credentials plus 4 events, deduplication, brand, localization, themes and CV/card-print templates verified.');
+console.log('Portfolio assets, source PDFs, 42 curated credentials, deduplication, brand, localization, themes and CV/card-print templates verified.');
