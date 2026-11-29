@@ -414,8 +414,13 @@
 .rp-cert-viewer>img{display:block;object-fit:contain;object-position:center}
 @media(max-width:690px){.rp-cert-list{grid-template-columns:1fr}.rp-cert-viewer{height:56vh}}
 
-/* Enlarged sharing-card identity */
-.rp-site .rh-cardportrait{width:clamp(95px,12vw,135px);height:clamp(95px,12vw,135px)}
-.rp-site .rh-cardbrand{margin-top:-105px;margin-bottom:12px}
-.rp-site .rh-cardbrand-image{width:120px;height:65px;object-fit:contain}
-@media(max-width:600px){.rp-site .rh-cardportrait{width:88px;height:88px}.rp-site .rh-cardbrand{margin-top:-75px}.rp-site .rh-cardbrand-image{width:85px;height:45px}}
+/* Responsive sharing-card identity: larger portrait and logo in a dedicated row. */
+.rp-site .rh-cardflip{aspect-ratio:1.45;min-height:290px}
+.rp-site .rh-cardface-front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;align-items:center;column-gap:12px;row-gap:6px}
+.rp-site .rh-cardportrait{grid-column:2;grid-row:1 / 3;justify-self:end;align-self:start;width:min(100%,165px);height:auto;aspect-ratio:1;object-fit:cover}
+.rp-site .rh-cardbrand{grid-column:1;grid-row:1;margin:0;align-self:start;min-width:0;width:100%}
+.rp-site .rh-cardbrand-image{width:min(100%,160px);height:88px;object-fit:contain;object-position:left center}
+.rp-site .rh-cardface-front strong{grid-column:1 / -1;grid-row:3;max-width:100%;margin:0}
+.rp-site .rh-cardface-front small{grid-column:1 / -1;grid-row:4;max-width:100%;margin:0}
+.rp-site .rh-cardface-front em{grid-column:1 / -1;grid-row:5;margin:4px 0 0}
+@media(max-width:600px){.rp-site .rh-cardflip{aspect-ratio:1.12;min-height:290px}.rp-site .rh-cardportrait{width:min(100%,120px)}.rp-site .rh-cardbrand-image{width:min(100%,120px);height:66px}.rp-site .rh-cardface-front{column-gap:8px;padding:18px}}
