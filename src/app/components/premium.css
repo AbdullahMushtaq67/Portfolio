@@ -413,3 +413,9 @@
 .rp-cert-viewer{width:100%;height:min(62vh,720px);overflow:auto;margin-top:12px;background:var(--rp-bg-alt);border-radius:6px}
 .rp-cert-viewer>img{display:block;object-fit:contain;object-position:center}
 @media(max-width:690px){.rp-cert-list{grid-template-columns:1fr}.rp-cert-viewer{height:56vh}}
+
+/* Enlarged sharing-card identity */
+.rp-site .rh-cardportrait{width:clamp(95px,12vw,135px);height:clamp(95px,12vw,135px)}
+.rp-site .rh-cardbrand{margin-top:-105px;margin-bottom:12px}
+.rp-site .rh-cardbrand-image{width:120px;height:65px;object-fit:contain}
+@media(max-width:600px){.rp-site .rh-cardportrait{width:88px;height:88px}.rp-site .rh-cardbrand{margin-top:-75px}.rp-site .rh-cardbrand-image{width:85px;height:45px}}

@@ -152,7 +152,7 @@ export default function PremiumPortfolio(){
  const filteredList=showAllCredentials?matching:matching.slice(0,9);
  const displayProjects=showAllProjects?everyProject:everyProject.filter(p=>featuredIds.includes(p.id));
  const featured=[{small:'Microsoft',title:'SC-200',hint:'Security Operations Analyst',find:'SC-200'},
-  {small:'ISO/IEC 27001',title:'Lead Auditor',hint:'Information Security',find:'27001:2022'},
+  {small:'ISO/IEC 27001 & 27701',title:'Lead Auditor',hint:'Information Security & Privacy',find:'27001:2022'},
   {small:'Stanford',title:'Code in Place',hint:'Programming education',find:'Code in Place'}];
  const openCred=(c:typeof allCredentials[number])=>{setSelectedCredId(c.id);document.getElementById('credentials')?.scrollIntoView({behavior:'smooth',block:'start'})};
  const sourceFor=(c:typeof allCredentials[number])=>c.name==='Stanford Code in Place 2026'?'/credential-previews/stanford-upright.pdf':c.document||c.image;
@@ -184,8 +184,8 @@ export default function PremiumPortfolio(){
         <h3>{t.subtitle}</h3>
         <p>{t.heroDesc}</p>
         <div className="rp-hero-actions"><a className="rp-button rp-primary" href="#resume"><Download size={16}/>{t.resumeCta}</a><a className="rp-button rp-outline" href="#projects">{t.projectsCta}<ArrowUpRight size={16}/></a><a className="rp-button rp-minimal" href="#contact">{t.contactCta}<ArrowRight size={16}/></a></div>
-        <div className="rp-location"><MapPin size={15}/>{t.location}</div>
-        <div className="rp-hero-credentials"><span>Microsoft SC-200</span><span>ISO 27001 LA</span><span>Stanford Code in Place</span></div>
+        
+        
       </div>
       <div className="rp-hero-art"><div className="rp-portrait-orbit"><div className="rp-portrait"><img src="/profile.webp" alt="Professional portrait" fetchPriority="high"/></div></div><span className="rp-portrait-vertical">SECURITY  ·  SYSTEMS  ·  TRUST</span><span className="rp-portrait-plaque"><ShieldCheck size={18}/><span>{t.trusted}</span></span></div>
     </div>
