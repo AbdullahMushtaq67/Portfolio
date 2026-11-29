@@ -18,13 +18,13 @@ export const certifications: Record<string, Credential[]> = {
   ],
   "ISC2": [
     {"name":"Certified in Cybersecurity (CC)","year":"2026","source":"LinkedIn"},
-    {"name":"IBM and ISC2 Certified Cybersecurity Specialist","year":"2025","source":"LinkedIn"}
+    {"name":"IBM and ISC2 Certified Cybersecurity Specialist","year":"2025","source":"LinkedIn","verify":"https://coursera.org/verify/professional-cert/107GYEHK04EW"}
   ],
   "DeepLearning.AI": [
     {"name":"Specialization Deep Learning","year":"2026","source":"LinkedIn"}
   ],
   "Stanford Online": [
-    {"name":"Specialization Machine Learning","year":"2026","source":"LinkedIn"}
+    {"name":"Specialization Machine Learning","year":"2026","source":"LinkedIn","verify":"https://coursera.org/verify/specialization/6E8YSVJTLV83"}
   ],
   "Stanford": [
     {"name":"Stanford Code in Place 2026","year":"2026","image":"/ach-stanford.jpg","source":"LinkedIn","verify":"https://codeinplace.stanford.edu/cip6/certificate/uqsro7"}
@@ -38,7 +38,7 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"CRPO — Certified Ransomware Protection Officer","year":"2026","image":"/certs/eu-cyber-academy/crpo.png","source":"LinkedIn"}
   ],
   "Google": [
-    {"name":"Google AI Professional Certificate","year":"2026","image":"/certs/google/google-ai.png","source":"LinkedIn"},
+    {"name":"Google AI Professional Certificate","year":"2026","image":"/certs/google/google-ai.png","source":"LinkedIn","verify":"https://coursera.org/verify/professional-cert/4TZM43F4PX83"},
     {"name":"Google Cybersecurity","year":"2025","image":"/certs/google/google-cybersecurity.png","source":"LinkedIn","verify":"https://coursera.org/verify/professional-cert/NSL1871EICC8"},
     {"name":"Networking in Google Cloud","year":"2025","image":"/certs/google/networking-google-cloud.png","source":"LinkedIn","verify":"https://coursera.org/verify/specialization/J22CM5GAL07U"},
     {"name":"Google Project Management Professional Certificate","year":"2024","verify":"https://coursera.org/verify/professional-cert/HLAXBFUWNWFQ","image":"/certs/google/google-project-management.jpg","source":"LinkedIn"},
@@ -57,7 +57,7 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"IBM Certified Data Analyst","year":"2024","verify":"https://coursera.org/verify/professional-cert/7ZGAD8X8CI28","image":"/certs/ibm/ibm-data-analyst.jpg","source":"LinkedIn"}
   ],
   "University of Maryland": [
-    {"name":"Specialization of Cybersecurity in the AI Era","year":"2025","source":"LinkedIn"}
+    {"name":"Specialization of Cybersecurity in the AI Era","year":"2025","source":"LinkedIn","verify":"https://coursera.org/verify/specialization/1JRRDSMOEXO3"}
   ],
   "Govt. of Punjab": [
     {"name":"Certified Ethical Hacker (CEH)","year":"2025","image":"/certs/govt-punjab/certified-ethical-hacker.png","source":"LinkedIn"}
@@ -83,7 +83,7 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"OPSWAT — Critical Infrastructure Protection","year":"2025","image":"/certs/batch-2026/opswat-cip.webp","source":"LinkedIn"}
   ],
   "HP LIFE": [
-    {"name":"Agile Project Management Certifications","year":"2024","image":"/certs/hp-life/agile-project-management.jpg","source":"LinkedIn"},
+    {"name":"Agile Project Management Certifications","year":"2025","image":"/certs/hp-life/agile-project-management.jpg","source":"LinkedIn"},
     {"name":"Cyber security awareness","year":"2025","image":"/certs/hp-life/cybersecurity-awareness.jpg","source":"LinkedIn"}
   ],
   "University of Minnesota": [
