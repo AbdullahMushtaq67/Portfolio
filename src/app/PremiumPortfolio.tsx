@@ -10,7 +10,7 @@ import './components/premium.css';
 const heroVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780159913/hero-bg-ikK1LdWz_cghkxm.mp4';
 const contactVideo='https://res.cloudinary.com/da76ww9ps/video/upload/v1780397998/security-video-BYriqXQY_nfmcn0.webm';
 const projectMedia:Record<string,{image?:string;url?:string}>={
- orbitwatch:{image:'/projects/orbitwatch.webp',url:'https://github.com/AbdullahMushtaq67/Orbit-Watch'},
+ orbitwatch:{image:'/projects/orbitwatch-logo.jpeg',url:'https://github.com/AbdullahMushtaq67/Orbit-Watch'},
  tuwaiq:{image:'/projects/tuwaiq-shield.png',url:'https://github.com/AbdullahMushtaq67/TUWAIQ-Shield'},
  najd:{image:'/projects/najd-recon.png',url:'https://github.com/AbdullahMushtaq67/NAJD-Recon'},
  saqr:{image:'/projects/saqrintel.webp',url:'https://github.com/AbdullahMushtaq67/SAQRIntel'},
@@ -187,7 +187,7 @@ export default function PremiumPortfolio(){
         
         
       </div>
-      <div className="rp-hero-art"><div className="rp-portrait-orbit"><div className="rp-portrait"><img src="/profile.webp" alt="Professional portrait" fetchPriority="high"/></div></div><span className="rp-portrait-vertical">SECURITY  ·  SYSTEMS  ·  TRUST</span><span className="rp-portrait-plaque"><ShieldCheck size={18}/><span>{t.trusted}</span></span></div>
+      <div className="rp-hero-art"><div className="rp-portrait-orbit"><div className="rp-portrait"><img src="/profile-hq.jpg" alt="Professional portrait" fetchPriority="high"/></div></div><span className="rp-portrait-vertical">SECURITY  ·  SYSTEMS  ·  TRUST</span><span className="rp-portrait-plaque"><ShieldCheck size={18}/><span>{t.trusted}</span></span></div>
     </div>
     <div className="rp-container rp-scroll-indicator"><ArrowDown size={13}/>{t.milestones}</div>
    </section>

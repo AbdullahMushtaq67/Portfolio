@@ -2,10 +2,10 @@ import {existsSync,readFileSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 const root=process.cwd();
 const required=[
- 'public/brand-amm.png','public/profile.webp','public/royal/linkedin-qr.png',
+ 'public/brand-amm.png','public/profile-hq.jpg','public/royal/linkedin-qr.png',
  'public/royal/portfolio-qr.png','public/royal/resume-qr.png',
  'public/logo-iu.png','public/logo-ict.jpg',
- 'public/employers/secutec.webp','public/employers/al-mahira.webp','public/employers/orzala.webp','public/employers/secure-dev-labs.webp','public/projects/orbitwatch.webp',
+ 'public/employers/secutec.webp','public/employers/al-mahira.webp','public/employers/orzala.webp','public/employers/secure-dev-labs.webp','public/projects/orbitwatch-logo.jpeg',
  'public/proj-leafai.jpg','public/proj-network.jpg','public/proj-autopaper.jpg',
  'public/proj-phishing.jpg','public/proj-climacast.jpg','public/proj-encryption.jpg',
  'src/app/PremiumPortfolio.tsx','src/app/components/premium.css','src/app/data/premiumI18n.ts'
@@ -14,7 +14,7 @@ const credentials=readFileSync(join(root,'src/app/data/royalCredentials.ts'),'ut
 for(const match of credentials.matchAll(/["']?(?:image|document)["']?\s*:\s*['"]\/([^'"]+)['"]/g))required.push('public/'+match[1]);
 const careerSource=readFileSync(join(root,'src/app/data/royalCareer.ts'),'utf8');
 for(const m of careerSource.matchAll(/"image":\s*"\/(ach-[^"]+)"/g))required.push('public/'+m[1]);
-for(const projectAsset of ['tuwaiq-shield.png','najd-recon.png','saqrintel.webp','phishguard.jpg','cybercrawler.webp','orbitwatch.webp'])required.push('public/projects/'+projectAsset);
+for(const projectAsset of ['tuwaiq-shield.png','najd-recon.png','saqrintel.webp','phishguard.jpg','cybercrawler.webp','orbitwatch-logo.jpeg'])required.push('public/projects/'+projectAsset);
 const missing=[...new Set(required)].filter(p=>!existsSync(join(root,p))||statSync(join(root,p)).size===0);
 if(missing.length){console.error('Missing referenced public assets:',missing);process.exit(1)}
 
@@ -36,7 +36,7 @@ const exactProjectMedia=[
  ["network:{image:'/proj-phishing.jpg'","Cisco Packet Tracer topology"],
  ["projectMedia.autopaper={image:'/proj-leafai.jpg'}","Question Paper Formation Software"],
  ["projectMedia.urgov={image:'/proj-network.jpg'}","urGovernment login"],
- ["orbitwatch:{image:'/projects/orbitwatch.webp'","OrbitWatch workspace"]
+ ["orbitwatch:{image:'/projects/orbitwatch-logo.jpeg'","OrbitWatch workspace"]
 ];
 for(const [needle,desc] of exactProjectMedia){
  if(!preview.includes(needle)){console.error('Incorrect project screenshot mapping for '+desc);process.exit(1)}
