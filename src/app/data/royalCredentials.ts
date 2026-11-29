@@ -7,11 +7,11 @@
 export type Credential = {name:string;year?:string;verify?:string;image?:string;document?:string;source?:string};
 export const certifications: Record<string, Credential[]> = {
   "Red Team Leaders": [
-    {"name":"Certified GRC Professional (CGRCP)","year":"2026","source":"LinkedIn"}
+    {"name":"Certified GRC Professional (CGRCP)","year":"2026","source":"LinkedIn","verify":"https://courses.redteamleaders.com/exam-completion/0e0c60504914ac81"}
   ],
   "Microsoft": [
-    {"name":"Microsoft Certified: Security Operations Analyst Associate","year":"2026","source":"LinkedIn"},
-    {"name":"Microsoft Cybersecurity Analyst","year":"2025","source":"LinkedIn"},
+    {"name":"Microsoft Certified: Security Operations Analyst Associate","year":"2026","source":"LinkedIn","verify":"https://learn.microsoft.com/en-us/users/abdullahmuhammadmushtaq-5885/credentials/898d6a2e877754"},
+    {"name":"Microsoft Cybersecurity Analyst","year":"2025","source":"LinkedIn","verify":"https://coursera.org/verify/professional-cert/G43MERTFZ5SR"},
     {"name":"Microsoft IT Support Specialist","year":"2025","source":"LinkedIn"},
     {"name":"Microsoft Program Management","year":"2025","source":"LinkedIn"},
     {"name":"Microsoft IT Support Specialist","year":"2024","source":"LinkedIn"}
@@ -27,7 +27,7 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"Specialization Machine Learning","year":"2026","source":"LinkedIn"}
   ],
   "Stanford": [
-    {"name":"Stanford Code in Place 2026","year":"2026","image":"/ach-stanford.jpg","source":"LinkedIn"}
+    {"name":"Stanford Code in Place 2026","year":"2026","image":"/ach-stanford.jpg","source":"LinkedIn","verify":"https://codeinplace.stanford.edu/cip6/certificate/uqsro7"}
   ],
   "Mastermind": [
     {"name":"ISO/IEC 27701:2025 Lead Auditor","year":"2026","source":"LinkedIn"},
@@ -39,8 +39,8 @@ export const certifications: Record<string, Credential[]> = {
   ],
   "Google": [
     {"name":"Google AI Professional Certificate","year":"2026","image":"/certs/google/google-ai.png","source":"LinkedIn"},
-    {"name":"Google Cybersecurity","year":"2025","image":"/certs/google/google-cybersecurity.png","source":"LinkedIn"},
-    {"name":"Networking in Google Cloud","year":"2025","image":"/certs/google/networking-google-cloud.png","source":"LinkedIn"},
+    {"name":"Google Cybersecurity","year":"2025","image":"/certs/google/google-cybersecurity.png","source":"LinkedIn","verify":"https://coursera.org/verify/professional-cert/NSL1871EICC8"},
+    {"name":"Networking in Google Cloud","year":"2025","image":"/certs/google/networking-google-cloud.png","source":"LinkedIn","verify":"https://coursera.org/verify/specialization/J22CM5GAL07U"},
     {"name":"Google Project Management Professional Certificate","year":"2024","verify":"https://coursera.org/verify/professional-cert/HLAXBFUWNWFQ","image":"/certs/google/google-project-management.jpg","source":"LinkedIn"},
     {"name":"Google IT Support Professional Certificate","year":"2024","verify":"https://coursera.org/verify/professional-cert/DX8HA8WBDE41","image":"/certs/google/google-it-support.png","source":"LinkedIn"},
     {"name":"Fundamentals of Digital Marketing","year":"2020","verify":"https://learndigital.withgoogle.com/link/1qsdpcedm9s","image":"/certs/google/digital-marketing.jpg","source":"Existing portfolio"}
@@ -87,7 +87,7 @@ export const certifications: Record<string, Credential[]> = {
     {"name":"Cyber security awareness","year":"2025","image":"/certs/hp-life/cybersecurity-awareness.jpg","source":"LinkedIn"}
   ],
   "University of Minnesota": [
-    {"name":"Human Resource Management: HR for People Managers","year":"2024","image":"/certs/batch-2026/hr-people-managers.webp","source":"LinkedIn"}
+    {"name":"Human Resource Management: HR for People Managers","year":"2024","image":"/certs/batch-2026/hr-people-managers.webp","source":"LinkedIn","verify":"https://coursera.org/verify/specialization/R77GKG6H5P17"}
   ],
   "Unilever": [
     {"name":"Unilever Supply Chain Data Analyst","year":"2024","image":"/certs/batch-2026/unilever-supply-chain.webp","source":"LinkedIn"}
