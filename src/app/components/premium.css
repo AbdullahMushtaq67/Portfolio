@@ -414,13 +414,16 @@
 .rp-cert-viewer>img{display:block;object-fit:contain;object-position:center}
 @media(max-width:690px){.rp-cert-list{grid-template-columns:1fr}.rp-cert-viewer{height:56vh}}
 
-/* Responsive sharing-card identity: larger portrait and logo in a dedicated row. */
-.rp-site .rh-cardflip{aspect-ratio:1.45;min-height:290px}
-.rp-site .rh-cardface-front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;align-items:center;column-gap:12px;row-gap:6px}
-.rp-site .rh-cardportrait{grid-column:2;grid-row:1 / 3;justify-self:end;align-self:start;width:min(100%,165px);height:auto;aspect-ratio:1;object-fit:cover}
-.rp-site .rh-cardbrand{grid-column:1;grid-row:1;margin:0;align-self:start;min-width:0;width:100%}
-.rp-site .rh-cardbrand-image{width:min(100%,160px);height:88px;object-fit:contain;object-position:left center}
-.rp-site .rh-cardface-front strong{grid-column:1 / -1;grid-row:3;max-width:100%;margin:0}
-.rp-site .rh-cardface-front small{grid-column:1 / -1;grid-row:4;max-width:100%;margin:0}
-.rp-site .rh-cardface-front em{grid-column:1 / -1;grid-row:5;margin:4px 0 0}
-@media(max-width:600px){.rp-site .rh-cardflip{aspect-ratio:1.12;min-height:290px}.rp-site .rh-cardportrait{width:min(100%,120px)}.rp-site .rh-cardbrand-image{width:min(100%,120px);height:66px}.rp-site .rh-cardface-front{column-gap:8px;padding:18px}}
+/* Match the printed professional card: gold monogram, lower-left identity, lower-right portrait. */
+.rp-site .rh-cardflip{aspect-ratio:176/103;min-height:0;container-type:inline-size}
+.rp-site .rh-cardface-front{display:block;padding:0;background:linear-gradient(125deg,#092f26,#154c38 75%,#0c3129);border:2px solid #bca474;border-radius:12px;box-shadow:0 10px 25px #142c2326}
+.rp-site .rh-cardface-front:before{display:none}
+.rp-site .rh-cardbrand{position:absolute;inset:8% auto auto 7%;width:37%;height:30%;margin:0;display:block}
+.rp-site .rh-cardbrand-image{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.rp-site .rh-cardportrait{position:absolute;right:7%;bottom:4%;width:30%;height:62%;object-fit:cover;object-position:center 22%;border:3px solid #e0c68b;border-radius:10px}
+.rp-site .rh-cardface-front strong{position:absolute;left:7%;bottom:13%;width:54%;max-width:none;margin:0;font:600 clamp(15px,5.4cqw,36px)/1.07 Georgia,'Times New Roman',serif;overflow-wrap:normal;color:#fff}
+.rp-site .rh-cardface-front small{position:absolute;left:7%;bottom:5%;width:54%;max-width:none;margin:0;font:400 clamp(7px,2.25cqw,13px)/1.2 Arial,sans-serif;color:#e8ece7}
+.rp-site .rh-cardface-front em{display:none}
+.rp-site .rh-cardface-back{border-radius:12px}
+.rp-site[dir="rtl"] .rh-cardface-front strong,.rp-site[dir="rtl"] .rh-cardface-front small{text-align:right}
+@media(max-width:600px){.rp-site .rh-cardflip{aspect-ratio:176/103;min-height:0}.rp-site .rh-cardportrait{border-width:2px;border-radius:7px}.rp-site .rh-cardface-front{border-radius:10px}}
